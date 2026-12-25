@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球 AI 模型信息</title>
+<meta name="description" content="全球主要 AI 公司最新模型、突破方向与价格一览">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
+header{background:linear-gradient(135deg,#102a43,#14532d);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:.5px}
+.sub{opacity:.88;font-size:14px}
+section{padding:18px 0 4px}
+h2{font-size:19px;margin:8px 0 12px}
+.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.hl{background:#fff;border:1px solid #dde5ec;border-left:4px solid #1a7f4b;border-radius:10px;padding:12px 14px;font-size:14px}
+.hl .kind{display:inline-block;background:#e7f4ec;color:#146c3c;border-radius:20px;padding:1px 9px;font-size:12px;margin-bottom:6px}
+.toolbar{position:sticky;top:0;background:#f4f6f8;padding:12px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{border:1px solid #b9c7d4;background:#fff;color:#17202a;border-radius:20px;padding:7px 16px;font-size:14px;cursor:pointer}
+button.active{background:#14532d;color:#fff;border-color:#14532d}
+input[type=search]{flex:1;min-width:180px;padding:8px 14px;border:1px solid #b9c7d4;border-radius:20px;font-size:14px}
+.count{font-size:13px;color:#5b6b7a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding-bottom:26px}
+.card{background:#fff;border:1px solid #dde5ec;border-radius:12px;padding:15px 16px}
+.card h3{margin:0 0 2px;font-size:18px}
+.tags{font-size:12px;color:#5b6b7a;margin-bottom:8px}
+.tag{display:inline-block;border-radius:12px;padding:0 8px;margin-right:5px;background:#eef3f7}
+.tag.overseas{background:#e8eefc;color:#274b9f}.tag.china{background:#fdecec;color:#a12c2c}
+.label{font-size:12px;color:#7a8a99;margin-top:9px}
+.model{font-weight:600}
+.price{white-space:pre-line;background:#f7faf8;border:1px solid #e0eee5;border-radius:8px;padding:8px 11px;font-size:14px;margin-top:3px}
+.note{font-size:12.5px;color:#5b6b7a}
+.meta{font-size:13px;margin-top:9px;color:#33475b}
+.meta div{margin:2px 0}
+a{color:#146c3c;word-break:break-all}
+footer{padding:6px 0 34px;font-size:12.5px;color:#7a8a99}
+.empty{grid-column:1/-1;text-align:center;color:#7a8a99;padding:34px 0}
+@media(max-width:430px){.grid,.highlights{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>全球 AI 模型信息</h1>
+<div class="sub">所有主要 AI 公司：主打方向 · 最新模型 · 突破 · 价格 &nbsp;|&nbsp; 数据核实日期：2026-12-26</div>
+</div></header>
+<div class="wrap">
+<section>
+<h2>近期重要变化</h2>
+<div class="highlights" id="highlights"></div>
+</section>
+<section>
+<h2>公司与模型</h2>
+<div class="toolbar">
+<button data-region="all" class="active">全部</button>
+<button data-region="overseas">海外</button>
+<button data-region="china">中国</button>
+<input type="search" id="q" placeholder="搜索公司或模型，如 GPT、千问、Kling…">
+<span class="count" id="count"></span>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+<footer>价格为 2026-12-26 核实的公开刊例价或价格追踪价，活动价、峰谷价、长上下文跳价已在口径中标注；实际下单前请核对官方页面。文本价格除注明外为输入 / 输出、每百万 token。</footer>
+</div>
+<script>
+var HIGHLIGHTS=[
+{kind:"新模型",text:"Anthropic 12/21 发布 Opus 5.6 / Sonnet 5.6，同价升级（$4/$20、$2/$10），等于同价换更强模型",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/"},
+{kind:"开源",text:"腾讯 Hy4.1 Flash 12/24 开放权重，1M 上下文；Hy4 活动价 ¥3/¥9",sourceUrl:"https://straitly.ai/chinese-ai-models"},
+{kind:"新模型",text:"Kimi K3.2 Flash 12/22 上线，$0.3/$1.2 主打速度，与旗舰 K3.1 Pro（¥13/¥68）拉开价差",sourceUrl:"https://api.turiloop.com/zh/blog/best-chinese-ai-models-2026"},
+{kind:"价格",text:"DeepSeek V4.1 Flash 1214 编程与电脑操作增强，闲时 $0.15/$0.60、高峰翻倍，注意峰谷价",sourceUrl:"https://turiloop.com/blog/chinese-ai-model-api-pricing-2026"},
+{kind:"新模型",text:"Google Gemini Helium 12/18 上线，$1.5/$7.5 并带免费层，旗舰 Carbon $4/$20 只有对手一半",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/"},
+{kind:"停服",text:"提醒：OpenAI Sora 已关停（App 4/26、API 9/24 停服），视频改看 Veo / Kling / Seedance / 海螺",sourceUrl:null}
+];
+var COMPANIES=[
+{name:"OpenAI",region:"overseas",direction:"长程 Agent · 全模态",latestModel:"GPT-6.3 Astra（12/11）· GPT-6.2 Sol · GPT-6 Luna",breakthrough:"Astra 原生音视频理解；Sol 为主力档，Luna 轻量低价。Sora 已关停（App 4/26、API 9/24 停服），不要再按 Sora 做方案。",priceText:"Astra $8 / $40\nSol $2 / $10\nLuna $0.10 / $0.50",priceNote:"API 刊例价，输入/输出，每百万 token；缓存、Batch、订阅另计",openness:"闭源（gpt-oss 开源）",availability:"API 在售；Sora 已停服",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/",verifiedDate:"2026-12-26"},
+{name:"Anthropic",region:"overseas",direction:"编程 · 长程 Agent",latestModel:"Claude Fable 5.2 · Opus 5.6 / Sonnet 5.6（12/21）",breakthrough:"Opus / Sonnet 5.6 同价升级，价格没涨等于同价换更强模型；Fable 为旗舰档。",priceText:"Fable $8 / $40\nOpus $4 / $20\nSonnet $2 / $10",priceNote:"API 刊例价，输入/输出，每百万 token",openness:"闭源",availability:"API 在售",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/",verifiedDate:"2026-12-26"},
+{name:"Google",region:"overseas",direction:"多模态 · 性价比",latestModel:"Gemini 4 Carbon · Neon · Helium（12/18）；Veo 3.1；Nano Banana 3；Lyria 4",breakthrough:"旗舰 Carbon 只要对手一半价；Helium 快速＋免费层。Veo 3.1 音画同步分 Lite/Fast/Standard 档；Nano Banana 3 单物体精准编辑；Lyria 4 最长 5 分钟可局部编辑。",priceText:"Carbon $4 / $20\nNeon $3 / $15\nHelium $1.5 / $7.5\nVeo 3.1 $0.05–$0.40 / 秒\nNano Banana 3 $0.0336 / 张起\nLyria 4 $0.10 / 次",priceNote:"文本为输入/输出每百万 token；视频/秒、图像/张、音乐/次分开计；Helium 有免费层",openness:"闭源（Gemma 开源线）",availability:"API 在售，Helium 有免费层",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/",verifiedDate:"2026-12-26"},
+{name:"xAI",region:"overseas",direction:"编程 · 推理",latestModel:"Grok 4.7",breakthrough:"500K 上下文，输出价明显低于同级对手。",priceText:"$2 / $6",priceNote:"输入/输出，每百万 token；超 200K 上下文翻倍（长上下文跳价）",openness:"闭源",availability:"API 在售",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/",verifiedDate:"2026-12-26"},
+{name:"Meta",region:"overseas",direction:"开源 · 端侧 · 低价多模态",latestModel:"Muse Glimmer 1.5 · Ember 1.1 · Muse Video 2 · Muse Image 2 · Realtime Voice",breakthrough:"Glimmer 1.5 为 30B 开源模型，单张消费级显卡可跑；Video 2 最长 30 秒画面与声音一起生成；Realtime Voice 边听边说、后台模型并行。",priceText:"Ember $0.07 / $0.35\nGlimmer 免费下载\nVideo 2 $0.08 / 秒\nImage 2 $0.01 / 张\nVoice $0.02 / 分钟会话",priceNote:"文本输入/输出每百万 token；视频/秒、图像/张、语音/分钟分开计",openness:"开源权重 + 闭源 API",availability:"权重可下载，API 在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"Mistral",region:"overseas",direction:"欧洲开源 · 效率",latestModel:"Mistral 5 Nano / Flash（12/17）；Voxtral 3.1",breakthrough:"Nano / Flash 开源，1M 上下文；Voxtral 转写＋39 种语言语音合成。",priceText:"Nano $0.105 / $0.30\nFlash $0.21 / $0.60\nVoxtral 转写 $0.0035 / 分钟起",priceNote:"文本输入/输出每百万 token；语音/分钟",openness:"开源",availability:"权重可下载，API 在售",sourceUrl:"https://llmcostlab.com/articles/ai-api-pricing-comparison-2026/",verifiedDate:"2026-12-26"},
+{name:"Microsoft",region:"overseas",direction:"平台 · 编程 · 语音",latestModel:"MAI Code 2 / Flash · Aion · MAI Transcribe 2.5",breakthrough:"MAI Code 主打编程，Aion 开源，Transcribe 2.5 做语音转写。",priceText:"Code 2 $0.5 / $2.5\nFlash $0.05 / $0.25",priceNote:"输入/输出，每百万 token",openness:"闭源 + 开源（Aion）",availability:"API 在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"Amazon",region:"overseas",direction:"云平台 · 开源",latestModel:"Ergo（12/1）",breakthrough:"开放权重，通过 Bedrock 提供。",priceText:"$1 / $3",priceNote:"输入/输出，每百万 token（Bedrock）",openness:"开放权重",availability:"Bedrock 在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"Cohere",region:"overseas",direction:"企业检索 · 文档处理",latestModel:"Parse 5.1 · Command",breakthrough:"Parse 5.1 文档解析；Command 企业模型，主打企业部署。",priceText:"企业定价为主\n部分按量计费",priceNote:"无公开统一刊例价，签约前询价",openness:"闭源（企业部署）",availability:"企业渠道",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"Runway",region:"overseas",direction:"视频生成 · 影视制作",latestModel:"Gen-4.5",breakthrough:"剪辑控制强，面向影视制作，积分制。",priceText:"$15 / 月起",priceNote:"订阅入门档，实际用量受积分限制",openness:"闭源",availability:"订阅在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"ElevenLabs",region:"overseas",direction:"语音合成 · 配音",latestModel:"待核实",breakthrough:"语音生成垂直厂商；最新模型与价格待下一次刷新核实。",priceText:"待核实",priceNote:"订阅/按量口径待核实",openness:"闭源",availability:"待核实",sourceUrl:null,verifiedDate:"待核实"},
+{name:"DeepSeek",region:"china",direction:"极致低成本 · 开源",latestModel:"V4.1 Flash 1214（12/14）· V4 Pro",breakthrough:"1214 版编程、科学、电脑操作增强；V4 Pro 为旗舰。",priceText:"Flash 闲时 $0.15 / $0.60\n高峰翻倍",priceNote:"国际 API 价，输入/输出每百万 token；峰谷定价，高峰时段翻倍",openness:"开源",availability:"API 在售，权重可下载",sourceUrl:"https://turiloop.com/blog/chinese-ai-model-api-pricing-2026",verifiedDate:"2026-12-26"},
+{name:"阿里千问",region:"china",direction:"全尺寸家族 · 开源生态",latestModel:"Qwen4-Max · Qwen4-35B-A3B",breakthrough:"Max 为闭源旗舰；35B-A3B 已开源（Apache 2.0），小尺寸极便宜。",priceText:"Max $1.5 / $4.5\n35B $0.06 / $0.36",priceNote:"国际 API 价，输入/输出每百万 token",openness:"旗舰闭源，小尺寸开源",availability:"API 在售，权重可下载",sourceUrl:"https://api.turiloop.com/zh/blog/best-chinese-ai-models-2026",verifiedDate:"2026-12-26"},
+{name:"字节豆包",region:"china",direction:"全模态 · 应用落地",latestModel:"Seed 2.1 Pro / Lite · Seedance 2.5",breakthrough:"Seed 文本加 Seedance 视频，图像、语音齐全；Seedance 长镜头带声音，国内生态完整。",priceText:"Pro ¥6 / ¥30\nLite ¥0.8 / ¥2.7\nSeedance：Dreamina $15 / 月起，API 按秒",priceNote:"文本为国内 API 价输入/输出每百万 token；视频订阅/月与 API/秒分开",openness:"闭源",availability:"API / 订阅在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"Kimi（月之暗面）",region:"china",direction:"长上下文 · 编程 Agent",latestModel:"K3.1 Pro · K3.2 Flash（12/22）",breakthrough:"K3.1 Pro 旗舰为国产最贵一档；K3.2 Flash 快速版大幅降价主打速度。",priceText:"Pro ¥13 / ¥68\nFlash $0.3 / $1.2",priceNote:"Pro 为国内价、Flash 为国际价，输入/输出每百万 token",openness:"K3.1 Pro 开源权重",availability:"API 在售",sourceUrl:"https://api.turiloop.com/zh/blog/best-chinese-ai-models-2026",verifiedDate:"2026-12-26"},
+{name:"智谱 GLM",region:"china",direction:"编程 · Agent · 开源",latestModel:"GLM-5.4 · GLM-5.3-Flash",breakthrough:"5.4 旗舰（权重 12/23 公开，定制许可证）；5.3-Flash 轻量高速。",priceText:"5.4 ¥8 / ¥28\nFlash ¥0.8 / ¥2.8",priceNote:"国内 API 价，输入/输出每百万 token；商用前看许可证条款",openness:"开源（定制许可证）",availability:"API 在售，权重可下载",sourceUrl:"https://api.turiloop.com/zh/blog/best-chinese-ai-models-2026",verifiedDate:"2026-12-26"},
+{name:"MiniMax",region:"china",direction:"Agent · 视频",latestModel:"M4（12 月）· M3.1 Flash · 海螺 H3 / 2.3",breakthrough:"M4 新旗舰；海螺视频原生音频、价格低。",priceText:"M4 ¥5 / ¥20\nFlash ¥1 / ¥4\n海螺 $9.99 / 月起",priceNote:"文本国内价输入/输出每百万 token；视频订阅/月",openness:"M4 权重承诺未发布",availability:"API / 订阅在售",sourceUrl:"https://api.turiloop.com/zh/blog/best-chinese-ai-models-2026",verifiedDate:"2026-12-26"},
+{name:"腾讯混元",region:"china",direction:"生产力 · 开源",latestModel:"Hy4 · Hy4.1 Flash（12/24）",breakthrough:"Hy4 正式版；Hy4.1 Flash 开放权重，1M 上下文。",priceText:"Hy4 活动 ¥3 / ¥9*\nHy3 ¥1 / ¥4",priceNote:"国内 API 价输入/输出每百万 token；* 为限时活动价",openness:"Flash 开放权重",availability:"API 在售",sourceUrl:"https://straitly.ai/chinese-ai-models",verifiedDate:"2026-12-26"},
+{name:"百度文心",region:"china",direction:"企业知识 · 全模态",latestModel:"ERNIE 5.5 Flash Preview",breakthrough:"编程、智能体、知识工作，忙闲定价。",priceText:"闲时 ¥1 / ¥4\n忙时 ¥2 / ¥8*",priceNote:"国内 API 价输入/输出每百万 token；忙闲时段价差一倍",openness:"闭源",availability:"API 在售（Preview）",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"阶跃星辰",region:"china",direction:"多模态",latestModel:"Step 5 Preview",breakthrough:"多模态路线，Step 5 预览版。",priceText:"¥7 / ¥19",priceNote:"国内 API 价，输入/输出每百万 token",openness:"闭源",availability:"API 在售（Preview）",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"商汤",region:"china",direction:"行业模型 · 多模态",latestModel:"SenseNova 6.8 Flash",breakthrough:"行业落地与多模态，Flash 快速档。",priceText:"¥2 / ¥8",priceNote:"国内 API 价，输入/输出每百万 token",openness:"闭源",availability:"API 在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"科大讯飞",region:"china",direction:"语音 · 国产算力",latestModel:"星火 X2.6",breakthrough:"国产算力训练，语音为传统强项。",priceText:"¥0.9 / ¥3.6*",priceNote:"国内 API 价输入/输出每百万 token；* 为限时活动价",openness:"闭源",availability:"API 在售",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"小米",region:"china",direction:"端侧 · 开源",latestModel:"MiMo-V2.6",breakthrough:"端侧与开源小模型路线。",priceText:"待核实",priceNote:"权重免费与托管 API 价格待核实",openness:"开源",availability:"权重可下载",sourceUrl:null,verifiedDate:"2026-12-26"},
+{name:"快手可灵 Kling",region:"china",direction:"视频生成 · 性价比",latestModel:"Kling 3.0",breakthrough:"性价比高，原生音频。",priceText:"$10 / 月起",priceNote:"订阅入门档，实际用量受积分限制；API 另计",openness:"闭源",availability:"订阅在售",sourceUrl:null,verifiedDate:"2026-12-26"}
+];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.getElementById("highlights").innerHTML=HIGHLIGHTS.map(function(h){
+ var link=h.sourceUrl?' <a href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">来源</a>':"";
+ return '<div class="hl"><span class="kind">'+esc(h.kind)+'</span><div>'+esc(h.text)+link+'</div></div>';
+}).join("");
+var region="all";
+function render(){
+ var q=document.getElementById("q").value.trim().toLowerCase();
+ var list=COMPANIES.filter(function(c){
+  if(region!=="all"&&c.region!==region)return false;
+  if(!q)return true;
+  return (c.name+" "+c.latestModel+" "+c.direction).toLowerCase().indexOf(q)>=0;
+ });
+ document.getElementById("count").textContent="共 "+list.length+" 家";
+ document.getElementById("grid").innerHTML=list.length?list.map(function(c){
+  var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">'+esc(c.sourceUrl)+'</a>':"—";
+  return '<article class="card"><h3>'+esc(c.name)+'</h3>'
+  +'<div class="tags"><span class="tag '+c.region+'">'+(c.region==="china"?"中国":"海外")+'</span><span class="tag">'+esc(c.direction)+'</span></div>'
+  +'<div class="label">最新模型</div><div class="model">'+esc(c.latestModel)+'</div>'
+  +'<div class="label">突破 / 特点</div><div>'+esc(c.breakthrough)+'</div>'
+  +'<div class="label">价格</div><div class="price">'+esc(c.priceText)+'</div>'
+  +'<div class="note">'+esc(c.priceNote)+'</div>'
+  +'<div class="meta"><div>开源/闭源：'+esc(c.openness)+'</div>'
+  +'<div>可用性：'+esc(c.availability)+'</div>'
+  +'<div>核实日期：'+esc(c.verifiedDate)+'</div>'
+  +'<div>来源：'+src+'</div></div></article>';
+ }).join(""):'<div class="empty">没有匹配的公司或模型</div>';
+}
+document.querySelectorAll("button[data-region]").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("button[data-region]").forEach(function(x){x.classList.remove("active")});
+  b.classList.add("active");region=b.getAttribute("data-region");render();
+ });
+});
+document.getElementById("q").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
