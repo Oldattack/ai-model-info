@@ -6,88 +6,211 @@
 <title>全球 AI 模型信息</title>
 <meta name="description" content="全球主要 AI 公司最新模型、突破方向、价格与官方下载入口一览">
 <style>
+:root{
+ color-scheme:light dark;
+ --bg:#f3f5f7; --surface:#ffffff; --surface2:#f7f9fa; --ink:#141c24; --ink2:#43536a;
+ --muted:#74828f; --line:#e2e8ee; --line2:#edf1f5;
+ --accent:#14713f; --accent-ink:#0e5a31; --accent-soft:#e6f3ec;
+ --blue:#274b9f; --blue-soft:#e8eefc; --red:#a12c2c; --red-soft:#fdecec;
+ --amber:#92580a; --amber-soft:#fdf1dd; --violet:#5b3ea8; --violet-soft:#efeafd;
+ --nav:rgba(255,255,255,.86); --shadow:0 1px 2px rgba(16,32,48,.05),0 4px 14px rgba(16,32,48,.05);
+ --shadow-h:0 2px 4px rgba(16,32,48,.07),0 10px 26px rgba(16,32,48,.10);
+ --radius:16px;
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --bg:#0d1117; --surface:#161c24; --surface2:#1b232e; --ink:#e8eef4; --ink2:#b6c2cf;
+  --muted:#8494a5; --line:#26303c; --line2:#202933;
+  --accent:#2ea862; --accent-ink:#5cc98a; --accent-soft:#14301f;
+  --blue:#8fb0f5; --blue-soft:#1c2a4a; --red:#f09a9a; --red-soft:#3d1e1e;
+  --amber:#eec27f; --amber-soft:#3a2c12; --violet:#c0aef5; --violet-soft:#2a2145;
+  --nav:rgba(13,17,23,.86); --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.30);
+  --shadow-h:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.45);
+ }
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f4f6f8;color:#17202a;line-height:1.55}
-header{background:linear-gradient(135deg,#102a43,#14532d);color:#fff;padding:28px 16px 22px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
-h1{margin:0 0 6px;font-size:30px;letter-spacing:.5px}
-.sub{opacity:.88;font-size:14px}
-section{padding:18px 0 4px}
-h2{font-size:19px;margin:8px 0 12px}
-.highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
-.hl{background:#fff;border:1px solid #dde5ec;border-left:4px solid #1a7f4b;border-radius:10px;padding:12px 14px;font-size:14px}
-.hl .kind{display:inline-block;background:#e7f4ec;color:#146c3c;border-radius:20px;padding:1px 9px;font-size:12px;margin-bottom:6px}
-.toolbar{position:sticky;top:0;background:#f4f6f8;padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-button{border:1px solid #b9c7d4;background:#fff;color:#17202a;border-radius:20px;padding:6px 14px;font-size:13.5px;cursor:pointer}
-button.active{background:#14532d;color:#fff;border-color:#14532d}
-.sep{width:1px;height:20px;background:#c9d5df;margin:0 2px}
-input[type=search]{flex:1;min-width:170px;padding:8px 14px;border:1px solid #b9c7d4;border-radius:20px;font-size:14px}
-.count{font-size:13px;color:#5b6b7a}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding-bottom:26px}
-.card{background:#fff;border:1px solid #dde5ec;border-radius:12px;padding:15px 16px}
-.card h3{margin:0 0 2px;font-size:18px}
-.tags{font-size:12px;color:#5b6b7a;margin-bottom:8px}
-.tag{display:inline-block;border-radius:12px;padding:0 8px;margin:0 5px 4px 0;background:#eef3f7}
-.tag.overseas{background:#e8eefc;color:#274b9f}.tag.china{background:#fdecec;color:#a12c2c}
-.label{font-size:12px;color:#7a8a99;margin-top:9px}
-.model{font-weight:600}
-.price{white-space:pre-line;background:#f7faf8;border:1px solid #e0eee5;border-radius:8px;padding:8px 11px;font-size:14px;margin-top:3px}
-.note{font-size:12.5px;color:#5b6b7a}
-.meta{font-size:13px;margin-top:9px;color:#33475b}
-.meta div{margin:2px 0}
-a{color:#146c3c;word-break:break-all}
-footer{padding:6px 0 34px;font-size:12.5px;color:#7a8a99}
-.dlrow{display:flex;align-items:center;gap:9px;margin:10px 0 2px;flex-wrap:wrap}
-.dlbtn{display:inline-block;background:#14532d;color:#fff!important;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 18px;border-radius:22px;box-shadow:0 1px 4px rgba(20,83,45,.35)}
-.dlbtn:hover{background:#1a7f4b}
-.dlapp{font-size:12.5px;color:#5b6b7a}
-.empty{grid-column:1/-1;text-align:center;color:#7a8a99;padding:34px 0}
-.tablewrap{overflow-x:auto;background:#fff;border:1px solid #dde5ec;border-radius:12px;margin-bottom:18px}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
-th,td{padding:8px 10px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:top}
-th{background:#f0f5f1;white-space:nowrap}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.histday{margin-bottom:16px}
-.histday h3{font-size:15px;margin:0 0 8px;color:#33475b}
-@media(max-width:430px){.grid,.highlights{grid-template-columns:1fr}h1{font-size:25px}}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink)}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* 粘性导航 */
+nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#102a43,#14713f);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.logo b{font-size:17px;letter-spacing:.3px;white-space:nowrap}
+.updated{flex:none;font-size:12px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:3px 11px;white-space:nowrap}
+.updated b{color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.search{flex:1;min-width:180px;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;padding:9px 16px 9px 36px;border:1px solid var(--line);border-radius:22px;font-size:14px;background:var(--surface);color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* 概览条 */
+.hero{padding:26px 0 4px}
+.hero h1{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:.5px}
+.hero p{margin:6px 0 18px;color:var(--ink2);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .n{font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .t{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat.hot .n{color:var(--accent-ink)}
+
+section{padding:26px 0 2px}
+.shead{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.shead h2{margin:0;font-size:19px}
+.shead .hint{font-size:12.5px;color:var(--muted)}
+
+/* 近期变化横向卡 */
+.hlrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.hl{flex:0 0 320px;max-width:86vw;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);font-size:14px;display:flex;flex-direction:column;gap:8px}
+.hl .top{display:flex;align-items:center;gap:8px}
+.hl .date{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hl .txt{flex:1}
+.hl a.src{font-size:12.5px;text-decoration:none}
+.hl a.src:hover{text-decoration:underline}
+.kind{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent-ink)}
+.kind.k-price{background:var(--amber-soft);color:var(--amber)}
+.kind.k-open{background:var(--violet-soft);color:var(--violet)}
+.kind.k-stop{background:var(--red-soft);color:var(--red)}
+
+/* 筛选工具栏 */
+.toolbar{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup .flabel{font-size:12px;color:var(--muted);margin-right:2px}
+.pill{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:20px;padding:6px 15px;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.pill:hover{border-color:var(--accent);color:var(--accent-ink)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+.seg{margin-left:auto;display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--ink2);border-radius:18px;padding:6px 16px;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s}
+.seg button.active{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
+.count{font-size:13px;color:var(--muted);width:100%}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 公司卡片 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(348px,1fr));gap:14px;padding-bottom:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.card h3{margin:0;font-size:20px;letter-spacing:.2px}
+.direction{color:var(--ink2);font-size:13.5px;margin:2px 0 10px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.badge{font-size:11.5px;font-weight:600;border-radius:12px;padding:2px 9px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line2)}
+.badge.overseas{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.badge.china{background:var(--red-soft);color:var(--red);border-color:transparent}
+.badge.open{background:var(--violet-soft);color:var(--violet);border-color:transparent}
+.badge.closed{background:var(--surface2);color:var(--muted)}
+.label{font-size:11.5px;font-weight:700;letter-spacing:1.2px;color:var(--muted);margin:12px 0 3px}
+.model{font-weight:650}
+.body{font-size:14px;color:var(--ink2)}
+.price{white-space:pre-line;background:var(--accent-soft);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:10px;padding:9px 12px;font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC",monospace}
+.note{font-size:12.5px;color:var(--muted);margin-top:5px}
+.meta{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink2);display:grid;gap:5px}
+.meta .k{color:var(--muted)}
+.meta a{color:var(--muted);text-decoration:none;word-break:break-all}
+.meta a:hover{color:var(--accent-ink);text-decoration:underline}
+.dlrow{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dlbtn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#1a8a4c,#14713f);color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;padding:9px 20px;border-radius:22px;box-shadow:0 2px 8px rgba(20,113,63,.35);transition:filter .15s,transform .15s}
+.dlbtn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.dlapp{font-size:12.5px;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* 价格对比 */
+.sortbar{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.sortbar .count{width:auto}
+.gtitle{display:flex;align-items:center;gap:10px;font-size:15.5px;margin:20px 0 10px}
+.gtitle::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--accent)}
+.gtitle .gn{font-size:12px;color:var(--muted);font-weight:400}
+.tablewrap{overflow:auto;max-height:72vh;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px;min-width:660px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface2);white-space:nowrap;font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--line)}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--accent-soft)}
+td.co{font-weight:650;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+td .note{margin:0}
+.noprice{padding:14px 2px 4px}
+
+/* 历史存档时间线 */
+.timeline{position:relative;margin-left:8px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:2px}
+.histday{position:relative;margin-bottom:22px}
+.histday::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.histday h3{font-size:15px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.histday .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.histday .hl{flex:none;max-width:none}
+
+footer{padding:26px 0 40px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px}
+@media(max-width:720px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .search{order:3;max-width:none;margin-left:0;flex-basis:100%}
+ .seg{margin-left:0}
+ .sep{display:none}
+}
+@media(max-width:430px){
+ .grid,.histday .items{grid-template-columns:1fr}
+ .hl{flex-basis:82vw}
+ .stat .n{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important;scroll-behavior:auto!important}
+ .card:hover,.dlbtn:hover{transform:none}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>全球 AI 模型信息</h1>
-<div class="sub">所有主要 AI 公司：主打方向 · 最新模型 · 突破 · 价格 · 官方下载 &nbsp;|&nbsp; 数据核实日期：<span id="updated"></span></div>
-</div></header>
+<nav><div class="wrap navin">
+ <div class="logo"><span class="mark">AI</span><b>全球 AI 模型信息</b></div>
+ <span class="updated">核实日期 <b id="updated"></b></span>
+ <div class="search">
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+  <input type="search" id="q" placeholder="搜索公司或模型，如 GPT、千问、Kling…" aria-label="搜索公司或模型">
+ </div>
+</div></nav>
 <div class="wrap">
+<header class="hero">
+ <h1>全球 AI 公司与模型一览</h1>
+ <p>每家公司的主打方向、最新模型、真正突破与价格，附官方下载入口。每日核实更新。</p>
+ <div class="stats" id="stats"></div>
+</header>
 <section>
-<h2>近期重要变化</h2>
-<div class="highlights" id="highlights"></div>
+ <div class="shead"><h2>近期重要变化</h2><span class="hint">左右滑动查看全部</span></div>
+ <div class="hlrow" id="highlights"></div>
 </section>
 <section>
-<h2>公司与模型</h2>
-<div class="toolbar" id="toolbar">
-<button data-region="all" class="active">全部</button>
-<button data-region="overseas">海外</button>
-<button data-region="china">中国</button>
-<span class="sep"></span>
-<button data-cat="all" class="active">全部类型</button>
-<button data-cat="text">文本</button>
-<button data-cat="coding">编程</button>
-<button data-cat="image">图像</button>
-<button data-cat="video">视频</button>
-<button data-cat="voice">语音音乐</button>
-<button data-cat="open">开源</button>
-<span class="sep"></span>
-<button data-view="cards" class="active">卡片</button>
-<button data-view="compare">价格对比</button>
-<input type="search" id="q" placeholder="搜索公司或模型，如 GPT、千问、Kling…">
-<span class="count" id="count"></span>
-</div>
-<div class="grid" id="grid"></div>
-<div id="compare" style="display:none"></div>
+ <div class="shead"><h2>公司与模型</h2></div>
+ <div class="toolbar" id="toolbar">
+  <div class="fgroup"><span class="flabel">地区</span>
+   <button class="pill active" data-region="all">全部</button>
+   <button class="pill" data-region="overseas">海外</button>
+   <button class="pill" data-region="china">中国</button>
+  </div>
+  <span class="sep"></span>
+  <div class="fgroup"><span class="flabel">类型</span>
+   <button class="pill active" data-cat="all">全部</button>
+   <button class="pill" data-cat="text">文本</button>
+   <button class="pill" data-cat="coding">编程</button>
+   <button class="pill" data-cat="image">图像</button>
+   <button class="pill" data-cat="video">视频</button>
+   <button class="pill" data-cat="voice">语音音乐</button>
+   <button class="pill" data-cat="open">开源</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="视图切换">
+   <button data-view="cards" class="active">卡片</button>
+   <button data-view="compare">价格对比</button>
+  </div>
+  <span class="count" id="count"></span>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div id="compare" style="display:none"></div>
 </section>
 <section>
-<h2>历史变化存档</h2>
-<div id="history"></div>
+ <div class="shead"><h2>历史变化存档</h2><span class="hint">按日期留档，可回看降价与新模型</span></div>
+ <div class="timeline" id="history"></div>
 </section>
 <footer>价格为核实日期的公开刊例价或价格追踪价，活动价、峰谷价、长上下文跳价已在口径中标注；实际下单前请核对官方页面。文本价格除注明外为输入 / 输出、每百万 token。价格对比中美元与人民币分开排序，不做汇率换算；订阅、视频、图像、语音口径不同，不可直接互比。</footer>
 </div>
@@ -96,13 +219,29 @@ var DATA={"lastUpdated": "2026-12-26", "highlights": [{"kind": "新模型", "tex
 var CATNAME={text:"文本",coding:"编程",image:"图像",video:"视频",voice:"语音音乐",open:"开源"};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("updated").textContent=DATA.lastUpdated;
-function hlHtml(h){
- var link=h.sourceUrl?' <a href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">来源</a>':"";
- return '<div class="hl"><span class="kind">'+esc(h.kind)+'</span><div>'+esc(h.text)+link+'</div></div>';
+var overseas=DATA.companies.filter(function(c){return c.region==="overseas"}).length;
+var china=DATA.companies.length-overseas;
+document.getElementById("stats").innerHTML=
+ '<div class="stat"><div class="n">'+DATA.companies.length+'</div><div class="t">覆盖公司</div></div>'
+ +'<div class="stat"><div class="n">'+overseas+'</div><div class="t">海外公司</div></div>'
+ +'<div class="stat"><div class="n">'+china+'</div><div class="t">中国公司</div></div>'
+ +'<div class="stat hot"><div class="n">'+DATA.highlights.length+'</div><div class="t">近期重要变化</div></div>';
+function kindClass(k){
+ if(/价格|降价|涨价/.test(k))return" k-price";
+ if(/开源/.test(k))return" k-open";
+ if(/停服|关停|下线/.test(k))return" k-stop";
+ return"";
 }
-document.getElementById("highlights").innerHTML=DATA.highlights.map(hlHtml).join("");
+function hlHtml(h,date){
+ var link=h.sourceUrl?'<a class="src" href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">查看来源 ↗</a>':"";
+ return '<article class="hl"><div class="top"><span class="kind'+kindClass(h.kind||"")+'">'+esc(h.kind)+'</span>'
+  +(date?'<span class="date">'+esc(date)+'</span>':"")
+  +'</div><div class="txt">'+esc(h.text)+'</div>'+link+'</article>';
+}
+document.getElementById("highlights").innerHTML=DATA.highlights.map(function(h){return hlHtml(h,DATA.lastUpdated)}).join("");
 document.getElementById("history").innerHTML=(DATA.history||[]).map(function(day){
- return '<div class="histday"><h3>'+esc(day.date)+'</h3><div class="highlights">'+day.items.map(hlHtml).join("")+'</div></div>';
+ return '<div class="histday"><h3>'+esc(day.date)+'</h3><div class="items">'
+  +day.items.map(function(h){return hlHtml(h,"")}).join("")+'</div></div>';
 }).join("")||'<div class="note">暂无存档</div>';
 var region="all",cat="all",view="cards",sortKey="input";
 function filtered(){
@@ -114,40 +253,54 @@ function filtered(){
   return (c.name+" "+c.latestModel+" "+c.direction+" "+(c.productName||"")).toLowerCase().indexOf(q)>=0;
  });
 }
+function openBadge(c){
+ var o=c.openness||"";
+ if(/部分/.test(o))return '<span class="badge open">部分开源</span>';
+ if(/^闭源/.test(o)&&!/开源|开放/.test(o.replace(/^闭源/,"")))return '<span class="badge closed">闭源</span>';
+ if(/开源|开放权重/.test(o))return '<span class="badge open">开源 / 开放</span>';
+ return '<span class="badge closed">闭源</span>';
+}
+function hostOf(u){
+ try{return new URL(u).hostname}catch(e){return u}
+}
 function renderCards(list){
  document.getElementById("grid").innerHTML=list.length?list.map(function(c){
-  var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">'+esc(c.sourceUrl)+'</a>':"—";
-  var cats=(c.categories||[]).map(function(k){return '<span class="tag">'+esc(CATNAME[k]||k)+'</span>'}).join("");
+  var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">'+esc(hostOf(c.sourceUrl))+' ↗</a>':"—";
+  var cats=(c.categories||[]).map(function(k){return '<span class="badge">'+esc(CATNAME[k]||k)+'</span>'}).join("");
   return '<article class="card"><h3>'+esc(c.name)+'</h3>'
-  +'<div class="tags"><span class="tag '+c.region+'">'+(c.region==="china"?"中国":"海外")+'</span><span class="tag">'+esc(c.direction)+'</span>'+cats+'</div>'
-  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a><span class="dlapp">'+esc(c.productName)+'</span></div>'
+  +'<div class="direction">'+esc(c.direction)+'</div>'
+  +'<div class="badges"><span class="badge '+c.region+'">'+(c.region==="china"?"中国":"海外")+'</span>'+openBadge(c)+cats+'</div>'
   +'<div class="label">最新模型</div><div class="model">'+esc(c.latestModel)+'</div>'
-  +'<div class="label">突破 / 特点</div><div>'+esc(c.breakthrough)+'</div>'
+  +'<div class="label">突破 / 特点</div><div class="body">'+esc(c.breakthrough)+'</div>'
   +'<div class="label">价格</div><div class="price">'+esc(c.priceText)+'</div>'
   +'<div class="note">'+esc(c.priceNote)+'</div>'
-  +'<div class="meta"><div>开源/闭源：'+esc(c.openness)+'</div>'
-  +'<div>可用性：'+esc(c.availability)+'</div>'
-  +'<div>核实日期：'+esc(c.verifiedDate)+'</div>'
-  +'<div>来源：'+src+'</div></div></article>';
- }).join(""):'<div class="empty">没有匹配的公司或模型</div>';
+  +'<div class="meta">'
+  +'<div><span class="k">开源/闭源　</span>'+esc(c.openness)+'</div>'
+  +'<div><span class="k">可用性　</span>'+esc(c.availability)+'</div>'
+  +'<div><span class="k">核实日期　</span>'+esc(c.verifiedDate)+'</div>'
+  +'<div><span class="k">来源　</span>'+src+'</div></div>'
+  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a><span class="dlapp">'+esc(c.productName)+'</span></div>'
+  +'</article>';
+ }).join(""):'<div class="empty">没有匹配的公司或模型，换个关键词试试</div>';
 }
 var GROUPS=[
- {kind:"text",currency:"USD",title:"文本 API · 美元（输入/输出，每百万 token）"},
- {kind:"text",currency:"CNY",title:"文本 API · 人民币（输入/输出，每百万 token）"},
- {kind:"video",title:"视频生成（每秒）"},
- {kind:"image",title:"图像生成（每张）"},
- {kind:"voice",title:"语音 / 音乐"},
- {kind:"subscription",title:"订阅（每月，积分制不可与 API 价直接互比）"},
- {kind:"other",title:"其他口径"}
+ {kind:"text",currency:"USD",title:"文本 API · 美元",sub:"输入/输出，每百万 token"},
+ {kind:"text",currency:"CNY",title:"文本 API · 人民币",sub:"输入/输出，每百万 token"},
+ {kind:"video",title:"视频生成",sub:"每秒"},
+ {kind:"image",title:"图像生成",sub:"每张"},
+ {kind:"voice",title:"语音 / 音乐",sub:"按字符 / 次 / 月，见单位列"},
+ {kind:"subscription",title:"订阅",sub:"每月，积分制不可与 API 价直接互比"},
+ {kind:"other",title:"其他口径",sub:""}
 ];
 function money(cur,v){if(v==null)return"—";return (cur==="CNY"?"¥":"$")+v}
 function renderCompare(list){
  var rows=[];
  list.forEach(function(c){(c.compareRows||[]).forEach(function(r){rows.push({company:c.name,r:r})})});
  var noPrice=list.filter(function(c){return !(c.compareRows||[]).length});
- var html='<div class="toolbar" style="position:static;padding-top:0"><span class="count">排序：</span>'
-  +'<button data-sort="input"'+(sortKey==="input"?' class="active"':"")+'>按输入价</button>'
-  +'<button data-sort="output"'+(sortKey==="output"?' class="active"':"")+'>按输出价</button></div>';
+ var html='<div class="sortbar"><span class="count">排序方式</span><div class="seg" style="margin-left:0">'
+  +'<button data-sort="input"'+(sortKey==="input"?' class="active"':"")+'>按输入价 ↑</button>'
+  +'<button data-sort="output"'+(sortKey==="output"?' class="active"':"")+'>按输出价 ↑</button></div>'
+  +'<span class="count">同口径内从低到高，美元与人民币分开排</span></div>';
  GROUPS.forEach(function(g){
   var gr=rows.filter(function(x){return x.r.kind===g.kind&&(!g.currency||x.r.currency===g.currency)});
   if(!gr.length)return;
@@ -156,15 +309,15 @@ function renderCompare(list){
    if(av==null&&bv==null)return 0; if(av==null)return 1; if(bv==null)return -1;
    return av-bv;
   });
-  html+='<h3 style="font-size:15px;margin:14px 0 8px">'+esc(g.title)+'</h3><div class="tablewrap"><table>'
-   +'<tr><th>公司</th><th>模型/档位</th><th>输入价</th><th>输出价</th><th>单位</th><th>备注</th></tr>'
-   +gr.map(function(x){var r=x.r;return '<tr><td>'+esc(x.company)+'</td><td>'+esc(r.label)+'</td>'
+  html+='<h3 class="gtitle">'+esc(g.title)+'<span class="gn">'+esc(g.sub)+' · '+gr.length+' 项</span></h3>'
+   +'<div class="tablewrap"><table><thead><tr><th>公司</th><th>模型 / 档位</th><th>输入价</th><th>输出价</th><th>单位</th><th>备注</th></tr></thead><tbody>'
+   +gr.map(function(x){var r=x.r;return '<tr><td class="co">'+esc(x.company)+'</td><td>'+esc(r.label)+'</td>'
     +'<td class="num">'+money(r.currency,r.input)+'</td><td class="num">'+money(r.currency,r.output)+'</td>'
-    +'<td>'+esc(r.unit)+'</td><td class="note">'+esc(r.note||"")+'</td></tr>'}).join("")
-   +'</table></div>';
+    +'<td>'+esc(r.unit)+'</td><td><span class="note">'+esc(r.note||"")+'</span></td></tr>'}).join("")
+   +'</tbody></table></div>';
  });
  if(noPrice.length){
-  html+='<div class="note" style="padding-bottom:20px">暂无可比价格（企业定价或待核实）：'
+  html+='<div class="note noprice">暂无可比价格（企业定价或待核实）：'
    +noPrice.map(function(c){return esc(c.name)}).join("、")+'</div>';
  }
  document.getElementById("compare").innerHTML=html;
@@ -174,7 +327,7 @@ function renderCompare(list){
 }
 function render(){
  var list=filtered();
- document.getElementById("count").textContent="共 "+list.length+" 家";
+ document.getElementById("count").innerHTML="当前显示 <b>"+list.length+"</b> 家（共 "+DATA.companies.length+" 家）";
  document.getElementById("grid").style.display=view==="cards"?"":"none";
  document.getElementById("compare").style.display=view==="compare"?"":"none";
  if(view==="cards")renderCards(list);else renderCompare(list);
