@@ -36,6 +36,10 @@ input[type=search]{flex:1;min-width:180px;padding:8px 14px;border:1px solid #b9c
 .meta div{margin:2px 0}
 a{color:#146c3c;word-break:break-all}
 footer{padding:6px 0 34px;font-size:12.5px;color:#7a8a99}
+.dlrow{display:flex;align-items:center;gap:9px;margin:10px 0 2px;flex-wrap:wrap}
+.dlbtn{display:inline-block;background:#14532d;color:#fff!important;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 18px;border-radius:22px;box-shadow:0 1px 4px rgba(20,83,45,.35)}
+.dlbtn:hover{background:#1a7f4b}
+.dlapp{font-size:12.5px;color:#5b6b7a}
 .empty{grid-column:1/-1;text-align:center;color:#7a8a99;padding:34px 0}
 @media(max-width:430px){.grid,.highlights{grid-template-columns:1fr}h1{font-size:25px}}
 </style>
@@ -98,6 +102,33 @@ var COMPANIES=[
 {name:"小米",region:"china",direction:"端侧 · 开源",latestModel:"MiMo-V2.6",breakthrough:"端侧与开源小模型路线。",priceText:"待核实",priceNote:"权重免费与托管 API 价格待核实",openness:"开源",availability:"权重可下载",sourceUrl:null,verifiedDate:"2026-12-26"},
 {name:"快手可灵 Kling",region:"china",direction:"视频生成 · 性价比",latestModel:"Kling 3.0",breakthrough:"性价比高，原生音频。",priceText:"$10 / 月起",priceNote:"订阅入门档，实际用量受积分限制；API 另计",openness:"闭源",availability:"订阅在售",sourceUrl:null,verifiedDate:"2026-12-26"}
 ];
+var APPS={
+"OpenAI":["ChatGPT","https://openai.com/chatgpt/download/","下载官方应用"],
+"Anthropic":["Claude","https://claude.com/download","下载官方应用"],
+"Google":["Gemini","https://gemini.google/desktop/","下载官方应用"],
+"xAI":["Grok","https://grok.com/","下载官方应用"],
+"Meta":["Meta AI","https://meta.ai/","下载官方应用"],
+"Mistral":["Vibe（原 Le Chat）","https://chat.mistral.ai/","下载官方应用"],
+"Microsoft":["Microsoft Copilot","https://www.copilot.com/","下载官方应用"],
+"Amazon":["Amazon Bedrock","https://aws.amazon.com/bedrock/","打开官方入口"],
+"Cohere":["Cohere Command","https://cohere.com/command","打开官方入口"],
+"Runway":["Runway","https://app.runwayml.com/","打开官方入口"],
+"ElevenLabs":["ElevenLabs","https://elevenlabs.io/","下载官方应用"],
+"DeepSeek":["DeepSeek","https://www.deepseek.com/download","下载官方应用"],
+"阿里千问":["千问","https://www.qianwen.com/","下载官方应用"],
+"字节豆包":["豆包","https://www.doubao.com/download/mobile","下载官方应用"],
+"Kimi（月之暗面）":["Kimi","https://www.kimi.com/products/download","下载官方应用"],
+"智谱 GLM":["智谱清言","https://chatglm.cn/","下载官方应用"],
+"MiniMax":["海螺AI","https://hailuoai.com/app-download","下载官方应用"],
+"腾讯混元":["腾讯元宝","https://yuanbao.tencent.com/","下载官方应用"],
+"百度文心":["文心","https://wenxin.baidu.com/home","下载官方应用"],
+"阶跃星辰":["阶跃AI（问小跃）","https://chat.stepfun.com/","下载官方应用"],
+"商汤":["商量 SenseChat","https://chat.sensetime.com/","打开官方入口"],
+"科大讯飞":["讯飞星火","https://xinghuo.xfyun.cn/app/download","下载官方应用"],
+"小米":["Xiaomi MiMo","https://mimo.xiaomi.com/","打开官方入口"],
+"快手可灵 Kling":["可灵AI","https://klingai.com/app","打开官方入口"]
+};
+COMPANIES.forEach(function(c){var a=APPS[c.name];if(a){c.appName=a[0];c.appUrl=a[1];c.appLabel=a[2];}});
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 document.getElementById("highlights").innerHTML=HIGHLIGHTS.map(function(h){
  var link=h.sourceUrl?' <a href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">来源</a>':"";
@@ -116,6 +147,7 @@ function render(){
   var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">'+esc(c.sourceUrl)+'</a>':"—";
   return '<article class="card"><h3>'+esc(c.name)+'</h3>'
   +'<div class="tags"><span class="tag '+c.region+'">'+(c.region==="china"?"中国":"海外")+'</span><span class="tag">'+esc(c.direction)+'</span></div>'
+  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.appUrl)+'" target="_blank" rel="noopener">'+esc(c.appLabel)+' ↓</a><span class="dlapp">'+esc(c.appName)+'</span></div>'
   +'<div class="label">最新模型</div><div class="model">'+esc(c.latestModel)+'</div>'
   +'<div class="label">突破 / 特点</div><div>'+esc(c.breakthrough)+'</div>'
   +'<div class="label">价格</div><div class="price">'+esc(c.priceText)+'</div>'
