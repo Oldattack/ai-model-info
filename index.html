@@ -138,6 +138,18 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.85);
 .bfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
  font-size:12px;color:#9aa3ba;letter-spacing:.08em}
 .bfoot b{color:#fff;font-variant-numeric:tabular-nums;font-weight:600}
+.heroright{display:flex;flex-direction:column;gap:18px;min-width:0}
+.shopcard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px 28px;
+ box-shadow:var(--shadow)}
+.shopcard h3{margin:0;font-size:27px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.shopcard p{margin:10px 0 20px;font-family:var(--display);font-size:15px;font-weight:500;
+ letter-spacing:.04em;color:var(--muted)}
+.shoprow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.shopbtn{display:inline-flex;align-items:center;background:#4176e6;color:#fff;text-decoration:none;
+ border-radius:26px;padding:12px 30px;font-size:15px;font-weight:550;letter-spacing:.06em;
+ transition:background .2s,transform .2s}
+.shopbtn:hover{background:var(--ink);transform:translateY(-1px)}
+.shopnote{font-size:13px;color:var(--muted);letter-spacing:.08em}
 
 /* —— 区块标题：编号 + 英文 —— */
 section{padding:76px 0 4px;scroll-margin-top:86px}
@@ -375,12 +387,22 @@ footer .fbrand{font-family:var(--display);letter-spacing:.4em;font-size:10.5px;c
    <button type="button" data-quick="view:compare">价格对比</button>
   </div>
  </div>
- <aside class="bento rv" aria-label="数据概览">
-  <div class="bhead"><span>DATA BOARD</span><span class="live"><i></i>LIVE</span></div>
-  <div class="bgrid" id="bgrid"></div>
-  <div class="dist" id="dist"></div>
-  <div class="bfoot"><span>最近核实</span><b id="bupdated"></b></div>
- </aside>
+ <div class="heroright rv">
+  <aside class="bento" aria-label="数据概览">
+   <div class="bhead"><span>DATA BOARD</span><span class="live"><i></i>LIVE</span></div>
+   <div class="bgrid" id="bgrid"></div>
+   <div class="dist" id="dist"></div>
+   <div class="bfoot"><span>最近核实</span><b id="bupdated"></b></div>
+  </aside>
+  <aside class="shopcard" aria-label="AI 多平台代充">
+   <h3>AI 多平台代充</h3>
+   <p>GPT · Codex · Gemini · Muse</p>
+   <div class="shoprow">
+    <a class="shopbtn" href="https://wzyp.cn/shop/Vincent" target="_blank" rel="noopener noreferrer">进店看看</a>
+    <span class="shopnote">第三方渠道</span>
+   </div>
+  </aside>
+ </div>
 </header>
 <section id="signals">
  <div class="shead rv"><span class="no">01</span><div class="tt"><h2>近期重要变化</h2><span class="en">SIGNAL FEED</span></div>
