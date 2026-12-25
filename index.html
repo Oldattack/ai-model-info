@@ -268,7 +268,6 @@ section{padding:96px 0 0;scroll-margin-top:86px}
  text-decoration:none;font-weight:550;font-size:14px;letter-spacing:.03em;
  padding:12px 26px;border-radius:26px;min-height:45px;transition:background .2s ease,transform .2s ease}
 .dlbtn:hover{background:var(--blue);transform:translateY(-1px)}
-.dlapp{font-size:12.5px;color:var(--muted);letter-spacing:.03em}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:56px 0;border-radius:22px;
  background:var(--paper);border:1px dashed var(--line2)}
 
@@ -316,7 +315,7 @@ footer .fbrand{font-family:var(--display);letter-spacing:.4em;font-size:10.5px;c
 *{min-width:0}
 body{overflow-x:hidden}
 .card{cursor:pointer}
-.card h3,.direction,.model,.body,.note,.dlapp,.hl .txt,.shopcard h3,.shopcard p{overflow-wrap:anywhere;word-break:break-word}
+.card h3,.direction,.model,.body,.note,.hl .txt,.shopcard h3,.shopcard p{overflow-wrap:anywhere;word-break:break-word}
 .chead>div{flex:1;min-width:0}
 .direction{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .model{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -609,7 +608,7 @@ function renderCards(list){
   +'<div class="badges">'+openBadge(c)+cats+'</div>'
   +'<div class="label">最新模型 LATEST</div><div class="model">'+esc(c.latestModel)+'</div>'
   +'<div class="label">突破 / 特点 BREAKTHROUGH</div><div class="body">'+esc(c.breakthrough)+'</div>'
-  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a><span class="dlapp">'+esc(c.productName)+'</span>'
+  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a>'
   +'<button type="button" class="detailbtn">查看详情</button></div>'
   +'</article>';
  }).join(""):'<div class="empty">没有匹配的公司或模型，换个关键词试试</div>';
@@ -635,7 +634,7 @@ function openDetail(name){
  +'<div><span class="k">可用性</span>'+esc(c.availability)+'</div>'
  +'<div><span class="k">核实日期</span>'+esc(c.verifiedDate)+'</div>'
  +'<div><span class="k">来源</span>'+src+'</div></div>'
- +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a><span class="dlapp">'+esc(c.productName)+'</span></div>';
+ +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a></div>';
  var w=document.getElementById("modalwrap");w.classList.add("open");w.setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
  document.getElementById("modalClose").addEventListener("click",closeDetail);
