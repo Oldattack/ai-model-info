@@ -143,8 +143,24 @@ section{padding:96px 0 0;scroll-margin-top:86px}
 .shead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin-bottom:12px;min-width:30px}
 .shead .hint{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px;white-space:nowrap}
 
-/* —— 近期变化：横向大卡信息流 —— */
-.hlrow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* —— 近期变化：紧凑双列列表 —— */
+#signals .shead{margin-bottom:20px}
+.hlrow{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;
+ background:var(--paper);border:1px solid var(--line);border-radius:22px;
+ box-shadow:var(--shadow);padding:6px 24px}
+#highlights .hl{display:grid;grid-template-columns:26px auto 1fr auto;align-items:center;column-gap:12px;
+ padding:11px 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+ background:transparent;box-shadow:none}
+#highlights .hl:nth-last-child(-n+2){border-bottom:0}
+#highlights .hl:hover{transform:none;border-color:var(--line);box-shadow:none}
+#highlights .idx{position:static;font-size:15px;font-weight:600;color:var(--muted);
+ -webkit-text-stroke:0;font-variant-numeric:tabular-nums}
+#highlights .kind{padding:3px 10px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+#highlights .txt{font-size:14px;line-height:1.55;font-weight:450;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#highlights .meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
+#highlights .date{font-size:11px}
+#highlights a.src{font-size:12px}
 .hl{position:relative;border-radius:22px;overflow:hidden;
  padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;color:var(--ink2);
  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);
@@ -331,7 +347,8 @@ body{overflow-x:hidden}
  .navlinks{display:none}
 }
 @media(max-width:900px){
- .hlrow{grid-template-columns:repeat(2,1fr)}
+ .hlrow{grid-template-columns:1fr}
+ #highlights .hl:nth-last-child(2){border-bottom:1px solid var(--line)}
  .hero{grid-template-columns:1fr;padding-top:48px}
   .toolbar{position:static}
 }
@@ -352,7 +369,9 @@ body{overflow-x:hidden}
  .herosearch button{padding:0 22px}
  .shead .hint{display:none}
  .histday .items{grid-template-columns:1fr}
- .hlrow{grid-template-columns:1fr}
+ .hlrow{grid-template-columns:1fr;padding:4px 16px}
+ #highlights .hl{grid-template-columns:24px auto 1fr;column-gap:9px;padding:10px 0}
+ #highlights .meta{grid-column:3;flex-direction:row;align-items:center;gap:12px;margin-top:2px}
  .meta{grid-template-columns:1fr}
  .dlbtn{flex:1;justify-content:center}
  section{padding-top:64px} footer{margin-top:64px} .shead{margin-bottom:24px}
@@ -502,19 +521,25 @@ function kindClass(k){
  if(/停服|关停|下线/.test(k))return" k-stop";
  return"";
 }
-function hlHtml(h,date,idx){
+function hlHtml(h,date,idx,compact){
  var link=h.sourceUrl?'<a class="src" href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">查看来源 ↗</a>':"<span></span>";
  var num=idx!=null?'<span class="idx">'+(idx<9?"0":"")+(idx+1)+'</span>':"";
  var ev=(h.text||"").match(/(\d{1,2}\/\d{1,2})/);
  var dates=[];
  if(ev)dates.push("事件 "+ev[1]);
  if(date)dates.push("核实 "+date);
+ var dateHtml=dates.length?'<span class="date">'+esc(dates.join(" · "))+'</span>':"";
+ if(compact){
+  return '<article class="hl">'+num+'<span class="kind'+kindClass(h.kind||"")+'">'+esc(h.kind)+'</span>'
+   +'<div class="txt" title="'+esc(h.text)+'">'+esc(h.text)+'</div>'
+   +'<div class="meta">'+dateHtml+link+'</div></article>';
+ }
  return '<article class="hl">'+num+'<div class="top"><span class="kind'+kindClass(h.kind||"")+'">'+esc(h.kind)+'</span>'
-  +(dates.length?'<span class="date">'+esc(dates.join(" · "))+'</span>':"")
+  +dateHtml
   +'</div><div class="txt">'+esc(h.text)+'</div>'
   +'<div class="foot">'+link+'</div></article>';
 }
-document.getElementById("highlights").innerHTML=DATA.highlights.map(function(h,i){return hlHtml(h,DATA.lastUpdated,i)}).join("");
+document.getElementById("highlights").innerHTML=DATA.highlights.map(function(h,i){return hlHtml(h,DATA.lastUpdated,i,true)}).join("");
 document.getElementById("history").innerHTML=(DATA.history||[]).map(function(day){
  return '<div class="histday"><h3>'+esc(day.date)+'</h3><div class="items">'
   +day.items.map(function(h){return hlHtml(h,"",null)}).join("")+'</div></div>';
