@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全球 AI 模型信息 · GLOBAL AI MODEL INTELLIGENCE</title>
+<title>全球 AI 模型信息</title>
 <meta name="description" content="全球主要 AI 公司最新模型、突破方向、价格与官方下载入口一览">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-3%20-15%2064%2064%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27oai-clip%27%3E%3Crect%20x%3D%270%27%20y%3D%272%27%20width%3D%2758%27%20height%3D%2715%27%2F%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2717%27%20r%3D%2715%27%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%27oai-band%27%3E%3Crect%20x%3D%270%27%20y%3D%272%27%20width%3D%2758%27%20height%3D%2730%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2718%27%20cy%3D%2717%27%20r%3D%2713.2%27%20fill%3D%27none%27%20stroke%3D%27%230f121a%27%20stroke-width%3D%273.6%27%2F%3E%3Cpath%20d%3D%27M18%2035%2033%204.2%27%20fill%3D%27none%27%20stroke%3D%27%234176e6%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27%20clip-path%3D%27url%28%23oai-clip%29%27%2F%3E%3Cpath%20d%3D%27M33%204.2%2048%2035%27%20fill%3D%27none%27%20stroke%3D%27%234176e6%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27%20clip-path%3D%27url%28%23oai-band%29%27%2F%3E%3Cpath%20d%3D%27M54%2010.5v19.7%27%20fill%3D%27none%27%20stroke%3D%27%234176e6%27%20stroke-width%3D%273.6%27%20stroke-linecap%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2754%27%20cy%3D%274.1%27%20r%3D%272.1%27%20fill%3D%27%234176e6%27%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -55,7 +55,6 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.85);
 .mark{flex:none;display:flex;align-items:center;overflow:visible;padding:2px 0 2px 2px}
 .mark svg{height:32px;width:auto;display:block;overflow:visible}
 .logo b{font-size:16.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
-.logo small{display:block;font-family:var(--display);font-size:9px;letter-spacing:.34em;color:var(--muted);font-weight:500}
 .navlinks{display:flex;gap:4px;margin-left:10px}
 .navlinks a{color:var(--ink2);text-decoration:none;font-size:13.5px;padding:8px 13px;border-radius:20px;letter-spacing:.04em;transition:all .2s}
 .navlinks a:hover{background:var(--ink);color:#fff}
@@ -66,29 +65,17 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.85);
 .updated i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .updated b{color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
-.search{flex:none;width:250px;position:relative}
-.search input{width:100%;padding:10px 16px 10px 38px;border:1px solid var(--line);border-radius:24px;
- font-size:13.5px;background:var(--paper);color:var(--ink);transition:border-color .2s,box-shadow .2s}
-.search input::placeholder{color:var(--muted)}
-.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,107,254,.14)}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
 
 /* —— Hero：编辑式不对称 —— */
 .hero{position:relative;padding:72px 0 0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(340px,.72fr);
  gap:clamp(28px,4.5vw,64px);align-items:center}
-.ghost{position:absolute;top:6px;right:-8px;z-index:-1;font-family:var(--display);font-weight:700;
- font-size:clamp(120px,17vw,238px);line-height:1;letter-spacing:-.02em;color:transparent;
- -webkit-text-stroke:1.5px rgba(77,107,254,.14);user-select:none;pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:550;letter-spacing:.3em;color:var(--blue);
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:550;letter-spacing:.14em;color:var(--blue);
  border:1px solid rgba(77,107,254,.32);background:var(--blue-soft);border-radius:20px;padding:7px 16px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2.4s infinite}
 .hero h1{margin:28px 0 0;font-size:clamp(54px,7.6vw,104px);line-height:1.12;font-weight:300;letter-spacing:.03em}
 .hero h1 .row{display:block}
 .hero h1 .blue{color:var(--blue);font-weight:420}
 .hero h1 .thin{font-weight:200;color:var(--ink2)}
-.hero .en{display:flex;align-items:center;gap:16px;margin-top:26px;font-family:var(--display);
- font-size:12px;font-weight:500;letter-spacing:.5em;color:var(--muted)}
-.hero .en::after{content:"";height:1px;flex:0 0 120px;background:linear-gradient(90deg,var(--blue),transparent)}
 .hero p{margin:22px 0 34px;color:var(--ink2);font-size:16.5px;font-weight:350;line-height:1.85;max-width:600px}
 .hero p b{color:var(--ink);font-weight:600}
 .herosearch{display:flex;gap:10px;max-width:600px}
@@ -116,9 +103,7 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.85);
  background-size:auto,22px 22px}
 .bento>*{position:relative}
 .bento .bhead{display:flex;align-items:center;justify-content:space-between;gap:12px;
- font-family:var(--display);font-size:10.5px;letter-spacing:.34em;color:#9aa3ba}
-.bento .bhead .live{display:inline-flex;align-items:center;gap:7px;color:#c6d0ff}
-.bento .bhead .live i{width:7px;height:7px;border-radius:50%;background:#5b7bff;animation:pulse 2.4s infinite}
+ font-family:var(--display);font-size:12px;letter-spacing:.14em;color:#9aa3ba}
 .bgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:20px}
 .bcell{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:20px}
 .bcell.big{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
@@ -135,9 +120,6 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.85);
 .dist .legend{display:flex;justify-content:space-between;margin-top:11px;font-size:12.5px;color:#c3c9da;letter-spacing:.05em}
 .dist .legend b{color:#fff;font-variant-numeric:tabular-nums}
 .dist .legend .dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:7px;vertical-align:0}
-.bfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
- font-size:12px;color:#9aa3ba;letter-spacing:.08em}
-.bfoot b{color:#fff;font-variant-numeric:tabular-nums;font-weight:600}
 .heroright{display:flex;flex-direction:column;gap:18px;min-width:0}
 .shopcard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px 28px;
  box-shadow:var(--shadow)}
@@ -158,19 +140,12 @@ section{padding:96px 0 0;scroll-margin-top:86px}
  -webkit-text-stroke:1.4px rgba(77,107,254,.55)}
 .shead .tt{min-width:0}
 .shead h2{margin:0;font-size:clamp(27px,3.6vw,40px);font-weight:380;letter-spacing:.05em;line-height:1.2}
-.shead .en{display:block;font-family:var(--display);font-size:10.5px;font-weight:500;letter-spacing:.42em;color:var(--muted);margin-top:7px}
 .shead .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);margin-bottom:12px;min-width:30px}
 .shead .hint{font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:8px;white-space:nowrap}
-.arrowbtns{display:flex;gap:8px;margin-bottom:2px}
-.arrowbtns button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--paper);
- color:var(--ink);font-size:17px;cursor:pointer;transition:all .2s;line-height:1}
-.arrowbtns button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* —— 近期变化：横向大卡信息流 —— */
-.hlrow{display:flex;gap:20px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;
- scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.hlrow::-webkit-scrollbar{display:none}
-.hl{position:relative;flex:0 0 408px;max-width:88vw;scroll-snap-align:start;border-radius:22px;overflow:hidden;
+.hlrow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hl{position:relative;border-radius:22px;overflow:hidden;
  padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;color:var(--ink2);
  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);
  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
@@ -183,7 +158,6 @@ section{padding:96px 0 0;scroll-margin-top:86px}
 .hl .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
 .hl a.src{font-size:13px;text-decoration:none;color:var(--blue);font-weight:550}
 .hl a.src:hover{text-decoration:underline}
-.hl .sig{font-family:var(--display);font-size:10px;letter-spacing:.3em;color:var(--muted)}
 .kind{display:inline-block;border-radius:20px;padding:4px 14px;font-size:11.5px;font-weight:650;letter-spacing:.12em;
  color:var(--blue);background:var(--blue-soft);border:1px solid rgba(77,107,254,.28)}
 .kind.k-price{color:#b45309;background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.34)}
@@ -214,8 +188,8 @@ section{padding:96px 0 0;scroll-margin-top:86px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;padding-bottom:0}
 .card{grid-column:span 2;position:relative;border-radius:22px;padding:26px;display:flex;flex-direction:column;
  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;
- opacity:0;transform:translateY(24px);
- transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1),border-color .25s ease,box-shadow .3s ease}
+ opacity:0;transform:translateY(10px);
+ transition:opacity .28s ease,transform .28s ease,border-color .25s ease,box-shadow .3s ease}
 .card.in{opacity:1;transform:translateY(0)}
 .card:hover{border-color:var(--line2);box-shadow:var(--shadow-h)}
 .card.in:hover{transform:translateY(-4px)}
@@ -242,7 +216,7 @@ section{padding:96px 0 0;scroll-margin-top:86px}
  background:#f3f4f7;color:var(--ink2);border:1px solid var(--line)}
 .badge.open{color:#6d28d9;background:rgba(124,58,237,.06);border-color:rgba(124,58,237,.22)}
 .badge.closed{color:var(--muted)}
-.label{font-size:10px;font-weight:650;letter-spacing:.32em;color:var(--muted);margin:19px 0 6px}
+.label{font-size:11px;font-weight:650;letter-spacing:.14em;color:var(--muted);margin:19px 0 6px}
 .model{font-weight:620;color:var(--ink);letter-spacing:.01em;font-size:15.5px;line-height:1.6}
 .card.featured .model{font-size:18px}
 .body{font-size:13.5px;color:var(--ink2);line-height:1.75}
@@ -264,10 +238,10 @@ section{padding:96px 0 0;scroll-margin-top:86px}
 .meta a{color:var(--blue);text-decoration:none;word-break:break-all}
 .meta a:hover{text-decoration:underline}
 .dlrow{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
-.dlbtn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;
- text-decoration:none;font-weight:550;font-size:14px;letter-spacing:.03em;
- padding:12px 26px;border-radius:26px;min-height:45px;transition:background .2s ease,transform .2s ease}
-.dlbtn:hover{background:var(--blue);transform:translateY(-1px)}
+.dlbtn{display:inline-flex;align-items:center;gap:7px;background:none;color:var(--ink2)!important;
+ border:1px solid var(--line2);text-decoration:none;font-weight:500;font-size:13.5px;letter-spacing:.03em;
+ padding:11px 22px;border-radius:26px;min-height:45px;transition:border-color .2s ease,color .2s ease}
+.dlbtn:hover{border-color:var(--blue);color:var(--blue)!important}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:56px 0;border-radius:22px;
  background:var(--paper);border:1px dashed var(--line2)}
 
@@ -289,6 +263,16 @@ td.co{font-weight:620;white-space:nowrap;color:var(--ink)}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:680;font-size:15.5px;color:var(--blue-d)}
 td .note{margin:0}
 .noprice{padding:18px 2px 4px}
+.cmpnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.cmpnav a{border:1px solid var(--line2);background:var(--paper);color:var(--ink2);text-decoration:none;
+ border-radius:20px;padding:7px 17px;font-size:13px;transition:all .2s}
+.cmpnav a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.gtitle{scroll-margin-top:190px}
+#compare{scroll-margin-top:190px}
+.promobadge{display:inline-block;margin-left:8px;border-radius:12px;padding:2px 10px;font-size:11px;font-weight:650;
+ color:#b45309;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);white-space:nowrap}
+tr.promo td{background:rgba(245,158,11,.05)}
+@media(max-width:900px){.gtitle,#compare{scroll-margin-top:86px}}
 
 /* —— 历史存档 —— */
 .timeline{position:relative;margin-left:9px;padding-left:34px}
@@ -307,7 +291,7 @@ footer{padding:40px 0 56px;font-size:12.5px;color:var(--muted);margin-top:96px;l
 footer .fbrand{font-family:var(--display);letter-spacing:.4em;font-size:10.5px;color:var(--ink2);margin-bottom:12px}
 
 /* —— 入场动效 —— */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.rv{opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .28s ease}
 .rv.in{opacity:1;transform:none}
 
 
@@ -321,8 +305,8 @@ body{overflow-x:hidden}
 .model{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .card.featured .body{-webkit-line-clamp:5}
-.detailbtn{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:14px;font-weight:550;padding:11px 22px;border-radius:26px;cursor:pointer;min-height:45px}
-.detailbtn:hover{border-color:var(--blue);color:var(--blue)}
+.detailbtn{background:var(--ink);border:0;color:#fff;font:inherit;font-size:14px;font-weight:550;padding:12px 28px;border-radius:26px;cursor:pointer;min-height:45px;transition:background .2s ease,transform .2s ease}
+.detailbtn:hover{background:var(--blue);transform:translateY(-1px)}
 .modalwrap{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(13,16,24,.45);backdrop-filter:blur(6px)}
 .modalwrap.open{display:flex}
 .modal{background:var(--paper);border-radius:26px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:34px;position:relative;box-shadow:0 30px 80px -20px rgba(13,16,24,.45)}
@@ -338,16 +322,15 @@ body{overflow-x:hidden}
  .navlinks{display:none}
 }
 @media(max-width:900px){
+ .hlrow{grid-template-columns:repeat(2,1fr)}
  .hero{grid-template-columns:1fr;padding-top:48px}
- .ghost{font-size:150px;top:-6px}
- .toolbar{position:static}
+  .toolbar{position:static}
 }
 @media(max-width:680px){
  .wrap{padding:0 16px}
  .grid{grid-template-columns:1fr}
  .card,.card.featured{grid-column:span 1;padding:22px}
- .search{display:none}
- .updated{margin-left:auto}
+  .updated{margin-left:auto}
  .seg{margin-left:0}
  .sep{display:none}
  .bgrid{grid-template-columns:1fr 1fr}
@@ -356,6 +339,7 @@ body{overflow-x:hidden}
  .herosearch button{padding:0 22px}
  .shead .hint{display:none}
  .histday .items{grid-template-columns:1fr}
+ .hlrow{grid-template-columns:1fr}
  .meta{grid-template-columns:1fr}
  .dlbtn{flex:1;justify-content:center}
  section{padding-top:64px} footer{margin-top:64px} .shead{margin-bottom:24px}
@@ -371,26 +355,20 @@ body{overflow-x:hidden}
 <body>
 <div class="bgfx" aria-hidden="true"></div>
 <nav><div class="wrap navin">
- <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 58 34" role="img" aria-label="OAi"><defs><clipPath id="oai-clip"><rect x="0" y="2" width="58" height="15"/><circle cx="18" cy="17" r="15"/></clipPath><clipPath id="oai-band"><rect x="0" y="2" width="58" height="30"/></clipPath></defs><circle cx="18" cy="17" r="13.2" fill="none" stroke="#0f121a" stroke-width="3.6"/><path d="M18 35 33 4.2" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#oai-clip)"/><path d="M33 4.2 48 35" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#oai-band)"/><path d="M54 10.5v19.7" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round"/><circle cx="54" cy="4.1" r="2.1" fill="#4176e6"/></svg></span><span><b>全球 AI 模型信息</b><small>MODEL INTELLIGENCE</small></span></a>
+ <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 58 34" role="img" aria-label="OAi"><defs><clipPath id="oai-clip"><rect x="0" y="2" width="58" height="15"/><circle cx="18" cy="17" r="15"/></clipPath><clipPath id="oai-band"><rect x="0" y="2" width="58" height="30"/></clipPath></defs><circle cx="18" cy="17" r="13.2" fill="none" stroke="#0f121a" stroke-width="3.6"/><path d="M18 35 33 4.2" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#oai-clip)"/><path d="M33 4.2 48 35" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#oai-band)"/><path d="M54 10.5v19.7" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round"/><circle cx="54" cy="4.1" r="2.1" fill="#4176e6"/></svg></span><span><b>全球 AI 模型信息</b></span></a>
  <div class="navlinks">
   <a href="#signals"><i>01</i>重要变化</a>
   <a href="#companies"><i>02</i>公司与模型</a>
   <a href="#archive"><i>03</i>历史存档</a>
  </div>
  <span class="updated"><i></i>核实日期 <b id="updated"></b></span>
- <div class="search">
-  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-  <input type="search" id="q" placeholder="搜索公司或模型…" aria-label="搜索公司或模型">
- </div>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
- <div class="ghost" aria-hidden="true">AI·27</div>
  <div class="rv">
-  <span class="eyebrow">LIVE · 每日核实更新</span>
+  <span class="eyebrow">每日核实更新</span>
   <h1><span class="row">全球 <span class="blue">AI</span></span>
-  <span class="row">模型<span class="thin">情报</span>中心</span></h1>
-  <span class="en">GLOBAL AI MODEL INTELLIGENCE</span>
+  <span class="row">模型<span class="thin">信息</span></span></h1>
   <p>每家公司的主打方向、最新模型、<b>真正突破</b>与<b>价格</b>，附官方下载入口。从旗舰大模型到视频、语音与开源权重，一页看清全球格局。</p>
   <div class="herosearch">
    <div class="box">
@@ -409,10 +387,9 @@ body{overflow-x:hidden}
  </div>
  <div class="heroright rv">
   <aside class="bento" aria-label="数据概览">
-   <div class="bhead"><span>DATA BOARD</span><span class="live"><i></i>LIVE</span></div>
+   <div class="bhead"><span>数据概览</span></div>
    <div class="bgrid" id="bgrid"></div>
    <div class="dist" id="dist"></div>
-   <div class="bfoot"><span>最近核实</span><b id="bupdated"></b></div>
   </aside>
   <aside class="shopcard" aria-label="AI 多平台代充">
    <h3>AI 多平台代充</h3>
@@ -425,13 +402,12 @@ body{overflow-x:hidden}
  </div>
 </header>
 <section id="signals">
- <div class="shead rv"><span class="no">01</span><div class="tt"><h2>近期重要变化</h2><span class="en">SIGNAL FEED</span></div>
- <span class="rule"></span><span class="hint">横向滑动查看全部</span>
- <div class="arrowbtns"><button type="button" id="hlPrev" aria-label="上一条">←</button><button type="button" id="hlNext" aria-label="下一条">→</button></div></div>
+ <div class="shead rv"><span class="no">01</span><div class="tt"><h2>近期重要变化</h2></div>
+ <span class="rule"></span></div>
  <div class="hlrow" id="highlights"></div>
 </section>
 <section id="companies">
- <div class="shead rv"><span class="no">02</span><div class="tt"><h2>公司与模型</h2><span class="en">COMPANIES &amp; MODELS</span></div>
+ <div class="shead rv"><span class="no">02</span><div class="tt"><h2>公司与模型</h2></div>
  <span class="rule"></span><span class="hint">重点公司大卡置顶</span></div>
  <div class="toolbar" id="toolbar">
   <div class="fgroup"><span class="flabel">地区</span>
@@ -459,11 +435,11 @@ body{overflow-x:hidden}
  <div id="compare" style="display:none"></div>
 </section>
 <section id="archive">
- <div class="shead rv"><span class="no">03</span><div class="tt"><h2>历史变化存档</h2><span class="en">ARCHIVE</span></div>
+ <div class="shead rv"><span class="no">03</span><div class="tt"><h2>历史变化存档</h2></div>
  <span class="rule"></span><span class="hint">按日期留档，可回看降价与新模型</span></div>
  <div class="timeline" id="history"></div>
 </section>
-<footer><div class="fbrand">GLOBAL AI MODEL INTELLIGENCE</div>
+<footer><div class="fbrand">全球 AI 模型信息</div>
 价格为核实日期的公开刊例价或价格追踪价，活动价、峰谷价、长上下文跳价已在口径中标注；实际下单前请核对官方页面。文本价格除注明外为输入 / 输出、每百万 token。价格对比中美元与人民币分开排序，不做汇率换算；订阅、视频、图像、语音口径不同，不可直接互比。<br>本站字体：思源黑体 Noto Sans SC、Inter、Space Grotesk（SIL Open Font License 1.1，子集化内嵌）。</footer>
 </div>
 <div class="modalwrap" id="modalwrap" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal" id="modal"></div></div>
@@ -495,32 +471,18 @@ function avatarHtml(c){
 }
 var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("updated").textContent=DATA.lastUpdated;
-document.getElementById("bupdated").textContent=DATA.lastUpdated;
 var overseas=DATA.companies.filter(function(c){return c.region==="overseas"}).length;
 var china=DATA.companies.length-overseas;
 var ovPct=DATA.companies.length?Math.round(overseas/DATA.companies.length*100):0;
 document.getElementById("bgrid").innerHTML=
- '<div class="bcell big"><div class="n" data-count="'+DATA.companies.length+'">0</div><div class="t">覆盖公司</div>'
- +'<div class="sub">COMPANIES TRACKED<br>旗舰 · 视频 · 语音 · 开源</div></div>'
- +'<div class="bcell"><div class="n" data-count="'+DATA.highlights.length+'">0</div><div class="t">近期重要变化</div></div>'
- +'<div class="bcell"><div class="n" data-count="'+(DATA.history||[]).length+'">0</div><div class="t">存档天数</div></div>';
+ '<div class="bcell big"><div class="n">'+DATA.companies.length+'</div><div class="t">覆盖公司</div>'
+ +'<div class="sub">旗舰 · 视频 · 语音 · 开源</div></div>'
+ +'<div class="bcell"><div class="n">'+DATA.highlights.length+'</div><div class="t">近期重要变化</div></div>'
+ +'<div class="bcell"><div class="n">'+(DATA.history||[]).length+'</div><div class="t">存档天数</div></div>';
 document.getElementById("dist").innerHTML=
  '<div class="bar"><i class="ov" style="width:'+ovPct+'%"></i><i class="cn" style="width:'+(100-ovPct)+'%"></i></div>'
  +'<div class="legend"><span><span class="dot" style="background:#5b7bff"></span>海外 <b>'+overseas+' 家</b></span>'
  +'<span><span class="dot" style="background:#f2f4fa"></span>中国 <b>'+china+' 家</b></span></div>';
-/* 数字滚动计数 */
-function countUp(el){
- var target=+el.getAttribute("data-count");
- if(reduceMotion){el.textContent=target;return}
- var t0=null,dur=1100;
- function step(ts){
-  if(!t0)t0=ts;
-  var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);
-  el.textContent=Math.round(target*e);
-  if(p<1)requestAnimationFrame(step);
- }
- requestAnimationFrame(step);
-}
 function kindClass(k){
  if(/价格|降价|涨价/.test(k))return" k-price";
  if(/开源/.test(k))return" k-open";
@@ -530,23 +492,23 @@ function kindClass(k){
 function hlHtml(h,date,idx){
  var link=h.sourceUrl?'<a class="src" href="'+esc(h.sourceUrl)+'" target="_blank" rel="noopener">查看来源 ↗</a>':"<span></span>";
  var num=idx!=null?'<span class="idx">'+(idx<9?"0":"")+(idx+1)+'</span>':"";
+ var ev=(h.text||"").match(/(\d{1,2}\/\d{1,2})/);
+ var dates=[];
+ if(ev)dates.push("事件 "+ev[1]);
+ if(date)dates.push("核实 "+date);
  return '<article class="hl">'+num+'<div class="top"><span class="kind'+kindClass(h.kind||"")+'">'+esc(h.kind)+'</span>'
-  +(date?'<span class="date">'+esc(date)+'</span>':"")
+  +(dates.length?'<span class="date">'+esc(dates.join(" · "))+'</span>':"")
   +'</div><div class="txt">'+esc(h.text)+'</div>'
-  +'<div class="foot">'+link+'<span class="sig">SIGNAL</span></div></article>';
+  +'<div class="foot">'+link+'</div></article>';
 }
 document.getElementById("highlights").innerHTML=DATA.highlights.map(function(h,i){return hlHtml(h,DATA.lastUpdated,i)}).join("");
 document.getElementById("history").innerHTML=(DATA.history||[]).map(function(day){
  return '<div class="histday"><h3>'+esc(day.date)+'</h3><div class="items">'
   +day.items.map(function(h){return hlHtml(h,"",null)}).join("")+'</div></div>';
 }).join("")||'<div class="note">暂无存档</div>';
-var hlrow=document.getElementById("highlights");
-function hlScroll(dir){hlrow.scrollBy({left:dir*Math.min(430,hlrow.clientWidth*.85),behavior:reduceMotion?"auto":"smooth"})}
-document.getElementById("hlPrev").addEventListener("click",function(){hlScroll(-1)});
-document.getElementById("hlNext").addEventListener("click",function(){hlScroll(1)});
 var region="all",cat="all",view="cards",sortKey="input";
 function filtered(){
- var q=document.getElementById("q").value.trim().toLowerCase();
+ var q=document.getElementById("qh").value.trim().toLowerCase();
  var list=DATA.companies.filter(function(c){
   if(region!=="all"&&c.region!==region)return false;
   if(cat!=="all"&&(c.categories||[]).indexOf(cat)<0)return false;
@@ -588,15 +550,14 @@ var io=("IntersectionObserver" in window&&!reduceMotion)?new IntersectionObserve
 },{threshold:.05,rootMargin:"0px 0px -4% 0px"}):null;
 function revealCards(){
  document.querySelectorAll("#grid .card").forEach(function(card,i){
-  card.style.transitionDelay=Math.min(i%6,5)*55+"ms";
+  card.style.transitionDelay=Math.min(i%6,5)*25+"ms";
   if(io)io.observe(card);else card.classList.add("in");
  });
 }
 document.querySelectorAll(".rv").forEach(function(el,i){
- el.style.transitionDelay=(i%3)*70+"ms";
+ el.style.transitionDelay=(i%3)*30+"ms";
  if(io)io.observe(el);else el.classList.add("in");
 });
-document.querySelectorAll("[data-count]").forEach(countUp);
 function renderCards(list){
  document.getElementById("grid").innerHTML=list.length?list.map(function(c){
   var feat=FEATURED.indexOf(c.name)>=0;
@@ -606,10 +567,10 @@ function renderCards(list){
   +'<div><h3>'+esc(c.name)+'</h3><div class="direction">'+esc(c.direction)+'</div></div>'
   +'<span class="regiontag '+c.region+'">'+(c.region==="china"?"中国":"海外")+'</span></div>'
   +'<div class="badges">'+openBadge(c)+cats+'</div>'
-  +'<div class="label">最新模型 LATEST</div><div class="model">'+esc(c.latestModel)+'</div>'
-  +'<div class="label">突破 / 特点 BREAKTHROUGH</div><div class="body">'+esc(c.breakthrough)+'</div>'
-  +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a>'
-  +'<button type="button" class="detailbtn">查看详情</button></div>'
+  +'<div class="label">最新模型</div><div class="model">'+esc(c.latestModel)+'</div>'
+  +'<div class="label">突破 / 特点</div><div class="body">'+esc(c.breakthrough)+'</div>'
+  +'<div class="dlrow"><button type="button" class="detailbtn">查看详情</button>'
+  +'<a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' · 跳转官网 ↗</a></div>'
   +'</article>';
  }).join(""):'<div class="empty">没有匹配的公司或模型，换个关键词试试</div>';
  document.querySelectorAll("#grid .card").forEach(function(card){
@@ -620,21 +581,26 @@ function renderCards(list){
 }
 function openDetail(name){
  var c=DATA.companies.filter(function(x){return x.name===name})[0];if(!c)return;
- var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">'+esc(hostOf(c.sourceUrl))+' ↗</a>':"—";
+ var src=c.sourceUrl?'<a href="'+esc(c.sourceUrl)+'" target="_blank" rel="noopener">查看来源（'+esc(hostOf(c.sourceUrl))+'）↗</a>':"";
  var cats=(c.categories||[]).map(function(k){return '<span class="badge">'+esc(CATNAME[k]||k)+'</span>'}).join("");
  document.getElementById("modal").innerHTML='<button type="button" class="close" id="modalClose" aria-label="关闭">✕</button>'
  +'<div class="chead" style="display:flex;align-items:flex-start;gap:15px">'+avatarHtml(c)
  +'<div><h3>'+esc(c.name)+'</h3><div class="direction">'+esc(c.direction)+'</div></div></div>'
  +'<div class="badges">'+openBadge(c)+cats+'</div>'
- +'<div class="label">最新模型 LATEST</div><div class="model" style="display:block">'+esc(c.latestModel)+'</div>'
- +'<div class="label">突破 / 特点 BREAKTHROUGH</div><div class="body">'+esc(c.breakthrough)+'</div>'
- +'<div class="label">价格 PRICING</div>'+priceHtml(c.priceText)
- +'<div class="note">'+esc(c.priceNote)+'</div>'
- +'<div class="meta"><div><span class="k">开源 / 闭源</span>'+esc(c.openness)+'</div>'
- +'<div><span class="k">可用性</span>'+esc(c.availability)+'</div>'
- +'<div><span class="k">核实日期</span>'+esc(c.verifiedDate)+'</div>'
- +'<div><span class="k">来源</span>'+src+'</div></div>'
- +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' ↓</a></div>';
+ +'<div class="label">最新模型</div><div class="model" style="display:block">'+esc(c.latestModel)+'</div>'
+ +'<div class="label">突破 / 特点</div><div class="body">'+esc(c.breakthrough)+'</div>'
+ +'<div class="label">价格</div>'+priceHtml(c.priceText)
+ +(c.priceNote?'<div class="note">'+esc(c.priceNote)+'</div>':"")
+ +'<div class="meta">'
+ +(c.region?'<div><span class="k">地区</span>'+(c.region==="china"?"中国":"海外")+'</div>':"")
+ +((c.categories||[]).length?'<div><span class="k">类型</span>'+esc(c.categories.map(function(k){return CATNAME[k]||k}).join(" · "))+'</div>':"")
+ +(c.productName?'<div><span class="k">官方产品</span>'+esc(c.productName)+'</div>':"")
+ +(c.openness?'<div><span class="k">开源 / 闭源</span>'+esc(c.openness)+'</div>':"")
+ +(c.availability?'<div><span class="k">可用性</span>'+esc(c.availability)+'</div>':"")
+ +(c.verifiedDate?'<div><span class="k">核实日期</span>'+esc(c.verifiedDate)+'</div>':"")
+ +(src?'<div class="wide"><span class="k">来源</span>'+src+'</div>':"")
+ +'</div>'
+ +'<div class="dlrow"><a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' · 跳转官网 ↗</a></div>';
  var w=document.getElementById("modalwrap");w.classList.add("open");w.setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
  document.getElementById("modalClose").addEventListener("click",closeDetail);
@@ -647,39 +613,48 @@ function closeDetail(){
 document.getElementById("modalwrap").addEventListener("click",function(e){if(e.target===this)closeDetail()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
 var GROUPS=[
- {kind:"text",currency:"USD",title:"文本 API · 美元",sub:"输入/输出，每百万 token"},
- {kind:"text",currency:"CNY",title:"文本 API · 人民币",sub:"输入/输出，每百万 token"},
- {kind:"video",title:"视频生成",sub:"每秒"},
- {kind:"image",title:"图像生成",sub:"每张"},
- {kind:"voice",title:"语音 / 音乐",sub:"按字符 / 次 / 月，见单位列"},
- {kind:"subscription",title:"订阅",sub:"每月，积分制不可与 API 价直接互比"},
- {kind:"other",title:"其他口径",sub:""}
+ {id:"cmp-text-usd",kind:"text",currency:"USD",title:"文本 API · 美元",sub:"输入/输出",unit:"每百万 token",base:["每百万token"]},
+ {id:"cmp-text-cny",kind:"text",currency:"CNY",title:"文本 API · 人民币",sub:"输入/输出",unit:"每百万 token",base:["每百万token"]},
+ {id:"cmp-video",kind:"video",title:"视频生成",sub:"",unit:"每秒",base:["每秒","每秒起"]},
+ {id:"cmp-image",kind:"image",title:"图像生成",sub:"",unit:"每张",base:["每张","每张起"]},
+ {id:"cmp-voice",kind:"voice",title:"语音 / 音乐",sub:"单位见各行标注",unit:"",base:[]},
+ {id:"cmp-sub",kind:"subscription",title:"订阅",sub:"积分制不可与 API 价直接互比",unit:"每月",base:["每月","每月起"]},
+ {id:"cmp-other",kind:"other",title:"其他口径",sub:"单位见各行标注",unit:"",base:[]}
 ];
 function money(cur,v){if(v==null)return"—";return (cur==="CNY"?"¥":"$")+v}
 function renderCompare(list){
  var rows=[];
  list.forEach(function(c){(c.compareRows||[]).forEach(function(r){rows.push({company:c.name,r:r})})});
  var noPrice=list.filter(function(c){return !(c.compareRows||[]).length});
+ var present=GROUPS.filter(function(g){
+  return rows.some(function(x){return x.r.kind===g.kind&&(!g.currency||x.r.currency===g.currency)});
+ });
  var html='<div class="sortbar"><span class="count">排序方式</span><div class="seg" style="margin-left:0">'
   +'<button data-sort="input"'+(sortKey==="input"?' class="active"':"")+'>按输入价 ↑</button>'
   +'<button data-sort="output"'+(sortKey==="output"?' class="active"':"")+'>按输出价 ↑</button></div>'
-  +'<span class="count">同口径内从低到高，美元与人民币分开排</span></div>';
+  +'<span class="count">同口径内从低到高，美元与人民币分开排</span></div>'
+  +'<div class="cmpnav">'+present.map(function(g){
+     return '<a href="#'+g.id+'">'+esc(g.title)+'</a>'}).join("")+'</div>';
  var gno=0;
- GROUPS.forEach(function(g){
+ present.forEach(function(g){
   var gr=rows.filter(function(x){return x.r.kind===g.kind&&(!g.currency||x.r.currency===g.currency)});
-  if(!gr.length)return;
   gno++;
   gr.sort(function(a,b){
    var av=a.r[sortKey],bv=b.r[sortKey];
    if(av==null&&bv==null)return 0; if(av==null)return 1; if(bv==null)return -1;
    return av-bv;
   });
-  html+='<h3 class="gtitle"><span class="gno">'+(gno<10?"0":"")+gno+'</span>'+esc(g.title)
-   +'<span class="gn">'+esc(g.sub)+' · '+gr.length+' 项</span></h3>'
-   +'<div class="tablewrap"><table><thead><tr><th>公司</th><th>模型 / 档位</th><th>输入价</th><th>输出价</th><th>单位</th><th>备注</th></tr></thead><tbody>'
-   +gr.map(function(x){var r=x.r;return '<tr><td class="co">'+esc(x.company)+'</td><td>'+esc(r.label)+'</td>'
-    +'<td class="num">'+money(r.currency,r.input)+'</td><td class="num">'+money(r.currency,r.output)+'</td>'
-    +'<td>'+esc(r.unit)+'</td><td><span class="note">'+esc(r.note||"")+'</span></td></tr>'}).join("")
+  var unitSuffix=g.unit?"（"+g.unit+"）":"";
+  html+='<h3 class="gtitle" id="'+g.id+'"><span class="gno">'+(gno<10?"0":"")+gno+'</span>'+esc(g.title)
+   +'<span class="gn">'+esc(g.sub)+(g.sub?" · ":"")+gr.length+' 项</span></h3>'
+   +'<div class="tablewrap"><table><thead><tr><th>公司</th><th>模型 / 档位</th><th>输入价'+unitSuffix+'</th><th>输出价'+unitSuffix+'</th><th>备注</th></tr></thead><tbody>'
+   +gr.map(function(x){var r=x.r;
+     var promo=/活动价|限时|闲时|促销|特惠|75折/.test((r.label||"")+" "+(r.note||""));
+     var unitNote=(g.base.indexOf(r.unit)>=0)?"":'<div class="note">单位：'+esc(r.unit)+'</div>';
+     return '<tr'+(promo?' class="promo"':"")+'><td class="co">'+esc(x.company)+'</td><td>'+esc(r.label)
+      +(promo?'<span class="promobadge">活动 / 限时价</span>':"")+unitNote+'</td>'
+      +'<td class="num">'+money(r.currency,r.input)+'</td><td class="num">'+money(r.currency,r.output)+'</td>'
+      +'<td><span class="note">'+esc(r.note||"")+'</span></td></tr>'}).join("")
    +'</tbody></table></div>';
  });
  if(noPrice.length){
@@ -694,7 +669,7 @@ function renderCompare(list){
 function render(){
  var list=filtered();
  document.getElementById("count").innerHTML="当前显示 <b>"+list.length+"</b> 家（共 "+DATA.companies.length+" 家）"
-  +(region==="all"&&cat==="all"&&!document.getElementById("q").value.trim()?" · 重点公司已置顶大卡":"");
+  +(region==="all"&&cat==="all"&&!document.getElementById("qh").value.trim()?" · 重点公司已置顶大卡":"");
  document.getElementById("grid").style.display=view==="cards"?"":"none";
  document.getElementById("compare").style.display=view==="compare"?"":"none";
  if(view==="cards")renderCards(list);else renderCompare(list);
@@ -706,16 +681,18 @@ function setActive(attr,val){
 }
 function bind(attr,setter){
  document.querySelectorAll("button[data-"+attr+"]").forEach(function(b){
-  b.addEventListener("click",function(){setActive(attr,b.getAttribute("data-"+attr));setter(b.getAttribute("data-"+attr));render()});
+  b.addEventListener("click",function(){
+   setActive(attr,b.getAttribute("data-"+attr));setter(b.getAttribute("data-"+attr));render();
+   if(attr==="view"&&b.getAttribute("data-view")==="compare")
+    document.getElementById("compare").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
+  });
  });
 }
 bind("region",function(v){region=v});
 bind("cat",function(v){cat=v});
 bind("view",function(v){view=v});
-var qNav=document.getElementById("q"),qHero=document.getElementById("qh");
-function syncSearch(from,to){to.value=from.value;render()}
-qNav.addEventListener("input",function(){syncSearch(qNav,qHero)});
-qHero.addEventListener("input",function(){syncSearch(qHero,qNav)});
+var qHero=document.getElementById("qh");
+qHero.addEventListener("input",render);
 function goCompanies(){document.getElementById("companies").scrollIntoView({behavior:reduceMotion?"auto":"smooth"})}
 document.getElementById("goSearch").addEventListener("click",goCompanies);
 qHero.addEventListener("keydown",function(e){if(e.key==="Enter")goCompanies()});
