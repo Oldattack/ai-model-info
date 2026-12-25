@@ -70,10 +70,12 @@ nav{position:sticky;top:0;z-index:70;background:rgba(250,251,252,.97);
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:550;letter-spacing:.14em;color:var(--blue);
  border:1px solid rgba(77,107,254,.32);background:var(--blue-soft);border-radius:20px;padding:7px 16px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);}
-.hero h1{margin:28px 0 0;font-size:clamp(54px,7.6vw,104px);line-height:1.12;font-weight:300;letter-spacing:.03em}
+.hero h1{margin:28px 0 0;font-size:clamp(54px,7.6vw,104px);line-height:1.12;font-weight:300;letter-spacing:.03em;
+ background:linear-gradient(115deg,var(--ink) 18%,#22335f 52%,#4176e6 92%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 .row{display:block}
-.hero h1 .blue{color:var(--blue);font-weight:420}
-.hero h1 .thin{font-weight:200;color:var(--ink2)}
+.hero h1 .blue{font-weight:420}
+.hero h1 .thin{font-weight:200}
 .hero p{margin:22px 0 34px;color:var(--ink2);font-size:16.5px;font-weight:350;line-height:1.85;max-width:600px}
 .hero p b{color:var(--ink);font-weight:600}
 .herosearch{display:flex;gap:10px;max-width:600px}
@@ -310,8 +312,16 @@ footer .fbrand{font-family:var(--display);letter-spacing:.4em;font-size:10.5px;c
 .tablewrap{content-visibility:auto;contain-intrinsic-size:auto 600px}
 
 /* —— 入场动效 —— */
-.rv{opacity:0;transform:translateY(10px);transition:opacity .28s ease,transform .28s ease}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
 .rv.in{opacity:1;transform:none}
+/* —— 按钮按压反馈 —— */
+button,.dlbtn,.shopbtn,.pill,.seg button,.quick button,.detailbtn,.cmpnav a,.navlinks a{
+ transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .12s ease}
+button:active,.dlbtn:active,.shopbtn:active,.pill:active,.seg button:active,
+.quick button:active,.detailbtn:active,.cmpnav a:active,.navlinks a:active{transform:scale(.97)}
+/* —— 筛选切换淡入 —— */
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fadein{animation:fadein .32s ease both}
 
 
 /* —— 溢出修复与详情弹层 —— */
@@ -648,11 +658,12 @@ function revealCards(){
   if(io)io.observe(card);else card.classList.add("in");
  });
 }
+document.querySelectorAll("section .shead,.hlrow,.toolbar,.histday,footer").forEach(function(el){el.classList.add("rv")});
 document.querySelectorAll(".rv").forEach(function(el,i){
  el.style.transitionDelay=(i%3)*30+"ms";
  if(io)io.observe(el);else el.classList.add("in");
 });
-function renderCards(list){
+function renderCards(list,animate){
  document.getElementById("grid").innerHTML=list.length?list.map(function(c){
   var feat=FEATURED.indexOf(c.name)>=0;
   var cats=(c.categories||[]).filter(function(k){return k!=="open"||!/开源|开放/.test(c.openness||"")}).map(function(k){return '<span class="badge">'+esc(CATNAME[k]||k)+'</span>'}).join("");
@@ -667,7 +678,8 @@ function renderCards(list){
   +'<a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener">'+esc(c.downloadLabel)+' · 跳转官网 ↗</a></div>'
   +'</article>';
  }).join(""):'<div class="empty">没有匹配的公司或模型，换个关键词试试</div>';
- document.querySelectorAll("#grid .card").forEach(function(card){
+ document.querySelectorAll("#grid .card").forEach(function(card,i){
+  if(animate&&!reduceMotion){card.classList.add("fadein");card.style.animationDelay=Math.min(i,11)*22+"ms"}
   card.addEventListener("click",function(e){if(e.target.closest("a"))return;openDetail(card.getAttribute("data-company"))});
   card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(card.getAttribute("data-company"))}});
  });
@@ -757,16 +769,16 @@ function renderCompare(list){
  }
  document.getElementById("compare").innerHTML=html;
  document.querySelectorAll("button[data-sort]").forEach(function(b){
-  b.addEventListener("click",function(){sortKey=b.getAttribute("data-sort");render()});
+  b.addEventListener("click",function(){sortKey=b.getAttribute("data-sort");render(true)});
  });
 }
-function render(){
+function render(animate){
  var list=filtered();
  document.getElementById("count").innerHTML="当前显示 <b>"+list.length+"</b> 家（共 "+DATA.companies.length+" 家）"
   +(region==="all"&&cat==="all"&&!document.getElementById("qh").value.trim()?" · 重点公司已置顶大卡":"");
  document.getElementById("grid").style.display=view==="cards"?"":"none";
  document.getElementById("compare").style.display=view==="compare"?"":"none";
- if(view==="cards")renderCards(list);else renderCompare(list);
+ if(view==="cards")renderCards(list,animate);else{renderCompare(list);if(animate&&!reduceMotion){var cp=document.getElementById("compare");cp.classList.remove("fadein");void cp.offsetWidth;cp.classList.add("fadein")}}
 }
 function setActive(attr,val){
  document.querySelectorAll("button[data-"+attr+"]").forEach(function(x){
@@ -776,7 +788,7 @@ function setActive(attr,val){
 function bind(attr,setter){
  document.querySelectorAll("button[data-"+attr+"]").forEach(function(b){
   b.addEventListener("click",function(){
-   setActive(attr,b.getAttribute("data-"+attr));setter(b.getAttribute("data-"+attr));render();
+   setActive(attr,b.getAttribute("data-"+attr));setter(b.getAttribute("data-"+attr));render(true);
    if(attr==="view"&&b.getAttribute("data-view")==="compare")
     document.getElementById("compare").scrollIntoView({behavior:reduceMotion?"auto":"smooth"});
   });
@@ -786,7 +798,7 @@ bind("region",function(v){region=v});
 bind("cat",function(v){cat=v});
 bind("view",function(v){view=v});
 var qHero=document.getElementById("qh");
-qHero.addEventListener("input",render);
+qHero.addEventListener("input",function(){render(true)});
 function goCompanies(){document.getElementById("companies").scrollIntoView({behavior:reduceMotion?"auto":"smooth"})}
 document.getElementById("goSearch").addEventListener("click",goCompanies);
 qHero.addEventListener("keydown",function(e){if(e.key==="Enter")goCompanies()});
@@ -796,7 +808,7 @@ document.querySelectorAll("button[data-quick]").forEach(function(b){
   if(k==="region"){region=v;cat="all";setActive("region",v);setActive("cat","all")}
   if(k==="cat"){cat=v;region="all";setActive("cat",v);setActive("region","all")}
   if(k==="view"){view=v;setActive("view",v)}
-  render();goCompanies();
+  render(true);goCompanies();
  });
 });
 render();
