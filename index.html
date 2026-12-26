@@ -773,6 +773,7 @@ function renderRank(){
 document.getElementById("ranktabs").addEventListener("click",function(e){
  var t=e.target.closest("[data-rank]");if(!t)return;
  rankIdx=+t.getAttribute("data-rank");rankOpen=false;renderRank();
+});
 
 /* —— 免费额度专区：默认前6，展开全部 —— */
 var freeItems=DATA.freebies||[],freeOpen=false;
@@ -791,7 +792,6 @@ function renderFree(){
 }
 document.getElementById("freemore").addEventListener("click",function(){freeOpen=!freeOpen;renderFree()});
 renderFree();
-});
 document.getElementById("rankmore").addEventListener("click",function(){rankOpen=!rankOpen;renderRank()});
 renderRank();
 document.getElementById("history").innerHTML=(DATA.history||[]).map(function(day){
