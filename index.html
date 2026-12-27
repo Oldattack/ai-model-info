@@ -628,6 +628,12 @@ body{overflow-x:hidden}
 .installbar.android .alt{display:block}
 .installbar .tt .meta{display:none;margin-top:4px;color:var(--ink2);font-weight:600}
 .installbar.android .tt .meta,.installbar.wechat-android .tt .meta{display:block}
+/* v27 iOS 安装弹窗（照效果图 install-ios-mock-v27）：纯白不透底、关闭钮右上角、标题不折行 */
+.installbar.ios .in{position:relative;padding:15px 14px;background:#fff}
+.installbar.ios .x{position:absolute;top:5px;right:5px;width:28px;height:28px}
+.installbar.ios .tt b{white-space:nowrap;font-size:15.5px}
+.installbar.ios .tt span{font-size:12.5px;line-height:1.55}
+.installbar.ios .go{padding:11px 15px;font-size:13.5px}
 /* 微信：指向右上角 ··· 的箭头 */
 .cornerarrow{position:fixed;z-index:76;top:calc(8px + env(safe-area-inset-top));right:16px;
  display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
@@ -1012,7 +1018,7 @@ html.appshell .cardprice b{font-size:16.5px;font-weight:700;color:#2f63d6;white-
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v26">v26</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v27">v27</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1883,7 +1889,10 @@ if(IS_APP&&location.hash!=="#companies"){
    bar.classList.add("desktop");
    title.textContent="手机扫码，放桌面随时看";
    sub.textContent="安卓扫码下载安装包 · iOS 扫码添加到主屏幕";
-  }else{
+  }else{ /* ios：v27 文案「为 iPhone 特别优化」 */
+   bar.classList.add("ios");
+   title.textContent="为 iPhone 特别优化";
+   sub.textContent="四个板块一划就到，免费额度和价格每天更新，放桌面一键打开";
    goBtn.textContent="添加到主屏幕";
   }
   configureFooter();
@@ -1904,6 +1913,7 @@ if(IS_APP&&location.hash!=="#companies"){
    label.textContent="复制链接";
   }else if(mode==="ios"){
    label.textContent="添加到主屏幕";
+   hint.textContent="为 iPhone 特别优化：四个板块一划就到，免费额度和价格每天更新";
   }else{
    label.textContent="放桌面，随时看";
    hint.textContent="安卓扫码下载安装包 · iOS 扫码添加到主屏幕";
