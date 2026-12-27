@@ -4,7 +4,7 @@
    不绕过就会长期跑旧代码）；只有断网/请求失败时才回退缓存兜底，
    绝不白屏、绝不让用户看到过期数据。
    更新缓存策略时改 VERSION 即可，旧缓存会在 activate 时清掉。 */
-var VERSION = "ai-info-v4-20261227-v21";
+var VERSION = "ai-info-v4-20261227-v22";
 var CACHE = VERSION;
 var PRECACHE = [
   "/manifest.webmanifest?v=2",
