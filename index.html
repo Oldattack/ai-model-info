@@ -634,6 +634,10 @@ body{overflow-x:hidden}
 @keyframes ib-bounce-up{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(8px)}}
 .guidestrip.noarrow .arrow{display:none}
 .guidestrip.noarrow{bottom:calc(14px + env(safe-area-inset-bottom))}
+/* iOS 27 分享在地址栏左边页面菜单，箭头指底部左侧；iOS 26 在地址栏旁 ⋯，指底部右侧 */
+.guidestrip.arrow-left .arrow{left:8px;transform:none}
+.guidestrip.arrow-right .arrow{left:auto;right:26px;transform:none}
+.guidestrip .steps .fb{display:block;font-size:12px;line-height:1.5;color:rgba(255,255,255,.62);margin-top:3px}
 /* toast */
 .installtoast{position:fixed;z-index:85;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
  transform:translate(-50%,10px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);
@@ -1171,8 +1175,9 @@ render();
  /* 触发时机保持克制：滚动超过约 40% 或停留约 25 秒；?install= 参数为验收预览 */
  if(preview==="1"||preview==="wechat"||preview==="desktop"){
   setTimeout(showBar,350);
- }else if(preview==="ios"){
-  setTimeout(function(){showStrip(iosGuide())},350);
+ }else if(preview==="ios"||preview==="ios27"||preview==="ios26"||preview==="ios18"){
+  var forceVer=preview==="ios27"?27:preview==="ios26"?26:preview==="ios18"?18:null;
+  setTimeout(function(){showStrip(iosGuide(forceVer))},350);
  }else if(preview==="android"){
   setTimeout(function(){showStrip(androidGuide("MiuiBrowser"))},350);
  }else if(!standalone&&!dismissedRecently()){
@@ -1199,11 +1204,28 @@ render();
  }
 
  var SHARE_IC='<span class="shareic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>';
- /* 引导条：pos=bottom 箭头指底部中央（iPhone Safari 分享按钮）；
-    pos=top 箭头指右上角（iPad Safari）；pos=none 不指位置（菜单位置因浏览器而异） */
- function iosGuide(){
-  if(iosSafari&&!isIPad)return{pos:"bottom",
+ var PAGE_IC='<span class="shareic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></span>';
+ /* 引导条箭头位置随 iOS 版本变：27+ 分享藏在地址栏左边页面菜单（三条线）里，指底部左侧；
+    26 藏在地址栏旁 ⋯ 里，指底部右侧；18 及更早分享在底部工具栏中间；
+    pos=top 指右上角（iPad Safari）；pos=none 不指位置（解析不到版本/非 Safari） */
+ function iosMajor(){
+  var m=ua.match(/OS (\d+)[_.]/);
+  return m?parseInt(m[1],10):null;
+ }
+ function iphoneSafariGuide(v){
+  var fb='<span class="fb">工具栏里直接有分享按钮的话，点它也行</span>';
+  if(v!==null&&v>=27)return{pos:"left",
+   html:"① 点地址栏左边的 <b>页面菜单按钮</b> "+PAGE_IC+"　② 点 <b>「分享」</b> "+SHARE_IC+"　③ 选 <b>「添加到主屏幕」</b>"+fb};
+  if(v===26)return{pos:"right",
+   html:"① 点地址栏旁的 <b>⋯</b>　② 点 <b>「分享」</b> "+SHARE_IC+"　③ 选 <b>「添加到主屏幕」</b>"+fb};
+  if(v!==null&&v<=18)return{pos:"bottom",
    html:"① 点底部这个 <b>分享按钮</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>"};
+  return{pos:"none",
+   html:"① 点 <b>分享按钮</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>"};
+ }
+ function iosGuide(forceVer){
+  if(forceVer)return iphoneSafariGuide(forceVer);
+  if(iosSafari&&!isIPad)return iphoneSafariGuide(iosMajor());
   if(iosSafari&&isIPad)return{pos:"top",
    html:"① 点右上角 <b>分享按钮</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>"};
   return{pos:"none",
@@ -1228,7 +1250,8 @@ render();
  function showStrip(g){
   hideBar();
   steps.innerHTML=g.html;
-  strip.className="guidestrip"+(g.pos==="top"?" top":g.pos==="none"?" noarrow":"");
+  strip.className="guidestrip"+(g.pos==="top"?" top":g.pos==="none"?" noarrow":
+   g.pos==="left"?" arrow-left":g.pos==="right"?" arrow-right":"");
   requestAnimationFrame(function(){strip.classList.add("show")});
  }
  function hideStrip(){strip.classList.remove("show")}
