@@ -925,7 +925,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v20">v20</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v21">v21</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1095,10 +1095,9 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   var pendingTimer=0,pendingTab=null;
   function clearPending(){if(pendingTimer)clearTimeout(pendingTimer);pendingTimer=0;pendingTab=null}
   function scheduleGo(tab){
-   /* 松手先让胶囊起步吸附，约80ms后再切页：避免同帧大面积板块重绘与
-      胶囊动画叠加在 iOS 上掉帧/抖动；总反馈仍在约300ms内，不显迟钝 */
-   clearPending();pendingTab=tab;
-   pendingTimer=setTimeout(function(){pendingTimer=0;pendingTab=null;go(tab)},80);
+   /* 松手同一帧切页：延迟切页会让页面在胶囊吸附中途突然跳变，
+      用户感知为松手抖一下。页面先落定，之后只有胶囊在动 */
+   go(tab);
   }
   function apply(tab){
    /* 只 toggle 四个常驻容器的 visibility：无 display 增删、无动画、
@@ -1160,8 +1159,8 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     var dir=L.v>0?1:(L.v<0?-1:0);
     var lead=dir*Math.max(0,L.sx-1)*g.slot*.16; /* 朝移动方向伸长，不是对称橡皮筋 */
     /* 位置量化到 0.25px、缩放量化到 0.002：亚像素逐帧漂移是玻璃边缘闪烁源之一 */
-    var dx=Math.round((L.x-g.center(0)+lead)*4)/4;
-    var sx=Math.round(L.sx*500)/500,sy=Math.round(L.sy*500)/500;
+    var dx=L.x-g.center(0)+lead;
+    var sx=L.sx,sy=L.sy;
     var tf="translate3d("+dx.toFixed(2)+"px,0,0) scaleX("+sx.toFixed(3)+") scaleY("+sy.toFixed(3)+")";
     if(tf!==L.lastTf){L.lastTf=tf;pill.style.transform=tf}
     btns.forEach(function(b,i){
@@ -1169,9 +1168,9 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
      var inf=clamp(1-d/(g.slot*.95),0,1);inf=inf*inf*(3-2*inf);
      var cache=L.iconCache[i]||(L.iconCache[i]={});
      var svg=b.querySelector("svg"),lab=b.querySelector("span");
-     var st="scale("+(Math.round((1+.22*inf)*250)/250).toFixed(3)+")";
+     var st="scale("+(1+.22*inf*L.press).toFixed(3)+")";
      if(svg&&st!==cache.svg){cache.svg=st;svg.style.transform=st}
-     var lt="scale("+(Math.round((1+.06*inf)*500)/500).toFixed(3)+")";
+     var lt="scale("+(1+.06*inf*L.press).toFixed(3)+")";
      if(lab&&lt!==cache.lab){cache.lab=lt;lab.style.transform=lt}
      var ic=clamp((inf-.18)/.64,0,1);
      var col="rgb("+Math.round(51+(47-51)*ic)+","+Math.round(61+(99-61)*ic)+","+Math.round(77+(214-77)*ic)+")";
@@ -1196,13 +1195,13 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
      if(svg)svg.style.transform="";if(lab)lab.style.transform="";
     });
     L=null;
-    requestAnimationFrame(function(){tabbar.classList.remove("noanim")});
+    requestAnimationFrame(function(){requestAnimationFrame(function(){tabbar.classList.remove("noanim")})});
    }
    function frame(t){
     if(!L)return;
     var dt=clamp((t-L.lastT)/1000,.001,.05);L.lastT=t;
     /* 按下膨胀：press 0→1 约 80ms 到位，松手快速回落形成果冻感 */
-    L.press+=(L.pressTarget-L.press)*Math.min(1,dt*30);
+    L.press+=(L.pressTarget-L.press)*Math.min(1,dt*(L.pressTarget?30:14));
     if(L.phase==="drag"){
      /* 拖动期间锁死页面滚动：手指横挪时页面若有残余惯性/上下微动，
         整页与固定标签栏相对错动就是抖。锁回按下时位置 */
@@ -1216,11 +1215,11 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
      L.v+=(inst-L.v)*Math.min(1,dt*20);
     }else{
      /* 松手果冻吸附：点按快弹簧约 250ms，拖动吸附带一次过冲约 350ms */
-     var k=L.tap?560:400,c=L.tap?42:31,h=dt/2; /* 阻尼加高：只留一次轻过冲，不来回 wobble */
+     var k=L.tap?520:360,c=L.tap?46:38,h=dt/2; /* 临界阻尼：不过冲、不 wobble，松手平滑落定 */
      for(var s2=0;s2<2;s2++){L.v+=(k*(L.target-L.x)-c*L.v)*h;L.x+=L.v*h}
     }
     /* 拉伸收敛：按下膨胀 + 速度拉伸，总上限约 1.34，压扁减轻 */
-    var stretchVel=clamp(Math.abs(L.v)/3000,0,L.phase==="drag"?.18:.12);
+    var stretchVel=clamp(Math.abs(L.v)/3000,0,L.phase==="drag"?.18:.05);
     var tSx=Math.min(1.28,1+.08*L.press+stretchVel);
     var tSy=clamp(1+.10*L.press-stretchVel*.36,.96,1.11);
     L.sx+=(tSx-L.sx)*Math.min(1,dt*26);
@@ -1236,9 +1235,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
       L.target=curCenter;L.bounceIdx=tabs.indexOf(cur);L.settleT=t;
       L.raf=requestAnimationFrame(frame);return;
      }
-     var bi=L.bounceIdx;
-     L.x=L.target;L.sx=1;L.sy=1;paint();cleanup();
-     if(bi>=0)requestAnimationFrame(function(){bounce(bi)});
+     L.x=L.target;L.sx=1;L.sy=1;L.press=0;paint();cleanup();
      return;
     }
     L.raf=requestAnimationFrame(frame);
