@@ -713,8 +713,8 @@ html.standalone nav{padding-top:env(safe-area-inset-top)}
 .footinstall.noinstall #footInstallBtn,.footinstall.noinstall #footAltBtn,
 .footinstall.noinstall #footInstallHint{display:none}
 /* —— App 壳：仅 standalone（主屏幕全屏打开）或 ?app=1 预览时启用，
-   普通 Safari/安卓/桌面浏览完全不受影响。单页长滚动，底部液态玻璃
-   标签滚动定位：首页=顶部，公司=#companies，排名=#rankings，免费=#freebies —— */
+   普通 Safari/安卓/桌面浏览完全不受影响。按底部四标签分板块，
+   一次只显示一个板块（v23），底部液态玻璃标签切换 —— */
 .tabbar{display:none}
 html.appshell{scroll-behavior:auto}
 html.appshell body{overscroll-behavior:none} /* 去整页橡皮筋拖动，App 手感 */
@@ -728,9 +728,32 @@ html.appshell.tabdragging,html.appshell.tabdragging body{overscroll-behavior:non
 html.appshell.tabdragging body{touch-action:none}
 html.appshell #grid .card,html.appshell .histday,html.appshell .tablewrap{content-visibility:visible} /* 不让估算高度/瓷砖回收造成滚动落点漂移 */
 html.appshell .logo b{font-size:14.5px}
-/* —— 单页长滚动（v22）：不分页、不增删板块，底部液态玻璃标签只是
-   滚动定位+scroll-spy 高亮。内容底部留白避开悬浮标签栏 —— */
+/* —— 四板块（v23）：一次只显示当前标签的 section 组，display 同帧切换，
+   无整页动画/淡入/位移，背景不透明（重影/抖动教训）。
+   首页=hero+signals+footer，公司=companies，排名=rankings，免费=freebies+archive。
+   内容底部留白避开悬浮标签栏 —— */
 html.appshell-ready #top{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+html.appshell-ready[data-apptab="home"] #rankings,
+html.appshell-ready[data-apptab="home"] #freebies,
+html.appshell-ready[data-apptab="home"] #companies,
+html.appshell-ready[data-apptab="home"] #archive{display:none}
+html.appshell-ready[data-apptab="companies"] .hero,
+html.appshell-ready[data-apptab="companies"] #signals,
+html.appshell-ready[data-apptab="companies"] #rankings,
+html.appshell-ready[data-apptab="companies"] #freebies,
+html.appshell-ready[data-apptab="companies"] #archive,
+html.appshell-ready[data-apptab="companies"] footer{display:none}
+html.appshell-ready[data-apptab="rankings"] .hero,
+html.appshell-ready[data-apptab="rankings"] #signals,
+html.appshell-ready[data-apptab="rankings"] #freebies,
+html.appshell-ready[data-apptab="rankings"] #companies,
+html.appshell-ready[data-apptab="rankings"] #archive,
+html.appshell-ready[data-apptab="rankings"] footer{display:none}
+html.appshell-ready[data-apptab="free"] .hero,
+html.appshell-ready[data-apptab="free"] #signals,
+html.appshell-ready[data-apptab="free"] #rankings,
+html.appshell-ready[data-apptab="free"] #companies,
+html.appshell-ready[data-apptab="free"] footer{display:none}
 html.appshell .toolbar{background:#fff} /* 吸顶不透明，底下卡片不透字 */
 html.appshell section{scroll-margin-top:calc(var(--navh,48px) + 10px)}
 html.appshell .modal{overscroll-behavior:contain}
@@ -817,7 +840,7 @@ html.appshell nav{background:rgba(247,248,250,.88);
  html.appshell nav{background:rgba(247,248,250,.97);
   -webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.tabbar .tabpill{transition:none}}
-/* 单页滚动：无切页动画、无 display 增删板块，动画只留给底部胶囊本身。 */
+/* 切板块无动画：display 同帧切换，动画只留给底部胶囊本身。 */
 html.appshell-ready .wrap{background:var(--bg)}
 html.appshell-ready .rv{opacity:1;transform:none;transition:none} /* App 内不做滚动入场 */
 html.appshell-ready section{padding-top:26px}
@@ -906,7 +929,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v22">v22</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v23">v23</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1013,8 +1036,8 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
  <button type="button" data-apptab-btn="free" aria-label="免费"><svg viewBox="0 0 24 24"><path d="M4 4h7.2L20 12.8a1.6 1.6 0 0 1 0 2.3l-4.9 4.9a1.6 1.6 0 0 1-2.3 0L4 11.2z"/><circle cx="8.2" cy="8.2" r="1.5"/></svg><span>免费</span></button>
 </div>
 <script>
-/* —— App 壳：standalone（主屏幕全屏）或 ?app=1 预览时，单页长滚动+
-   底部液态玻璃标签（滚动定位）。初始化对不上就放弃，回退普通长页。 —— */
+/* —— App 壳：standalone（主屏幕全屏）或 ?app=1 预览时，按底部四标签
+   分板块显示。初始化对不上就放弃，回退普通长页。 —— */
 (function(){
  var root=document.documentElement;
  try{
@@ -1027,20 +1050,12 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   var btns=[].slice.call(document.querySelectorAll("[data-apptab-btn]"));
   if(btns.length!==tabs.length)return;
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* —— 单页长滚动（v22）：不分页、不搬 DOM。底部液态玻璃标签点按/拖动
-     松手 = 平滑滚动到对应板块；手动滚动时 scroll-spy 更新高亮 —— */
-  var anchors={home:null,companies:"companies",rankings:"rankings",free:"freebies"};
-  var spyOrder=[["rankings","rankings"],["free","freebies"],["companies","companies"]];
+  /* —— 四板块（v23）：一次只显示一个板块，display 同帧切换，
+     无整页动画/淡入/位移；每板块记住滚动位置，切回恢复 —— */
   var hashTab={"#signals":"home","#rankings":"rankings","#freebies":"free","#archive":"free","#companies":"companies"};
   var cur=hashTab[location.hash]||"home";
+  var scrollPos={home:0,companies:0,rankings:0,free:0};
   var syncPill=null; /* 液态拖动初始化后赋值：高亮变化时校正胶囊落点 */
-  var progUntil=0,progTargetY=-1; /* 程序滚动期间 scroll-spy 不打架 */
-  function navH(){var n=document.querySelector("nav");return n?n.offsetHeight:48}
-  function anchorY(tab){
-   if(tab==="home"||!anchors[tab])return 0;
-   var el=document.getElementById(anchors[tab]);if(!el)return 0;
-   return Math.max(0,el.getBoundingClientRect().top+window.scrollY-navH()-10);
-  }
   function apply(tab){
    root.setAttribute("data-apptab",tab);
    btns.forEach(function(b){
@@ -1050,39 +1065,21 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
    });
    if(syncPill)syncPill(tab);
   }
-  function go(tab){
+  function go(tab,top){
    if(tabs.indexOf(tab)<0)return;
    root.classList.remove("tabdragging");
+   if(tab===cur&&!top){
+    /* 再点当前标签回顶部 */
+    scrollPos[tab]=0;
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+    return;
+   }
+   /* 松手/点按同帧切板块并落滚动位置，不延迟、不动画 */
+   scrollPos[cur]=window.scrollY;
    cur=tab;apply(tab);
-   /* 松手/点按同帧开始滚动，不延迟（延迟跳变就是松手抖一下）。
-      再点当前标签 = 回该板块顶部（首页=页面顶部） */
-   var y=anchorY(tab);
-   progTargetY=y;progUntil=Date.now()+1600;
-   window.scrollTo({top:y,behavior:reduce?"auto":"smooth"});
+   window.scrollTo(0,top?0:(scrollPos[tab]||0));
+   if(top)scrollPos[tab]=0;
   }
-  /* scroll-spy：rAF 节流；拖动标签/程序滚动途中不抢高亮，
-     到达目标或超时后恢复；用户手动触摸滚动立即接管 */
-  var spyRaf=0;
-  function spy(){
-   spyRaf=0;
-   if(root.classList.contains("tabdragging"))return;
-   if(Date.now()<progUntil){
-    if(Math.abs(window.scrollY-progTargetY)>4)return;
-    progUntil=0;
-   }
-   var probe=window.scrollY+navH()+140,tab="home";
-   for(var i=0;i<spyOrder.length;i++){
-    var el=document.getElementById(spyOrder[i][1]);
-    if(el&&el.getBoundingClientRect().top+window.scrollY<=probe)tab=spyOrder[i][0];
-   }
-   if(tab!==cur){cur=tab;apply(tab)}
-  }
-  window.addEventListener("scroll",function(){
-   if(!spyRaf)spyRaf=requestAnimationFrame(spy);
-  },{passive:true});
-  document.addEventListener("touchstart",function(e){
-   if(!(e.target.closest&&e.target.closest("#tabbar")))progUntil=0;
-  },{passive:true});
   /* —— 液态玻璃拖动（对照 iOS 27 原生手感调校）：按下瞬间胶囊膨胀成透镜、
      拖动近 1:1 跟手+磁吸、速度拉伸收敛、图标放大染色、松手果冻吸附。
      纯 transform + rAF 驱动不触发重排，backdrop 固定值防逐帧重算模糊；
@@ -1200,7 +1197,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     L.raf=requestAnimationFrame(frame);
    }
    function startLoop(){if(L&&!L.raf){L.lastT=performance.now();L.raf=requestAnimationFrame(frame)}}
-   /* 胶囊落点以最终高亮为准：吸附途中被外部跳转（logo/搜索/快捷/spy）
+   /* 胶囊落点以最终高亮为准：吸附途中被外部跳转（logo/搜索/快捷）
       改了页面时，胶囊改飞新页；拖动中则更新出发页，松手判定与页面一致；
       无拖动状态时清掉残留 inline transform，让 CSS 按 data-apptab 定位 */
    syncPill=function(tab){
@@ -1279,10 +1276,6 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   apply(cur);
   root.classList.add("appshell-ready");
   window.__appGo=go;
-  if(hashTab[location.hash]){
-   var target=document.querySelector(location.hash);
-   if(target)setTimeout(function(){target.scrollIntoView()},80);
-  }
  }catch(e){
   root.classList.remove("appshell","appshell-ready","tabdragging");
   root.removeAttribute("data-apptab");
@@ -1594,7 +1587,7 @@ bind("cat",function(v){cat=v});
 bind("view",function(v){view=v});
 var qHero=document.getElementById("qh");
 qHero.addEventListener("input",function(){render(true)});
-function goCompanies(){if(window.__appGo){window.__appGo("companies");return}document.getElementById("companies").scrollIntoView({behavior:reduceMotion?"auto":"smooth"})}
+function goCompanies(){if(window.__appGo){window.__appGo("companies",true);return}document.getElementById("companies").scrollIntoView({behavior:reduceMotion?"auto":"smooth"})}
 document.getElementById("goSearch").addEventListener("click",goCompanies);
 qHero.addEventListener("keydown",function(e){if(e.key==="Enter")goCompanies()});
 document.querySelectorAll("button[data-quick]").forEach(function(b){
