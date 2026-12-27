@@ -817,6 +817,65 @@ html.appshell-ready .wrap.appin{animation:appIn .28s ease}
 html.appshell-ready .rv{opacity:1;transform:none;transition:none} /* App 内不做滚动入场，切页即显 */
 html.appshell-ready section{padding-top:26px}
 html.appshell-ready footer{margin-top:36px}
+
+/* —— 客户端首页改版（照效果图 client-home-mock-v12）：仅 App 壳内，
+   网页版大标题/深色面板/点阵保留。重排现有 DOM，不复制数据 —— */
+.apptoday{display:none}
+html.appshell .bgfx{display:none} /* 客户端背景纯净无点阵 */
+html.appshell .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:14px;gap:12px}
+html.appshell .hero .eyebrow,html.appshell .hero h1,html.appshell .hero>div>p{display:none}
+html.appshell .apptoday{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 0}
+html.appshell .apptoday .at-t{font-size:22px;font-weight:750;letter-spacing:.2px;color:var(--ink)}
+html.appshell .apptoday .at-t em{font-style:normal;color:#4176e6}
+html.appshell .apptoday .at-m{font-size:11.5px;color:#7a8494;white-space:nowrap}
+html.appshell .herosearch{max-width:none;gap:8px}
+html.appshell .herosearch input{height:47px;padding:4px 16px 4px 42px;font-size:16px;border-radius:999px;
+ border-color:#e3e8f0;box-shadow:0 4px 14px rgba(16,24,40,.04)}
+html.appshell .herosearch svg{left:16px;width:17px;height:17px}
+html.appshell .herosearch button{padding:0 20px;border-radius:999px;font-size:14px;font-weight:600}
+html.appshell .quick{flex-wrap:nowrap;overflow:visible;margin:12px 0 2px;padding:0;gap:8px}
+html.appshell .quick>span{display:none}
+html.appshell .quick button{flex:1;padding:8px 0;min-height:0;font-size:13px;color:#39424f;
+ background:#fff;border-color:#e3e8f0;white-space:nowrap}
+html.appshell .quick button[data-quick="view:compare"]{display:none} /* 四个等宽排满，价格对比在公司页内 */
+html.appshell .heroright{gap:12px}
+html.appshell .bento{background:none;box-shadow:none;padding:0;border-radius:0;overflow:visible;color:var(--ink)}
+html.appshell .bento::before{display:none}
+html.appshell .bento .bhead,html.appshell .bento .dist{display:none}
+html.appshell .bgrid{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:0}
+html.appshell .bcell{background:#fff;border:1px solid #e7ebf2;border-radius:16px;padding:12px 0 10px;text-align:center}
+html.appshell .bcell.big{grid-column:auto;grid-row:auto;display:block}
+html.appshell .bcell .n{font-size:25px;font-weight:750;line-height:1.05;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+html.appshell .bcell.big .n{font-size:25px;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+html.appshell .bcell:nth-child(2) .n{color:#4176e6;-webkit-text-fill-color:#4176e6}
+html.appshell .bcell .t{font-size:10.5px;color:#7a8494;letter-spacing:0;margin-top:3px;white-space:nowrap}
+html.appshell .bcell .sub{display:none}
+html.appshell .shopcard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;
+ border:0;border-radius:18px;padding:14px 16px;color:#fff;
+ background:linear-gradient(120deg,#0d1526,#16294d 70%,#1d3a6e);
+ box-shadow:0 10px 22px rgba(13,25,48,.20)}
+html.appshell .shopcard h3{font-size:15.5px;color:#fff;letter-spacing:.02em}
+html.appshell .shopcard p{font-size:11.5px;color:#aebdd6;margin:3px 0 0;white-space:nowrap}
+html.appshell .shoprow{grid-column:2;grid-row:1/3}
+html.appshell .shopbtn{padding:9px 14px;border-radius:999px;font-size:13px;font-weight:650;min-height:0;white-space:nowrap}
+html.appshell .shopnote{display:none}
+html.appshell-ready #signals{padding-top:18px}
+html.appshell #signals .shead{align-items:baseline;margin:0 2px 10px;gap:12px}
+html.appshell #signals .shead .no,html.appshell #signals .shead .rule{display:none}
+html.appshell #signals .shead h2{font-size:16.5px;font-weight:750;letter-spacing:.02em}
+html.appshell .hlrow{grid-template-columns:1fr;row-gap:9px;background:transparent;border:0;box-shadow:none;padding:0}
+html.appshell #highlights .hl{background:#fff;border:1px solid #e7ebf2;border-radius:16px;
+ padding:12px 14px;grid-template-columns:auto minmax(0,1fr);column-gap:11px;row-gap:3px;align-items:start}
+html.appshell #highlights .idx{display:none}
+html.appshell #highlights .kind{border:0;border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;
+ letter-spacing:0;color:#4176e6;background:rgba(65,118,230,.10);margin-top:1px}
+html.appshell #highlights .kind.k-price{color:#c2570b;background:rgba(234,120,40,.12)}
+html.appshell #highlights .txt{font-size:14px;line-height:1.45;font-weight:600;color:var(--ink)}
+html.appshell #highlights .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:1px;white-space:normal;min-width:0}
+/* 玻璃浓度照效果图调高：压深色内容时未选中标签仍可读 */
+html.appshell-ready .tabbar{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.68))}
+html.appshell-ready .tabbar button{color:#333d4d}
+html.appshell-ready .tabbar button.active{color:#2f63d6}
 @media(max-width:680px){
  input,textarea,select{font-size:16px} /* 防 iOS 聚焦搜索框自动放大页面 */
  .toolbar{transform:translateZ(0)} /* Safari 吸顶筛选滚动不抖 */
@@ -851,6 +910,7 @@ html.appshell-ready footer{margin-top:36px}
   <h1><span class="row">全球 <span class="blue">AI</span></span>
   <span class="row">模型<span class="thin">信息</span></span></h1>
   <p>每家公司的主打方向、最新模型、<b>真正突破</b>与<b>价格</b>，附官方下载入口。从旗舰大模型到视频、语音与开源权重，一页看清全球格局。</p>
+  <div class="apptoday"><span class="at-t">今日 <em>AI</em> 格局</span><span class="at-m" id="apptodayMeta"></span></div>
   <div class="herosearch">
    <div class="box">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -1021,7 +1081,7 @@ html.appshell-ready footer{margin-top:36px}
      var svg=b.querySelector("svg"),lab=b.querySelector("span");
      if(svg)svg.style.transform="scale("+(1+.25*inf).toFixed(3)+")";
      if(lab)lab.style.transform="scale("+(1+.08*inf).toFixed(3)+")";
-     var r=Math.round(93+(47-93)*inf),gg=Math.round(101+(99-101)*inf),bb=Math.round(119+(214-119)*inf);
+     var r=Math.round(51+(47-51)*inf),gg=Math.round(61+(99-61)*inf),bb=Math.round(77+(214-77)*inf);
      b.style.color="rgb("+r+","+gg+","+bb+")";
     });
    }
@@ -1098,6 +1158,7 @@ html.appshell-ready footer{margin-top:36px}
    e.preventDefault();
    if(cur!=="home")go("home");else go("home");
   });
+  var qh=document.getElementById("qh");if(qh)qh.placeholder="搜公司或模型";
   root.classList.add("appshell");
   apply(cur,false);
   root.classList.add("appshell-ready");
@@ -1140,6 +1201,7 @@ function avatarHtml(c){
 }
 var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("updated").textContent=DATA.lastUpdated;
+var _am=document.getElementById("apptodayMeta");if(_am)_am.textContent=DATA.companies.length+" 家公司 · 每日更新";
 var overseas=DATA.companies.filter(function(c){return c.region==="overseas"}).length;
 var china=DATA.companies.length-overseas;
 var ovPct=DATA.companies.length?Math.round(overseas/DATA.companies.length*100):0;
