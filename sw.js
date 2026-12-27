@@ -1,11 +1,11 @@
 /* 全球 AI 模型信息 · Service Worker
-   v25 策略：stale-while-revalidate 秒开。
+   v26 策略（视觉优化，策略同 v25）：stale-while-revalidate 秒开。
    导航：有缓存先出缓存（打开即见，不等网络），后台 no-store 拉新版
    更新缓存，下次打开生效；无缓存才等网络。断网用缓存，不白屏。
    取舍：新数据/新版本晚一次打开才看到，顶栏 v 号显示当前实际版本。
    字体 /fonts/*.woff2 静态不变：cache-first 长期缓存。
    更新策略时改 VERSION，旧缓存 activate 时清掉。 */
-var VERSION = "ai-info-v4-20261227-v25";
+var VERSION = "ai-info-v4-20261227-v26";
 var CACHE = VERSION;
 var PRECACHE = [
   "/manifest.webmanifest?v=2",

@@ -947,6 +947,51 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
  .toolbar{transform:translateZ(0)} /* Safari 吸顶筛选滚动不抖 */
  .card{box-shadow:0 1px 2px rgba(20,22,28,.04),0 4px 12px -10px rgba(20,22,28,.14)} /* iOS 降阴影保流畅 */
 }
+/* —— v26 视觉优化（照效果图 client-visual-v26，yang 挑 2/5/7/10/11/12）：
+   仅客户端，普通网页版不动 —— */
+.cardprice{display:none} /* 网页版公司卡不显示价格行 */
+html.appshell body{background:linear-gradient(180deg,#e7eefb 0,#f0f3fa 230px,#f7f8fa 560px) no-repeat,#f7f8fa} /* 10 背景微渐变 */
+html.appshell-ready .wrap{background:transparent}
+html.appshell nav{background:rgba(238,242,251,.85)}
+/* 11 卡片阴影统一：一层柔影+1px淡边 */
+html.appshell .bcell,html.appshell #highlights .hl,html.appshell .card,html.appshell .rankbox,
+html.appshell .freecard,html.appshell .plist,html.appshell .quick button{
+ border:1px solid rgba(20,30,60,.07);
+ box-shadow:0 1px 2px rgba(20,30,60,.04),0 12px 26px -18px rgba(20,30,60,.20)}
+html.appshell .shopcard{box-shadow:0 1px 2px rgba(20,30,60,.06),0 14px 28px -16px rgba(13,25,48,.45)}
+/* 7 搜索框浅灰底+内阴影、按钮品牌蓝 */
+html.appshell .herosearch input{background:#e9edf4;border:1px solid transparent;
+ box-shadow:inset 0 1px 3px rgba(20,30,60,.12),inset 0 0 0 1px rgba(20,30,60,.03)}
+html.appshell .herosearch input::placeholder{color:#8a94a6}
+html.appshell .herosearch svg{stroke:#8a94a6}
+html.appshell .herosearch button{background:#4176e6;box-shadow:0 8px 18px -8px rgba(65,118,230,.65)}
+/* 12 底部标签对比：选中描边/文字加粗，未选中更淡 */
+html.appshell-ready .tabbar button{color:#939cb0}
+html.appshell-ready .tabbar button svg{stroke-width:1.55}
+html.appshell-ready .tabbar button.active{color:#2f63d6;font-weight:750}
+html.appshell-ready .tabbar button.active svg{stroke-width:2.45}
+/* 2 排名横条细化 */
+html.appshell .rankrow{padding:13px 0}
+html.appshell .rankbar{height:7px;border-radius:99px;background:#e3eaf7}
+html.appshell .rankbar i{border-radius:99px;background:linear-gradient(90deg,#8fb0f4,#4176e6)}
+html.appshell .rankrow .rs{color:#2f63d6}
+html.appshell .rankrow .rm{font-size:15px}
+/* 5 公司卡瘦身行式：头像+公司名+方向、模型加粗截断、价格行 */
+html.appshell .grid{grid-template-columns:1fr;gap:12px}
+html.appshell .card,html.appshell .card.featured{grid-column:span 1;padding:18px 20px;border-radius:20px;background:#fff}
+html.appshell .card.featured::before{display:none}
+html.appshell .card .chead{min-height:0;align-items:center;gap:12px}
+html.appshell .avatar,html.appshell .card.featured .avatar{width:44px;height:44px;border-radius:14px;font-size:19px}
+html.appshell .card h3,html.appshell .card.featured h3{font-size:17.5px;font-weight:700}
+html.appshell .direction{font-size:12.5px;margin-top:1px}
+html.appshell .badges,html.appshell .label,html.appshell .body,html.appshell .meta,
+html.appshell .note,html.appshell .dlrow{display:none}
+html.appshell .model{margin-top:13px;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.appshell .cardprice{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+ margin-top:11px;padding-top:10px;border-top:1px dashed rgba(65,118,230,.25);
+ font-size:13px;color:#7a8494}
+html.appshell .cardprice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.appshell .cardprice b{font-size:16.5px;font-weight:700;color:#2f63d6;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
@@ -967,7 +1012,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v25">v25</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v26">v26</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1015,7 +1060,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
 </section>
 <section id="rankings">
  <div class="shead rv"><span class="no">02</span><div class="tt"><h2>模型能力排名</h2></div>
- <span class="rule"></span><span class="hint">主页只看前五，点开看全部</span></div>
+ <span class="rule"></span><span class="hint" data-apphint="默认前五，点下方看全部">主页只看前五，点开看全部</span></div>
  <div class="ranktabs" id="ranktabs" role="tablist" aria-label="榜单切换"></div>
  <div class="rankbox"><div id="ranklist"></div>
  <button type="button" class="rankmore" id="rankmore"></button>
@@ -1023,14 +1068,14 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
 </section>
 <section id="freebies">
  <div class="shead rv"><span class="no">03</span><div class="tt"><h2>免费额度专区</h2></div>
- <span class="rule"></span><span class="hint">主页只看精选，点开看全部</span></div>
+ <span class="rule"></span><span class="hint" data-apphint="默认精选，点下方看全部">主页只看精选，点开看全部</span></div>
  <div class="freegrid" id="freelist"></div>
  <button type="button" class="rankmore" id="freemore"></button>
  <div class="ranknote" id="freenote"></div>
 </section>
 <section id="companies">
  <div class="shead rv"><span class="no">04</span><div class="tt"><h2>公司与模型</h2></div>
- <span class="rule"></span><span class="hint">重点公司大卡置顶</span></div>
+ <span class="rule"></span><span class="hint" data-apphint="点卡片看详情">重点公司大卡置顶</span></div>
  <div class="toolbar" id="toolbar">
   <div class="fgroup"><span class="flabel">地区</span>
    <button class="pill active" data-region="all">全部</button>
@@ -1311,6 +1356,8 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
    if(cur!=="home")go("home");else go("home");
   });
   var qh=document.getElementById("qh");if(qh)qh.placeholder="搜公司或模型";
+  /* v26：板块标题右侧提示改客户端口径（网页版保留原文） */
+  document.querySelectorAll("[data-apphint]").forEach(function(h){h.textContent=h.getAttribute("data-apphint")});
   root.classList.add("appshell");
   apply(cur);
   root.classList.add("appshell-ready");
@@ -1468,6 +1515,11 @@ function filtered(){
   return 0;
  });
 }
+function cardPriceHtml(c){
+ var line=String(c.priceText||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)[0]||"—";
+ var m=line.match(/^(.*?)\s*([$¥￥].*)$/);
+ return '<div class="cardprice">'+(m?'<span>'+esc(m[1])+'</span><b>'+esc(m[2])+'</b>':'<span>价格</span><b>'+esc(line)+'</b>')+'</div>';
+}
 function openBadge(c){
  var o=c.openness||"";
  if(/部分/.test(o))return '<span class="badge open">部分开源</span>';
@@ -1514,6 +1566,7 @@ function renderCards(list,animate){
   +'<div class="badges">'+openBadge(c)+cats+'</div>'
   +'<div class="label">最新模型</div><div class="model">'+esc(c.latestModel)+'</div>'
   +'<div class="label">突破 / 特点</div><div class="body">'+esc(c.breakthrough)+'</div>'
+  +cardPriceHtml(c)
   +'<div class="dlrow"><button type="button" class="detailbtn">查看详情</button>'
   +'<a class="dlbtn" href="'+esc(c.downloadUrl)+'" target="_blank" rel="noopener"><span class="dlfull">'+esc(c.downloadLabel)+' · 跳转官网 ↗</span><span class="dlshort">官方入口 ↗</span></a></div>'
   +'</article>';
@@ -1690,7 +1743,7 @@ function render(animate){
  companiesDone=true;
  var list=filtered();
  document.getElementById("count").innerHTML="当前显示 <b>"+list.length+"</b> 家（共 "+DATA.companies.length+" 家）"
-  +(region==="all"&&cat==="all"&&!document.getElementById("qh").value.trim()?" · 重点公司已置顶大卡":"");
+  +(region==="all"&&cat==="all"&&!document.getElementById("qh").value.trim()?(IS_APP?" · 点卡片看详情":" · 重点公司已置顶大卡"):"");
  document.getElementById("grid").style.display=view==="cards"?"":"none";
  document.getElementById("compare").style.display=view==="compare"?"":"none";
  document.body.classList.toggle("cmpview",view==="compare");
@@ -1733,7 +1786,7 @@ function setStick(){var nav=document.querySelector("nav"),tb=document.getElement
 setStick();window.addEventListener("resize",setStick,{passive:true});
 if(IS_APP&&location.hash!=="#companies"){
  /* 客户端首页先出：公司卡延迟到首次切公司板块/搜索时构建，只先填计数 */
- document.getElementById("count").innerHTML="当前显示 <b>"+DATA.companies.length+"</b> 家（共 "+DATA.companies.length+" 家） · 重点公司已置顶大卡";
+ document.getElementById("count").innerHTML="当前显示 <b>"+DATA.companies.length+"</b> 家（共 "+DATA.companies.length+" 家） · 点卡片看详情";
 }else render();
 </script>
 <div class="cornerarrow" id="cornerArrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><path d="M9 6h9v9"/></svg><span>点右上角 ···</span></div>
