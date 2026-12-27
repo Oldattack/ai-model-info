@@ -1018,7 +1018,7 @@ html.appshell .cardprice b{font-size:16.5px;font-weight:700;color:#2f63d6;white-
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v27">v27</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v28">v28</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1927,7 +1927,7 @@ if(IS_APP&&location.hash!=="#companies"){
  function hideBar(){bar.classList.remove("show");corner.classList.remove("show")}
  function maybeShow(){if(standalone||inApp||dismissedRecently())return;showBar()}
 
- /* 触发时机保持克制：滚动超过约 40% 或停留约 25 秒；?install= 参数为验收预览 */
+ /* 触发时机（v28，yang 要求滑一点就弹）：滚动约 300px 或页面 8%（先到者）或停留约 25 秒；?install= 参数为验收预览 */
  if(preview==="1"||preview==="wechat"||preview==="wechat-android"||preview==="wechat-ios"||preview==="desktop"||preview==="android"||preview==="ios"){
   setTimeout(showBar,350);
  }else if(preview==="ios27"||preview==="ios26"||preview==="ios18"){
@@ -1937,7 +1937,7 @@ if(IS_APP&&location.hash!=="#companies"){
   timer=setTimeout(maybeShow,25000);
   var onScroll=function(){
    var max=document.documentElement.scrollHeight-window.innerHeight;
-   if(max>0&&window.scrollY/max>0.40){
+   if(window.scrollY>=300||(max>0&&window.scrollY/max>0.08)){
     window.removeEventListener("scroll",onScroll);maybeShow();
    }
   };
