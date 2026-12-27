@@ -1,0 +1,75 @@
+# 全球 AI 模型信息
+
+> 汇总全球39家AI公司的最新模型、主打方向、突破与价格，含能力排名、价格对比与免费额度，每日核实更新。中国大陆可直接打开。
+
+网站: https://oldattack.dpdns.org/  数据核实日期: 2026-12-27
+
+## 近期重要变化
+- 蚂蚁Ling-3.3-flash于12月25日发布、12月26日官方宣布MIT开源：560B多模态MoE、1M上下文，API直连¥2.2/¥8.8每百万token。
+- 12月21日 Claude Opus 5.6（$4/$20）与 Sonnet 5.6（$2/$10）发布；Kimi K3.2 Flash已于12月25日上OpenRouter与Vercel自助API，$0.30/$1.20每百万token。
+- 字节Seedance 2.6与2.6 Flash于12月16日发布，Flash 720p限时8折约$0.081/秒；可灵4.5 Preview已上架阿里云百炼。
+- 阿里HappyShrimp 2.0音乐模型12月25日上线，¥0.2/首起；昆仑万维Mureka V9.6于12月22日内测、零一万策12月22日升级为企业AI操作系统。
+- 一批活动12月31日截止：腾讯Hy4五折、讯飞X2.6六折（12/31 10:00）、BFL图像75折（视频75折至2027-01-06）、Google Gemini 3.8/3.6 Flash现价（1月1日翻倍）。
+- Gemini个人账号Gems已于12月17日移除、自动转为免费Skills（Workspace 2027年3月）；Copilot功能改名Notebook/Cowork/Researcher/Guided Learning。
+
+## 公司与最新模型
+- OpenAI（overseas）: GPT-6.3 Astra（12/11）· GPT-6.2 Sol · GPT-6.1 Terra · GPT-6 Luna · GPT-Live-1.2（12/18）· GPT-6.2 Cyber（12/21，限批准用户） | 主打: 长程 Agent · 全模态
+- Anthropic（overseas）: Claude Fable 5.2 · Opus 5.6 / Sonnet 5.6（12/21）· Haiku 5.5 | 主打: 编程 · 长程 Agent
+- Google（overseas）: Gemini 4 Carbon · Neon · Helium（12/18）· Omni 1.2 Flash · Veo 3.1 · Gemini Decision 2 · Gemini Agent · Gemini Live 1 / Live Duplex 1 · Titanium | 主打: 多模态 · 性价比
+- xAI（overseas）: Grok 4.7 · Grok 4.3；Grok 4.8已宣布改用1.8T循环模型、进入RL阶段，beta临近（未发布，价格未公布） | 主打: 编程 · 推理
+- Meta（overseas）: Muse Wonder 1.0 · Spark 1.3 · Video 2 / Image 2 · Ember 1.1 · Glimmer 1.5 · Realtime Voice | 主打: 开源 · 端侧 · 低价多模态
+- Mistral（overseas）: Mistral Large 4 · Mistral 5 Nano / Flash（12/17） | 主打: 欧洲开源 · 效率
+- Microsoft（overseas）: MAI-Thinking-1 · Image 2.7 · Code 2 · MAI Code 2.1（已公布，未正式发布） | 主打: 平台 · 编程 · 语音
+- Amazon（overseas）: Nova 2 Pro / Omni（预览）· Nova 2 Lite · Ergo | 主打: 云平台 · 闭源+开放权重
+- Cohere（overseas）: Command A+ · Parse 5.1（12/16） · North Code平台 · Transcribe 2 | 主打: 企业检索 · 文档处理
+- Runway（overseas）: Gen-4.5 · Aleph 2.0 | 主打: 视频生成 · 影视制作
+- ElevenLabs（overseas）: Eleven v4 / Eleven v4 Turbo（2026-09-28发布） · Eleven Realtime v1 Mini / Max | 主打: AI语音合成、声音克隆、配音与实时语音智能体
+- DeepSeek（china）: V4.1 Flash 1214（12/14）· V4 Pro | 主打: 极致低成本 · 开源
+- 阿里千问（china）: Qwen4-Max · Qwen4-35B-A3B（开源）· HappyWan视频 · HappyShrimp 2.0音乐（12/25）；Qwen Audio 3.1 Realtime Flash（12/7发布，AA语音对话指数84.7） | 主打: 全尺寸家族 · 开源生态
+- 字节豆包（china）: Seedance 2.6 旗舰 / 2.6 Flash（12/16发布）· Seed 2.2 Turbo · Seedream 5.5；Seed ASR 2.5语音转写（12/25登顶AA非流式榜，AA-WER 1.59%） | 主打: 全模态 · 应用落地
+- Kimi（月之暗面）（china）: K3.2 Flash（12/22）· K3.1 Pro 旗舰 | 主打: 长上下文 · 编程 Agent
+- 智谱 GLM（china）: GLM-5.4 · GLM-5.3-Flash | 主打: 编程 · Agent · 开源
+- MiniMax（china）: M4（12月）· M3.1 Flash · 海螺 H3 · H3-Image | 主打: Agent · 视频
+- 腾讯混元（china）: Hy4 · Hy4.1 Flash（12/24） · Hy World 3 · Hy Image 3.5 · Hy ASR 3.0 | 主打: 生产力 · 开源
+- 百度文心（china）: ERNIE 5.5 Flash Preview | 主打: 企业知识 · 全模态
+- 阶跃星辰（china）: Step 5 正式版（12/1）；StepAudio 3正式版（Preview版ID将于2026-12-31失效） | 主打: 多模态
+- 商汤（china）: SenseNova 6.9 Flash（12/14）· 开源 Loop-9B | 主打: 行业模型 · 多模态
+- 科大讯飞（china）: 星火 X2.6 · X2.6-4B / 1.7B（端侧开源） | 主打: 语音 · 国产算力
+- 快手可灵 Kling（china）: Kling 4.5 Preview（12/14）· Kling 4.0 正式版 | 主打: 视频生成 · 性价比
+- 小米 MiMo（china）: MiMo-V2.6-Pro / MiMo-V2.6-Flash / MiMo-V2.6-Pro-UltraSpeed（2026-09-22发布） | 主打: 原生全模态基础模型，面向复杂Agent任务、编程与长程推理
+- Perplexity（overseas）: Hydra 1 Flash（2026-12-16发布，自研最新模型）；消费端Pro/Max可选用多家前沿模型 · Guardian 1 Decider | 主打: AI搜索与深度研究、多模型路由及Agent（Computer/Comet）
+- Midjourney（overseas）: Midjourney V9（2026-12-09成为默认模型）；动漫线Niji 8（2026-11-24） | 主打: AI图像生成（审美与风格见长）及图生视频
+- Black Forest Labs（overseas）: FLUX 3.1 Image（2026-12-03）/ FLUX 3.1 Video（2026-12-09） | 主打: 图像与视频生成/编辑（FLUX 系列）
+- Stability AI（overseas）: Stable Audio 3.0 + Signature Models（Beta，2026-12-16）；图像最新仍为 Stable Diffusion 3.5（2024-10） | 主打: 开放权重图像模型（Stable Diffusion）与 AI 音频（Stable Audio）；托管 API 已转为纯音频
+- Suno（overseas）: Suno v6.1 / v6.1-wild（2026-12-14，付费版）；免费版为 v6-mini | 主打: AI 音乐/歌曲生成（含人声与歌词）
+- Luma AI（overseas）: Ray3.2（2026-06 视频）+ Uni-1.1（图像） | 主打: AI 视频生成与创意智能体（原 Dream Machine，已更名为 Luma）
+- 百川智能（china）: Baichuan-M4（2026-06-22与清华大学联合发布；官方API价目表当前列示至Baichuan-M3-Plus/M3，未列M4价格） | 主打: 医疗大模型与AI家庭医生：严肃问诊、低幻觉循证医疗推理，兼通用大模型API
+- 零一万物（01.AI）（china）: Yi-Lightning（2024-10发布的自研基础模型旗舰，官网时间线此后无新一代自研基础模型；2026-01万智2.5企业多智能体、2026-07万策TrueNorth决策中枢） · 万策企业AI操作系统（12/22升级） | 主打: 企业级AI转型：全栈企业解决方案、行业智能体与主权/产业模型训练（已退出公共开发者API与超大模型预训练竞赛）
+- PixVerse（china）: PixVerse V7 Preview（12/15）· V6 | 主打: 视频生成 · 长片与音画同步
+- 生数 Vidu（china）: Vidu Q4 Preview · Q3 Pro/Turbo · S3 / S3-Avatar / S3-Editing（12/7） | 主打: 视频生成 · 参考一致性与原生音频
+- Sand.ai（china）: MAGI-2（11/24）· MAGI-2 Preview | 主打: 视频基础模型 · 长时音画一体
+- 昆仑万维（china）: SkyReels V4 Std/Fast · Mureka V9.6音乐（12/22，内测中） | 主打: 视频生成 · 音画联合生成与编辑（SkyReels）
+- Higgsfield（overseas）: Cinema Studio 4.0 · Soul 2.0，聚合Kling/Seedance/Veo等 | 主打: 多模型创意平台 · 电影化导演控制
+- Pika（overseas）: Pika H3 Flex · Pika 2.5，聚合Seedance/Kling/Veo等 | 主打: 多模型视频平台 · 特效与快速迭代
+- 蚂蚁集团（china）: Ling-3.3-flash（12/25发布，12/26官方宣布开源） | 主打: 开源大模型 · 多模态
+
+## 能力排名（每榜前5）
+- : 
+- : 
+- : 
+- : 
+- : 
+
+## 免费额度（精选）
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
+- : 
+
+价格口径：文本为每百万token输入/输出价，图像按张、视频按秒、语音按分钟、订阅按月；活动价标注截止日，以官网为准。
