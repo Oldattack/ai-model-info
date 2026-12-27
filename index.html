@@ -829,8 +829,11 @@ html.appshell-ready[data-apptab="free"] #signals,
 html.appshell-ready[data-apptab="free"] #rankings,
 html.appshell-ready[data-apptab="free"] #companies,
 html.appshell-ready[data-apptab="free"] footer{display:none!important}
-@keyframes appIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-html.appshell-ready .wrap.appin{animation:appIn .28s ease}
+/* 切页只淡入不位移：曾用 translateY(8px) 上移动画，松手切页整页先低 8px
+   再升回，用户真机反馈「整体会动一下」；且 transform 祖先会让内部 sticky
+   吸顶在动画期间失效。逐帧实测 scrollY 首帧即正确，动的只有这个 transform。 */
+@keyframes appIn{from{opacity:0}to{opacity:1}}
+html.appshell-ready .wrap.appin{animation:appIn .22s ease}
 html.appshell-ready .rv{opacity:1;transform:none;transition:none} /* App 内不做滚动入场，切页即显 */
 html.appshell-ready section{padding-top:26px}
 html.appshell-ready footer{margin-top:36px}
@@ -1051,9 +1054,10 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
    });
    wrap.classList.remove("appin");void wrap.offsetWidth;wrap.classList.add("appin");
+   /* 上面 offsetWidth 已强制重排，新板块高度就绪，一次 scrollTo 首帧即到位；
+      不再 rAF 补跳，避免用户刚开始滑就被拽回、整页又动一下 */
    var y=restore?(pos[tab]||0):0;
    window.scrollTo(0,y);
-   requestAnimationFrame(function(){window.scrollTo(0,y)});
   }
   function go(tab){
    if(tabs.indexOf(tab)<0)return;
