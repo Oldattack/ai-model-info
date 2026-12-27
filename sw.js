@@ -1,11 +1,12 @@
 /* 全球 AI 模型信息 · Service Worker
-   策略：network-first。页面与数据永远优先走网络拿最新版，
-   只有断网/请求失败时才回退到缓存，绝不让用户看到过期数据。
+   策略：network-first。导航请求强制 cache:"no-store" 绕过 HTTP 缓存
+   （GitHub Pages 缓存最长约10分钟，主屏幕客户端又不常冷启动，
+   不绕过就会长期跑旧代码）；只有断网/请求失败时才回退缓存兜底，
+   绝不白屏、绝不让用户看到过期数据。
    更新缓存策略时改 VERSION 即可，旧缓存会在 activate 时清掉。 */
-var VERSION = "ai-info-v2-20261227";
+var VERSION = "ai-info-v4-20261227-v20";
 var CACHE = VERSION;
 var PRECACHE = [
-  "/",
   "/manifest.webmanifest?v=2",
   "/icon-192.png?v=2",
   "/icon-512.png?v=2",
@@ -15,7 +16,9 @@ var PRECACHE = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(PRECACHE);
+      /* 首页预缓存也绕过 HTTP 缓存，确保兜底副本是最新版 */
+      return cache.add(new Request("/", { cache: "no-store" }))
+        .then(function () { return cache.addAll(PRECACHE); });
     }).then(function () {
       return self.skipWaiting();
     })
@@ -46,8 +49,11 @@ self.addEventListener("fetch", function (event) {
   var isNav = req.mode === "navigate" ||
     (req.headers.get("accept") || "").indexOf("text/html") !== -1;
 
+  /* 导航强制 no-store 拿最新 index；其余同源资源 network-first */
+  var netReq = isNav ? new Request(req, { cache: "no-store" }) : req;
+
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(netReq).then(function (res) {
       /* 网络成功：顺手刷新缓存副本（导航统一存到 "/"，忽略 ?install=1 等参数） */
       if (res && res.ok) {
         var copy = res.clone();
