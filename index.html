@@ -829,11 +829,12 @@ html.appshell-ready[data-apptab="free"] #signals,
 html.appshell-ready[data-apptab="free"] #rankings,
 html.appshell-ready[data-apptab="free"] #companies,
 html.appshell-ready[data-apptab="free"] footer{display:none!important}
-/* 切页只淡入不位移：曾用 translateY(8px) 上移动画，松手切页整页先低 8px
-   再升回，用户真机反馈「整体会动一下」；且 transform 祖先会让内部 sticky
-   吸顶在动画期间失效。逐帧实测 scrollY 首帧即正确，动的只有这个 transform。 */
-@keyframes appIn{from{opacity:0}to{opacity:1}}
-html.appshell-ready .wrap.appin{animation:appIn .22s ease}
+/* 切页不做任何整页动画：曾用 translateY 上移（整页动一下），改纯 opacity
+   淡入后 iOS 真机录屏又出现新旧页面文字重叠重影——整页 .wrap 做 opacity
+   动画会把它提升为合成层，大面积 display 切换时旧图层瓷砖残留未及时失效，
+   新页半透明压在旧页残影上。切页必须同帧隐藏旧页、显示新页、落滚动位置，
+   页面不透明、无动画，动画只留给底部胶囊本身。 */
+html.appshell-ready .wrap{background:var(--bg)}
 html.appshell-ready .rv{opacity:1;transform:none;transition:none} /* App 内不做滚动入场，切页即显 */
 html.appshell-ready section{padding-top:26px}
 html.appshell-ready footer{margin-top:36px}
@@ -1046,22 +1047,28 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   var pos={home:0,companies:0,rankings:0,free:0};
   var hashTab={"#signals":"home","#rankings":"rankings","#freebies":"free","#archive":"free","#companies":"companies"};
   var cur=hashTab[location.hash]||"home";
+  var syncPill=null; /* 液态拖动初始化后赋值：任何切页都以最终页面校正胶囊落点 */
   function apply(tab,restore){
+   /* 同一帧内完成：data-apptab 切换即 CSS 同步隐藏旧板块/显示新板块，
+      不做整页淡入动画（iOS 上会残留旧图层重影），新页首帧即不透明完整显示 */
    root.setAttribute("data-apptab",tab);
    btns.forEach(function(b){
     var on=b.getAttribute("data-apptab-btn")===tab;
     b.classList.toggle("active",on);
     if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
    });
-   wrap.classList.remove("appin");void wrap.offsetWidth;wrap.classList.add("appin");
-   /* 上面 offsetWidth 已强制重排，新板块高度就绪，一次 scrollTo 首帧即到位；
-      不再 rAF 补跳，避免用户刚开始滑就被拽回、整页又动一下 */
+   void wrap.offsetWidth; /* 强制重排，新板块高度就绪 */
+   /* 一次 scrollTo 首帧即到位；不再 rAF 补跳，避免用户刚开始滑就被拽回 */
    var y=restore?(pos[tab]||0):0;
    window.scrollTo(0,y);
+   if(syncPill)syncPill(tab);
   }
   function go(tab){
    if(tabs.indexOf(tab)<0)return;
-   if(tab===cur){pos[tab]=0;window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});return}
+   if(tab===cur){
+    if(syncPill)syncPill(tab); /* 胶囊若在飞往别处，拉回当前页，落点与页面一致 */
+    pos[tab]=0;window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});return;
+   }
    pos[cur]=window.scrollY||window.pageYOffset||0;
    cur=tab;apply(tab,true);
   }
@@ -1159,6 +1166,12 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
      L.raf=0;return; /* 按住不动停帧省电，继续挪动会重启 */
     }
     if(L.phase==="settle"&&((Math.abs(L.target-L.x)<.35&&Math.abs(L.v)<10&&L.press<.02&&Math.abs(L.sx-1)<.012)||t-L.settleT>900)){
+     /* 收尾前校验落点与当前页面一致，不一致就改飞当前页，绝不停错标签 */
+     var curCenter=L.g.center(tabs.indexOf(cur));
+     if(Math.abs(L.target-curCenter)>1){
+      L.target=curCenter;L.bounceIdx=tabs.indexOf(cur);L.settleT=t;
+      L.raf=requestAnimationFrame(frame);return;
+     }
      var bi=L.bounceIdx;
      L.x=L.target;L.sx=1;L.sy=1;paint();cleanup();
      if(bi>=0)bounce(bi);
@@ -1167,6 +1180,17 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     L.raf=requestAnimationFrame(frame);
    }
    function startLoop(){if(L&&!L.raf){L.lastT=performance.now();L.raf=requestAnimationFrame(frame)}}
+   /* 胶囊落点以最终页面为准：吸附途中被外部切页（logo/搜索/快捷/迟到 click）
+      改了页面时，胶囊改飞新页；拖动中则更新出发页，松手判定与页面一致；
+      无拖动状态时清掉残留 inline transform，让 CSS 按 data-apptab 定位 */
+   syncPill=function(tab){
+    var idx=tabs.indexOf(tab);if(idx<0)return;
+    if(!L){pill.style.transform="";return}
+    if(L.phase==="settle"){
+     L.g=geom();L.target=L.g.center(idx);L.bounceIdx=idx;L.settleT=performance.now();
+     startLoop();
+    }else L.from=idx;
+   };
    tabbar.addEventListener("pointerdown",function(e){
     if((e.pointerType==="mouse"&&e.button!==0)||(L&&L.phase==="drag"))return;
     var prev=(L&&L.phase==="settle")?L:null; /* 吸附中再按：接管当前胶囊位置，不跳变 */
