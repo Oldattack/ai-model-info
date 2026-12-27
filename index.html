@@ -728,6 +728,7 @@ html.appshell-ready body{padding-bottom:calc(96px + env(safe-area-inset-bottom))
    网页没有系统实时折射，靠 backdrop-filter 与多层阴影接近质感 */
 html.appshell-ready .tabbar{display:flex;position:fixed;z-index:72;
  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+ -webkit-touch-callout:none;transition:box-shadow .18s ease;
  left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right));
  bottom:calc(8px + env(safe-area-inset-bottom) * .55);
  border-radius:999px;padding:5px;
@@ -740,6 +741,11 @@ html.appshell-ready .tabbar{display:flex;position:fixed;z-index:72;
   0 14px 34px rgba(18,28,58,.20),0 3px 10px rgba(18,28,58,.12)}
 html.appshell-ready .tabbar::before{content:"";position:absolute;inset:1px;border-radius:inherit;
  pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,0) 46%)}
+/* 触控热区上下外扩（视觉不变）：手指不用精确压在胶囊上也能按住拖 */
+html.appshell-ready .tabbar::after{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-6px;
+ border-radius:999px}
+html.appshell-ready .tabbar.pressing{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),
+ inset 0 -1px 1px rgba(255,255,255,.35),0 18px 40px rgba(18,28,58,.26),0 4px 12px rgba(18,28,58,.16)}
 /* 选中玻璃小胶囊：随 data-apptab 平滑滑动；液态拖动时由 JS 以 transform
    弹簧跟随手指+速度拉伸（.liquid 期间关掉 CSS 过渡，避免双重动画打架）。
    高光层 ::after 的光斑位置由 JS 写 --hlx 跟随手指，模拟折射亮边 */
@@ -751,15 +757,23 @@ html.appshell-ready .tabbar::before{content:"";position:absolute;inset:1px;borde
  border:1px solid rgba(255,255,255,.75);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),
   0 4px 14px rgba(65,118,230,.22);
- transition:transform .45s cubic-bezier(.32,1.15,.36,1)}
+ transition:transform .25s cubic-bezier(.3,1.25,.4,1)}
 .tabbar .tabpill::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  background:radial-gradient(60% 90% at var(--hlx,50%) 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 62%)}
 .tabbar.liquid .tabpill{transition:none;
+ /* backdrop 固定值：拖动中不再逐帧改 blur，避免 iOS 逐帧重算模糊掉帧 */
+ -webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.08);
+ backdrop-filter:blur(10px) saturate(190%) brightness(1.08);
  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(65,118,230,.26));
  border-color:rgba(255,255,255,.95);
  box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 2px rgba(255,255,255,.55),
   inset 1px 0 1px rgba(255,255,255,.7),inset -1px 0 1px rgba(255,255,255,.7),
   0 8px 22px rgba(65,118,230,.30)}
+/* 按下瞬间胶囊变透亮、阴影加深（膨胀由 JS transform 驱动），不等拖动阈值 */
+.tabbar.pressing .tabpill{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(65,118,230,.30));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 2px rgba(255,255,255,.6),
+  inset 1px 0 1px rgba(255,255,255,.8),inset -1px 0 1px rgba(255,255,255,.8),
+  0 12px 28px rgba(65,118,230,.38)}
 html.appshell-ready[data-apptab="companies"] .tabpill{transform:translateX(100%)}
 html.appshell-ready[data-apptab="rankings"] .tabpill{transform:translateX(200%)}
 html.appshell-ready[data-apptab="free"] .tabpill{transform:translateX(300%)}
@@ -771,7 +785,10 @@ html.appshell-ready[data-apptab="free"] .tabpill{transform:translateX(300%)}
  stroke-linecap:round;stroke-linejoin:round;transform-origin:center;will-change:transform}
 .tabbar button span{transform-origin:center;will-change:transform}
 .tabbar button.active{color:#2f63d6;font-weight:600}
-.tabbar button:active{transform:scale(.9)}
+.tabbar button:active{transform:scale(.94)}
+/* 点按/吸附落定后图标轻微弹跳（原生选中反馈） */
+@keyframes tabBounce{0%{transform:scale(1)}35%{transform:scale(1.2)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+.tabbar button.bounce svg{animation:tabBounce .34s cubic-bezier(.3,1.4,.4,1)}
 /* 液态拖动中：图标/文字的缩放染色由 JS 逐帧驱动，关过渡防滞后，按钮本身不再缩放 */
 .tabbar.liquid button{transition:none}
 .tabbar.liquid button:active{transform:none}
@@ -1044,10 +1061,10 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
    pos[cur]=window.scrollY||window.pageYOffset||0;
    cur=tab;apply(tab,true);
   }
-  /* —— 液态玻璃拖动：按住标签栏横向挪动，选中胶囊弹簧跟随手指、
-     速度越快拉得越长，图标被盖住时放大染色，松手弹性吸附并切页。
-     纯 transform + rAF 驱动不触发重排；不用 SVG 折射滤镜（iOS Safari
-     对 backdrop-filter:url() 支持不确定），靠拉伸+高光+放大模拟液态感 —— */
+  /* —— 液态玻璃拖动（对照 iOS 27 原生手感调校）：按下瞬间胶囊膨胀成透镜、
+     拖动近 1:1 跟手+磁吸、速度拉伸收敛、图标放大染色、松手果冻吸附。
+     纯 transform + rAF 驱动不触发重排，backdrop 固定值防逐帧重算模糊；
+     不用 SVG 折射滤镜（iOS Safari 对 backdrop-filter:url() 支持不确定） —— */
   var tabbar=document.getElementById("tabbar");
   var pill=tabbar.querySelector(".tabpill");
   var suppressClickUntil=0;
@@ -1066,29 +1083,42 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     return {left:r.left,width:r.width,slot:slot,
      center:function(i){return 5+slot*(i+.5)}};
    }
+   /* 磁吸：胶囊中心接近标签中心时减速吸附，跨过中点后跟手恢复 1:1，
+      图标染色/放大以胶囊位置为准，切换干脆不拖泥带水 */
+   function magnet(g,raw){
+    var i=clamp(Math.round((raw-5)/g.slot-.5),0,3),c=g.center(i),d=raw-c,r=g.slot*.34;
+    if(Math.abs(d)>=r)return raw;
+    var t=Math.abs(d)/r;
+    return c+d*(.45+.55*t*t);
+   }
    function paint(){
-    var g=L.g,sx=L.sx,sy=L.sy;
-    var dx=L.x-g.center(0);
-    pill.style.transform="translateX("+dx.toFixed(2)+"px) scaleX("+sx.toFixed(3)+") scaleY("+sy.toFixed(3)+")";
-    var hl=clamp((L.fx-(L.x-g.slot*sx/2))/(g.slot*sx)*100,0,100);
-    pill.style.setProperty("--hlx",hl.toFixed(1)+"%");
-    var sp=clamp(Math.abs(L.v)/1600,0,1);
-    var bf="blur("+(6+sp*8).toFixed(1)+"px) saturate("+(170+sp*70).toFixed(0)+"%) brightness("+(1.05+sp*.09).toFixed(3)+")";
-    pill.style.webkitBackdropFilter=bf;pill.style.backdropFilter=bf;
+    var g=L.g;
+    var dir=L.v>0?1:(L.v<0?-1:0);
+    var lead=dir*Math.max(0,L.sx-1)*g.slot*.16; /* 朝移动方向伸长，不是对称橡皮筋 */
+    var dx=L.x-g.center(0)+lead;
+    pill.style.transform="translateX("+dx.toFixed(2)+"px) scaleX("+L.sx.toFixed(3)+") scaleY("+L.sy.toFixed(3)+")";
+    /* 高光位置量化到 2% 步进，减少逐帧重绘；backdrop 本身固定值不逐帧改 */
+    var hl=Math.round(clamp((L.raw-(L.x-g.slot*L.sx/2))/(g.slot*L.sx)*100,0,100)/2)*2;
+    if(hl!==L.hl){L.hl=hl;pill.style.setProperty("--hlx",hl+"%")}
     btns.forEach(function(b,i){
      var d=Math.abs(L.x-g.center(i));
-     var inf=clamp(1-d/(g.slot*1.15),0,1);inf=Math.pow(inf,1.4);
+     var inf=clamp(1-d/(g.slot*.95),0,1);inf=inf*inf*(3-2*inf);
      var svg=b.querySelector("svg"),lab=b.querySelector("span");
-     if(svg)svg.style.transform="scale("+(1+.25*inf).toFixed(3)+")";
-     if(lab)lab.style.transform="scale("+(1+.08*inf).toFixed(3)+")";
-     var r=Math.round(51+(47-51)*inf),gg=Math.round(61+(99-61)*inf),bb=Math.round(77+(214-77)*inf);
+     if(svg)svg.style.transform="scale("+(1+.22*inf).toFixed(3)+")";
+     if(lab)lab.style.transform="scale("+(1+.06*inf).toFixed(3)+")";
+     var ic=clamp((inf-.18)/.64,0,1);
+     var r=Math.round(51+(47-51)*ic),gg=Math.round(61+(99-61)*ic),bb=Math.round(77+(214-77)*ic);
      b.style.color="rgb("+r+","+gg+","+bb+")";
     });
    }
+   function bounce(i){
+    var b=btns[i];if(!b)return;
+    b.classList.remove("bounce");void b.offsetWidth;b.classList.add("bounce");
+    setTimeout(function(){b.classList.remove("bounce")},380);
+   }
    function cleanup(){
-    tabbar.classList.remove("liquid");
-    pill.style.transform="";pill.style.webkitBackdropFilter="";pill.style.backdropFilter="";
-    pill.style.removeProperty("--hlx");
+    tabbar.classList.remove("liquid","pressing");
+    pill.style.transform="";pill.style.removeProperty("--hlx");
     btns.forEach(function(b){
      b.style.color="";
      var svg=b.querySelector("svg"),lab=b.querySelector("span");
@@ -1099,39 +1129,62 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
    function frame(t){
     if(!L)return;
     var dt=clamp((t-L.lastT)/1000,.001,.05);L.lastT=t;
-    /* 弹簧：拖动时硬一点跟手带滞后，吸附时软一点带过冲 */
-    var k=L.phase==="drag"?260:150,c=L.phase==="drag"?26:15;
-    var a=k*(L.target-L.x)-c*L.v;
-    L.v+=a*dt;L.x+=L.v*dt;
-    var stretch=clamp(Math.abs(L.v)/1500,0,.36)+clamp(Math.abs(L.target-L.x)/260,0,.18);
-    L.sx+=((1+stretch)-L.sx)*Math.min(1,dt*18);
-    L.sy+=((1-clamp(stretch*.32,0,.13))-L.sy)*Math.min(1,dt*18);
-    paint();
-    if(L.phase==="drag"&&Math.abs(L.target-L.x)<.3&&Math.abs(L.v)<6&&Math.abs(L.sx-1)<.01){
-     L.raf=0;return; /* 按住不动时停帧省电，继续挪动会重启 */
+    /* 按下膨胀：press 0→1 约 80ms 到位，松手快速回落形成果冻感 */
+    L.press+=(L.pressTarget-L.press)*Math.min(1,dt*30);
+    if(L.phase==="drag"){
+     /* 近 1:1 跟手：18ms 时间常数只滤抖动，手指停胶囊立刻停，不飘 */
+     L.tx=magnet(L.g,L.raw);
+     var oldX=L.x,alpha=1-Math.exp(-dt*55);
+     L.x+=(L.tx-L.x)*alpha;
+     if(Math.abs(L.tx-L.x)<.05)L.x=L.tx;
+     var inst=(L.x-oldX)/dt;
+     L.v+=(inst-L.v)*Math.min(1,dt*20);
+    }else{
+     /* 松手果冻吸附：点按快弹簧约 250ms，拖动吸附带一次过冲约 350ms */
+     var k=L.tap?560:400,c=L.tap?36:25,h=dt/2;
+     for(var s2=0;s2<2;s2++){L.v+=(k*(L.target-L.x)-c*L.v)*h;L.x+=L.v*h}
     }
-    if(L.phase==="settle"&&Math.abs(L.target-L.x)<.4&&Math.abs(L.v)<8&&Math.abs(L.sx-1)<.01){
-     L.x=L.target;L.sx=1;L.sy=1;paint();cleanup();return;
+    /* 拉伸收敛：按下膨胀 + 速度拉伸，总上限约 1.34，压扁减轻 */
+    var stretchVel=clamp(Math.abs(L.v)/2800,0,L.phase==="drag"?.22:.16);
+    var tSx=Math.min(1.34,1+.10*L.press+stretchVel);
+    var tSy=clamp(1+.12*L.press-stretchVel*.42,.94,1.13);
+    L.sx+=(tSx-L.sx)*Math.min(1,dt*26);
+    L.sy+=(tSy-L.sy)*Math.min(1,dt*26);
+    paint();
+    if(L.phase==="drag"&&Math.abs(L.tx-L.x)<.3&&Math.abs(L.v)<8&&L.press>.99&&Math.abs(L.sx-tSx)<.01){
+     L.raf=0;return; /* 按住不动停帧省电，继续挪动会重启 */
+    }
+    if(L.phase==="settle"&&((Math.abs(L.target-L.x)<.35&&Math.abs(L.v)<10&&L.press<.02&&Math.abs(L.sx-1)<.012)||t-L.settleT>900)){
+     var bi=L.bounceIdx;
+     L.x=L.target;L.sx=1;L.sy=1;paint();cleanup();
+     if(bi>=0)bounce(bi);
+     return;
     }
     L.raf=requestAnimationFrame(frame);
    }
    function startLoop(){if(L&&!L.raf){L.lastT=performance.now();L.raf=requestAnimationFrame(frame)}}
    tabbar.addEventListener("pointerdown",function(e){
-    if(L||(e.pointerType==="mouse"&&e.button!==0))return;
+    if((e.pointerType==="mouse"&&e.button!==0)||(L&&L.phase==="drag"))return;
+    var prev=(L&&L.phase==="settle")?L:null; /* 吸附中再按：接管当前胶囊位置，不跳变 */
+    if(prev&&prev.raf)cancelAnimationFrame(prev.raf);
     var g=geom(),idx=tabs.indexOf(cur);
-    L={id:e.pointerId,g:g,phase:"drag",x:g.center(idx),v:0,sx:1,sy:1,
-     fx:e.clientX-g.left,target:clamp(e.clientX-g.left,g.center(0),g.center(3)),
-     startX:e.clientX,startY:e.clientY,moved:false,from:idx,raf:0,lastT:performance.now()};
-    tabbar.classList.add("liquid");
+    var raw=clamp(e.clientX-g.left,g.center(0),g.center(3));
+    L={id:e.pointerId,g:g,phase:"drag",
+     x:prev?prev.x:g.center(idx),v:prev?prev.v:0,
+     sx:prev?prev.sx:1.05,sy:prev?prev.sy:1.06, /* 按下第一帧就膨胀，不等阈值 */
+     press:prev?Math.max(prev.press,.45):.45,pressTarget:1,
+     raw:raw,tx:magnet(g,raw),target:raw,
+     startX:e.clientX,startY:e.clientY,moved:false,from:idx,tap:false,
+     bounceIdx:-1,hl:-1,raf:0,lastT:performance.now(),settleT:0};
+    tabbar.classList.add("liquid","pressing");
     try{tabbar.setPointerCapture(e.pointerId)}catch(err){}
     paint();startLoop();
    });
    tabbar.addEventListener("pointermove",function(e){
     if(!L||e.pointerId!==L.id||L.phase!=="drag")return;
     e.preventDefault();
-    if(Math.abs(e.clientX-L.startX)>7||Math.abs(e.clientY-L.startY)>7)L.moved=true;
-    L.fx=e.clientX-L.g.left;
-    L.target=clamp(L.fx,L.g.center(0),L.g.center(3));
+    if(Math.abs(e.clientX-L.startX)>6||Math.abs(e.clientY-L.startY)>6)L.moved=true;
+    L.raw=clamp(e.clientX-L.g.left,L.g.center(0),L.g.center(3));
     startLoop();
    },{passive:false});
    function release(e,cancelled){
@@ -1139,19 +1192,26 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
     var g=L.g,fx=clamp(e.clientX-g.left,g.center(0),g.center(3));
     var nearest=clamp(Math.round((fx-5)/g.slot-.5),0,3);
     suppressClickUntil=Date.now()+400;
+    tabbar.classList.remove("pressing");
+    L.pressTarget=0;L.raw=fx;L.phase="settle";L.settleT=performance.now();
     if(!cancelled&&!L.moved){
-     /* 轻点：走原切换逻辑（含再点回顶），胶囊吸附到点中标签 */
+     /* 轻点：快弹簧滑过去并切页（含再点回顶），落定图标弹跳 */
      var tapIdx=clamp(Math.floor((e.clientX-g.left-5)/g.slot),0,3);
-     L.phase="settle";L.target=g.center(tapIdx);L.fx=fx;startLoop();
+     L.tap=true;L.target=g.center(tapIdx);L.bounceIdx=tapIdx;startLoop();
      go(tabs[tapIdx]);
      return;
     }
-    L.phase="settle";L.target=g.center(cancelled?L.from:nearest);L.fx=fx;startLoop();
+    L.tap=false;L.target=g.center(cancelled?L.from:nearest);
+    L.bounceIdx=(!cancelled&&nearest!==L.from)?nearest:-1;
+    startLoop();
     if(!cancelled&&nearest!==L.from)go(tabs[nearest]);
     /* 拖回原标签松手：不切换、不回顶，只吸附回去 */
    }
    tabbar.addEventListener("pointerup",function(e){release(e,false)});
    tabbar.addEventListener("pointercancel",function(e){release(e,true)});
+   tabbar.addEventListener("contextmenu",function(e){e.preventDefault()});
+   tabbar.addEventListener("dragstart",function(e){e.preventDefault()});
+   window.addEventListener("resize",function(){if(L)L.g=geom()});
   }
   var logo=document.querySelector("nav .logo");
   if(logo)logo.addEventListener("click",function(e){
