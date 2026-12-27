@@ -1207,6 +1207,15 @@ render();
     底部左返回、中间地址栏、右下 ⋯），指底部右侧；18 及更早分享在底部工具栏中间；
     pos=top 指右上角（iPad Safari）；pos=none 不指位置（解析不到版本/非 Safari） */
  function iosMajor(){
+  /* 注意 UA 版本冻结：iOS 26/27 Safari 的 UA 里 OS 字段冻在 18_7，
+     真实系统版本在 Version/ 里（Safari 主版本与 iOS 主版本一致），
+     所以 Safari 先看 Version/，>=26 用它；否则回退 OS 字段。
+     非 Safari 的 iOS 浏览器 UA 里 Version/ 含义不同，不能误用，
+     故只在 iosSafari 时读 Version/。别改回只解析 OS，会把新系统误判成 18。 */
+  if(iosSafari){
+   var sv=ua.match(/Version\/(\d+)[_.]/);
+   if(sv&&parseInt(sv[1],10)>=26)return parseInt(sv[1],10);
+  }
   var m=ua.match(/OS (\d+)[_.]/);
   return m?parseInt(m[1],10):null;
  }
