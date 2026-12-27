@@ -586,38 +586,61 @@ body{overflow-x:hidden}
 .installbar .tt{flex:1;min-width:0}
 .installbar .tt b{display:block;font-size:15px;font-weight:650;color:var(--ink);line-height:1.4}
 .installbar .tt span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.installbar .tt .wxhint{display:none;margin-top:5px;color:var(--ink2);font-weight:600}
+.installbar.wechat .tt .wxhint{display:block}
+.installbar .tt .wxhint b{display:inline;font-size:inherit}
 .installbar .go{flex:none;background:var(--ink);color:#fff;border:0;border-radius:22px;
  padding:11px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap}
 .installbar .go:hover{background:#4176e6}
 .installbar .x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:transparent;
  color:var(--muted);font-size:15px;cursor:pointer;padding:0}
 .installbar .x:hover{background:var(--bg);color:var(--ink)}
-.installguide{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
- padding:20px;background:rgba(13,16,24,.52)}
-.installguide.open{display:flex}
-.installguide .sheet{background:var(--paper);border-radius:26px;max-width:440px;width:100%;
- max-height:90dvh;overflow:auto;padding:28px 26px;position:relative;
- box-shadow:0 30px 80px -20px rgba(13,16,24,.45)}
-.installguide .sheet .appicon{width:56px;height:56px;border-radius:15px;border:1px solid var(--line);
- display:block;background:var(--bg)}
-.installguide h3{margin:14px 0 6px;font-size:21px;font-weight:650;color:var(--ink)}
-.installguide .lead{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
-.installguide ol{list-style:none;margin:18px 0 4px;padding:0;display:flex;flex-direction:column;gap:14px}
-.installguide li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--ink2);line-height:1.65}
-.installguide li .n{flex:none;width:24px;height:24px;border-radius:50%;background:#4176e6;color:#fff;
- font-size:13px;font-weight:650;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.installguide li b{color:var(--ink);font-weight:650}
-.installguide .shareic{display:inline-flex;vertical-align:-4px;margin:0 2px;color:#4176e6}
-.installguide .shareic svg{width:19px;height:19px}
-.installguide .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
- border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;color:var(--ink2)}
-.installguide .acts{display:flex;gap:10px;margin-top:20px}
-.installguide .acts button{flex:1;border-radius:24px;padding:13px 18px;font-size:14.5px;font-weight:600;
- cursor:pointer;min-height:48px}
-.installguide .acts .primary{background:var(--ink);color:#fff;border:0}
-.installguide .acts .primary:hover{background:#4176e6}
-.installguide .acts .ghost{background:#fff;color:var(--ink);border:1px solid var(--line2)}
-.installguide .acts .ghost:hover{border-color:var(--ink)}
+.installbar .qr{display:none;flex:none;width:108px;height:108px;border:1px solid var(--line);
+ border-radius:14px;overflow:hidden;background:#fff}
+.installbar .qr svg{display:block;width:100%;height:100%}
+.installbar.desktop{width:min(440px,calc(100vw - 24px))}
+.installbar.desktop .qr{display:block}
+.installbar.desktop .appicon,.installbar.desktop .go{display:none}
+/* 微信：指向右上角 ··· 的箭头 */
+.cornerarrow{position:fixed;z-index:76;top:calc(8px + env(safe-area-inset-top));right:16px;
+ display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
+ color:#4176e6;font-size:12px;font-weight:650;background:rgba(255,255,255,.92);padding:6px 8px;border-radius:12px;box-shadow:0 6px 18px -8px rgba(20,22,28,.35)}
+.cornerarrow.show{display:flex}
+.cornerarrow svg{width:30px;height:30px;animation:ib-diag 1.1s ease-in-out infinite}
+@keyframes ib-diag{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
+/* 贴边引导条（iOS / 安卓菜单路径）：不弹窗、不遮浏览器工具栏 */
+.guidestrip{position:fixed;z-index:80;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));
+ width:min(520px,calc(100vw - 24px));transform:translate(-50%,16px);opacity:0;
+ pointer-events:none;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.guidestrip.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.guidestrip .in{position:relative;display:flex;align-items:center;gap:12px;
+ background:rgba(15,18,26,.96);color:#fff;border-radius:18px;padding:14px 8px 14px 16px;
+ box-shadow:0 18px 44px -14px rgba(20,22,28,.45)}
+.guidestrip .steps{flex:1;min-width:0;font-size:14.5px;line-height:1.65}
+.guidestrip .steps b{color:#8fb0f2;font-weight:650}
+.guidestrip .shareic{display:inline-flex;vertical-align:-4px;margin:0 2px;color:#8fb0f2}
+.guidestrip .shareic svg{width:19px;height:19px}
+.guidestrip .x{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:transparent;
+ color:rgba(255,255,255,.75);font-size:15px;cursor:pointer;padding:0}
+.guidestrip .arrow{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);
+ color:#4176e6;pointer-events:none}
+.guidestrip .arrow svg{display:block;width:34px;height:34px;animation:ib-bounce 1.1s ease-in-out infinite;
+ filter:drop-shadow(0 2px 6px rgba(255,255,255,.9))}
+@keyframes ib-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.guidestrip.top{bottom:auto;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-16px)}
+.guidestrip.top.show{transform:translate(-50%,0)}
+.guidestrip.top .arrow{bottom:auto;top:-40px;left:auto;right:26px;transform:none}
+.guidestrip.top .arrow svg{transform:rotate(180deg);animation:ib-bounce-up 1.1s ease-in-out infinite}
+@keyframes ib-bounce-up{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(8px)}}
+.guidestrip.noarrow .arrow{display:none}
+.guidestrip.noarrow{bottom:calc(14px + env(safe-area-inset-bottom))}
+/* toast */
+.installtoast{position:fixed;z-index:85;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
+ transform:translate(-50%,10px);opacity:0;pointer-events:none;max-width:calc(100vw - 32px);
+ background:rgba(15,18,26,.95);color:#fff;font-size:13.5px;font-weight:600;line-height:1.5;
+ padding:11px 18px;border-radius:22px;text-align:center;
+ transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.installtoast.show{transform:translate(-50%,0);opacity:1}
 .footinstall{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 16px}
 .footinstall button{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;
  border:0;border-radius:22px;padding:10px 20px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:42px}
@@ -631,9 +654,7 @@ body{overflow-x:hidden}
  .installbar .tt b{font-size:14px}
  .installbar .tt span{font-size:12px}
  .installbar .go{padding:10px 14px;min-height:42px;font-size:13.5px}
- .installguide{align-items:flex-end;padding:0}
- .installguide .sheet{max-width:none;border-radius:24px 24px 0 0;
-  padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+ .guidestrip .steps{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -1075,29 +1096,43 @@ function setStick(){var nav=document.querySelector("nav"),tb=document.getElement
 setStick();window.addEventListener("resize",setStick,{passive:true});
 render();
 </script>
+<div class="cornerarrow" id="cornerArrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6"/><path d="M9 6h9v9"/></svg><span>点右上角 ···</span></div>
 <div class="installbar" id="installBar" role="region" aria-label="添加到主屏幕">
  <div class="in">
+  <div class="qr"><svg viewBox="0 0 37 37" role="img" aria-label="手机扫码打开本站" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h2v1h-2zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM18 5h3v1h-3zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM18 6h1v1h-1zM21 6h1v1h-1zM23 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h5v1h-5zM19 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h3v1h-3zM21 9h4v1h-4zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h3v1h-3zM18 11h2v1h-2zM21 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM19 12h2v1h-2zM25 12h1v1h-1zM27 12h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h5v1h-5zM13 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2zM23 14h3v1h-3zM27 14h5v1h-5zM6 15h4v1h-4zM14 15h1v1h-1zM17 15h3v1h-3zM22 15h4v1h-4zM30 15h2v1h-2zM5 16h2v1h-2zM8 16h4v1h-4zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h2v1h-2zM25 16h2v1h-2zM29 16h1v1h-1zM31 16h2v1h-2zM5 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h3v1h-3zM21 17h4v1h-4zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h3v1h-3zM17 18h2v1h-2zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h8v1h-8zM5 19h2v1h-2zM8 19h2v1h-2zM12 19h1v1h-1zM19 19h3v1h-3zM23 19h3v1h-3zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h2v1h-2zM7 20h1v1h-1zM10 20h1v1h-1zM14 20h2v1h-2zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h3v1h-3zM31 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h3v1h-3zM15 21h4v1h-4zM20 21h1v1h-1zM25 21h3v1h-3zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h2v1h-2zM7 23h3v1h-3zM18 23h1v1h-1zM20 23h5v1h-5zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM4 24h1v1h-1zM8 24h5v1h-5zM14 24h3v1h-3zM22 24h7v1h-7zM30 24h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h1v1h-1zM15 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h3v1h-3zM28 27h5v1h-5zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h2v1h-2zM19 28h4v1h-4zM24 28h5v1h-5zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h5v1h-5zM22 29h3v1h-3zM26 29h6v1h-6zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM14 30h1v1h-1zM16 30h3v1h-3zM24 30h1v1h-1zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h2v1h-2zM21 31h5v1h-5zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h4v1h-4zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h4v1h-4zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#0f121a"/></svg></div>
   <img class="appicon" src="/icon-192.png?v=2" alt="" width="46" height="46">
-  <div class="tt"><b>放桌面，随时看</b><span>免费额度截止、模型价格每天更新，不用再搜网址</span></div>
+  <div class="tt"><b id="installTitle">放桌面，随时看</b><span>免费额度截止、模型价格每天更新，不用再搜网址</span><span class="wxhint">或点右上角 <b>···</b> →「在浏览器打开」</span></div>
   <button class="go" id="installGo" type="button">添加到主屏幕</button>
   <button class="x" id="installClose" type="button" aria-label="关闭">✕</button>
  </div>
 </div>
-<div class="installguide" id="installGuide" role="dialog" aria-modal="true" aria-hidden="true" aria-label="添加到主屏幕说明">
- <div class="sheet" id="installSheet"></div>
+<div class="guidestrip" id="guideStrip" role="region" aria-label="添加到主屏幕引导">
+ <div class="in">
+  <div class="steps" id="guideSteps"></div>
+  <button class="x" id="guideClose" type="button" aria-label="关闭">✕</button>
+  <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v16"/><path d="m5 13 7 7 7-7"/></svg></div>
+ </div>
 </div>
+<div class="installtoast" id="installToast" role="status" aria-live="polite"></div>
 <script>
-/* —— 添加到主屏幕（PWA）：浏览后引导安装 —— */
+/* —— 添加到主屏幕（PWA）：浏览后引导安装，每条路尽量少一步 —— */
 (function(){
  var ua=navigator.userAgent||"";
  var isWeChat=/MicroMessenger/i.test(ua);
  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ var isIPad=/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+ var isAndroid=/Android/i.test(ua);
+ var isDesktop=!isWeChat&&!isIOS&&!isAndroid&&!/Mobile/i.test(ua);
+ var iosSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|EdgiOS|FxiOS|OPiOS|DuckDuckGo|YaBrowser|Baiduspider/i.test(ua);
  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
  var KEY="ai-info-install-dismissed-at";
- var deferred=null,shown=false,timer=null;
+ var deferred=null,shown=false,timer=null,toastTimer=null;
  var bar=document.getElementById("installBar");
- var guide=document.getElementById("installGuide");
- var sheet=document.getElementById("installSheet");
+ var strip=document.getElementById("guideStrip");
+ var steps=document.getElementById("guideSteps");
+ var toast=document.getElementById("installToast");
+ var corner=document.getElementById("cornerArrow");
+ var goBtn=document.getElementById("installGo");
  var preview=null;
  try{preview=new URLSearchParams(location.search).get("install")}catch(e){}
 
@@ -1112,15 +1147,34 @@ render();
   try{var t=+localStorage.getItem(KEY)||0;return Date.now()-t<7*24*3600*1000}catch(e){return false}
  }
  function remember(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}}
- function showBar(){if(standalone||shown)return;shown=true;bar.classList.add("show")}
- function hideBar(){bar.classList.remove("show")}
+ function showToast(msg){
+  toast.textContent=msg;toast.classList.add("show");
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove("show")},3200);
+ }
+ function configureBar(){
+  if(isWeChat||preview==="wechat"){
+   bar.classList.add("wechat");goBtn.textContent="复制链接";
+  }else if(isDesktop||preview==="desktop"){
+   bar.classList.add("desktop");
+   document.getElementById("installTitle").textContent="手机扫码，放桌面随时看";
+  }
+ }
+ configureBar();
+ function showBar(){
+  if(standalone)return;shown=true;bar.classList.add("show");
+  if(bar.classList.contains("wechat"))corner.classList.add("show");
+ }
+ function hideBar(){bar.classList.remove("show");corner.classList.remove("show")}
  function maybeShow(){if(standalone||dismissedRecently())return;showBar()}
 
- /* 触发时机：滚动超过约 40% 或停留约 25 秒；?install=1 强制显示（验收用） */
- if(preview==="1"){
+ /* 触发时机保持克制：滚动超过约 40% 或停留约 25 秒；?install= 参数为验收预览 */
+ if(preview==="1"||preview==="wechat"||preview==="desktop"){
   setTimeout(showBar,350);
- }else if(preview==="ios"||preview==="wechat"||preview==="guide"){
-  setTimeout(function(){openGuide(preview)},350);
+ }else if(preview==="ios"){
+  setTimeout(function(){showStrip(iosGuide())},350);
+ }else if(preview==="android"){
+  setTimeout(function(){showStrip(androidGuide("MiuiBrowser"))},350);
  }else if(!standalone&&!dismissedRecently()){
   timer=setTimeout(maybeShow,25000);
   var onScroll=function(){
@@ -1136,7 +1190,8 @@ render();
   e.preventDefault();deferred=e;
  });
  window.addEventListener("appinstalled",function(){
-  deferred=null;hideBar();remember();
+  deferred=null;hideBar();hideStrip();remember();
+  showToast("装好了，下次从桌面一键打开");
  });
  if(standalone){
   var foot=document.getElementById("footInstall");
@@ -1144,63 +1199,52 @@ render();
  }
 
  var SHARE_IC='<span class="shareic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>';
- function guideHtml(kind){
-  var head='<button type="button" class="close" id="guideClose" aria-label="关闭">✕</button>'
-   +'<img class="appicon" src="/icon-192.png?v=2" alt="" width="56" height="56">';
-  if(kind==="wechat"){
-   return head+'<h3>微信里不能直接装</h3>'
-    +'<p class="lead">先在浏览器打开本站，再添加到主屏幕，三步就好：</p>'
-    +'<ol>'
-    +'<li><span class="n">1</span><span>点微信右上角的 <b>「···」</b></span></li>'
-    +'<li><span class="n">2</span><span>选 <b>「在浏览器打开」</b>（iPhone 选「在 Safari 打开」）</span></li>'
-    +'<li><span class="n">3</span><span>打开后点页面底部弹出的 <b>「添加到主屏幕」</b>，或在浏览器菜单里选 <b>「添加到主屏幕」</b></span></li>'
-    +'</ol>'
-    +'<div class="acts"><button type="button" class="primary" id="guideCopy">复制链接</button>'
-    +'<button type="button" class="ghost" id="guideOk">关闭</button></div>';
-  }
-  if(kind==="ios"){
-   return head+'<h3>添加到主屏幕</h3>'
-    +'<p class="lead">iPhone / iPad 需要手动添加，三步就好：</p>'
-    +'<ol>'
-    +'<li><span class="n">1</span><span>点浏览器底部的 <b>分享按钮</b> '+SHARE_IC+'（方框带向上箭头）</span></li>'
-    +'<li><span class="n">2</span><span>在弹出的菜单里向下滑动，点 <b>「添加到主屏幕」</b></span></li>'
-    +'<li><span class="n">3</span><span>点右上角 <b>「添加」</b>，桌面上就会出现「AI模型信息」</span></li>'
-    +'</ol>'
-    +'<p class="lead" style="margin-top:14px">菜单里没有这一项时，请先用 Safari 打开本站再试。</p>'
-    +'<div class="acts"><button type="button" class="primary" id="guideOk">知道了</button></div>';
-  }
-  return head+'<h3>添加到主屏幕</h3>'
-   +'<p class="lead">不同浏览器菜单位置略有不同，一般这样操作：</p>'
-   +'<ol>'
-   +'<li><span class="n">1</span><span>点浏览器右上角的 <b>菜单按钮</b></span></li>'
-   +'<li><span class="n">2</span><span>选 <b>「安装应用」</b> 或 <b>「添加到主屏幕」</b></span></li>'
-   +'<li><span class="n">3</span><span>点 <b>「安装 / 添加」</b> 确认，桌面上就会出现「AI模型信息」</span></li>'
-   +'</ol>'
-   +'<div class="acts"><button type="button" class="primary" id="guideOk">知道了</button></div>';
+ /* 引导条：pos=bottom 箭头指底部中央（iPhone Safari 分享按钮）；
+    pos=top 箭头指右上角（iPad Safari）；pos=none 不指位置（菜单位置因浏览器而异） */
+ function iosGuide(){
+  if(iosSafari&&!isIPad)return{pos:"bottom",
+   html:"① 点底部这个 <b>分享按钮</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>"};
+  if(iosSafari&&isIPad)return{pos:"top",
+   html:"① 点右上角 <b>分享按钮</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>"};
+  return{pos:"none",
+   html:"① 点浏览器菜单里的 <b>「分享」</b> "+SHARE_IC+"　② 选 <b>「添加到主屏幕」</b>；没有这一项就用 Safari 打开本站"};
  }
- function openGuide(kind){
-  if(!kind)kind=isWeChat?"wechat":(isIOS?"ios":"guide");
+ function androidGuide(forceUa){
+  var u=forceUa||ua,path;
+  if(/MiuiBrowser/i.test(u))path="点底部 <b>三横菜单</b> → <b>「工具箱」</b> → <b>「添加快捷方式」</b>，选「手机桌面」";
+  else if(/HuaweiBrowser|HarmonyOS/i.test(u))path="点右下角 <b>「∷」菜单</b> → <b>「添加至」</b> → <b>「桌面」</b>（有的版本直接叫「添加至桌面」）";
+  else if(/HeyTapBrowser|OppoBrowser|ColorOS/i.test(u))path="点底部 <b>三横菜单</b> → <b>「工具箱」</b> → <b>「添加快捷方式」</b>，选「手机桌面」";
+  else if(/VivoBrowser/i.test(u))path="点右上角 <b>「⋮」</b> → <b>「添加到桌面」</b>";
+  else if(/SamsungBrowser/i.test(u))path="点右下角 <b>三横菜单</b> → <b>「添加页面到」</b> → <b>「主屏幕」</b>";
+  else if(/Quark/i.test(u))path="点底部 <b>「三」菜单</b> → <b>「工具箱」</b> → <b>「添加到桌面」</b>";
+  else if(/UCBrowser|UCWEB/i.test(u))path="点底部 <b>三横菜单</b> → <b>「工具箱」</b> → <b>「添加到桌面」</b>";
+  else if(/MQQBrowser/i.test(u))path="点右下角 <b>三横菜单</b> → <b>「工具箱」</b> → <b>「添加快捷方式」</b>";
+  else if(/EdgA/i.test(u))path="点底部 <b>「…」菜单</b> → <b>「添加到手机」</b>";
+  else if(/Firefox/i.test(u))path="点 <b>「⋮」菜单</b> → <b>「安装」</b> 或 <b>「添加到主屏幕」</b>";
+  else if(/Chrome/i.test(u))path="点右上角 <b>「⋮」</b> → <b>「安装应用」</b> 或 <b>「添加到主屏幕」</b>";
+  else path="点浏览器 <b>菜单</b>，找 <b>「添加到桌面 / 主屏幕」</b>（有的在「工具箱」里）";
+  return{pos:"none",html:path+"，确认添加就好"};
+ }
+ function showStrip(g){
   hideBar();
-  sheet.innerHTML=guideHtml(kind);
-  guide.classList.add("open");guide.setAttribute("aria-hidden","false");
-  document.getElementById("guideClose").addEventListener("click",closeGuide);
-  var ok=document.getElementById("guideOk");
-  if(ok)ok.addEventListener("click",closeGuide);
-  var copy=document.getElementById("guideCopy");
-  if(copy)copy.addEventListener("click",function(){copyLink(copy)});
-  document.getElementById("guideClose").focus();
+  steps.innerHTML=g.html;
+  strip.className="guidestrip"+(g.pos==="top"?" top":g.pos==="none"?" noarrow":"");
+  requestAnimationFrame(function(){strip.classList.add("show")});
  }
- function closeGuide(){
-  guide.classList.remove("open");guide.setAttribute("aria-hidden","true");
- }
- function copyLink(btn){
-  var url=location.origin+"/";
-  function done(){btn.textContent="已复制，去浏览器粘贴打开"}
+ function hideStrip(){strip.classList.remove("show")}
+ function copyLink(){
+  var url="https://oldattack.dpdns.org/?install=1";
+  function done(){
+   goBtn.textContent="已复制 ✓";
+   showToast("已复制，粘贴到 Safari / Chrome 打开");
+   setTimeout(function(){goBtn.textContent="复制链接"},2600);
+  }
   function fallback(){
    var ta=document.createElement("textarea");
    ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
    document.body.appendChild(ta);ta.select();
-   try{document.execCommand("copy");done()}catch(e){btn.textContent=url}
+   try{document.execCommand("copy");done()}
+   catch(e){showToast("复制失败，长按网址手动复制：oldattack.dpdns.org")}
    document.body.removeChild(ta);
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1208,25 +1252,34 @@ render();
   }else fallback();
  }
  function startInstall(){
-  if(deferred){
+  if(deferred){ /* 安卓 Chrome 等：一键系统弹窗，已经最简 */
    var p=deferred;deferred=null;
    p.prompt();
    if(p.userChoice)p.userChoice.then(function(choice){
     hideBar();remember();
+    if(choice&&choice.outcome==="accepted")showToast("装好了，下次从桌面一键打开");
    }).catch(function(){});
+  }else if(isWeChat){
+   copyLink();
+  }else if(isDesktop){
+   showBar(); /* 桌面端亮出二维码卡 */
+  }else if(isIOS){
+   showStrip(iosGuide());
   }else{
-   openGuide();
+   showStrip(androidGuide());
   }
  }
- document.getElementById("installGo").addEventListener("click",startInstall);
+ goBtn.addEventListener("click",startInstall);
  document.getElementById("installClose").addEventListener("click",function(){
   hideBar();remember();if(timer)clearTimeout(timer);
  });
+ document.getElementById("guideClose").addEventListener("click",function(){
+  hideStrip();remember();
+ });
  var footBtn=document.getElementById("footInstallBtn");
  if(footBtn)footBtn.addEventListener("click",startInstall);
- guide.addEventListener("click",function(e){if(e.target===guide)closeGuide()});
  document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&guide.classList.contains("open"))closeGuide();
+  if(e.key==="Escape"){hideStrip();hideBar()}
  });
 })();
 </script>
