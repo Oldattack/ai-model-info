@@ -755,6 +755,43 @@ html.appshell-ready[data-apptab="free"] #rankings,
 html.appshell-ready[data-apptab="free"] #companies,
 html.appshell-ready[data-apptab="free"] footer{display:none}
 html.appshell .toolbar{background:#fff} /* 吸顶不透明，底下卡片不透字 */
+/* —— 价格对比（v24 客户端）：卡片行列表，一屏看清不用横滑；
+   普通网页版宽表不变。对比视图下工具栏不吸顶，筛选条吸顶 —— */
+html.appshell body.cmpview .toolbar{position:static}
+.pcmpbar{position:sticky;top:calc(var(--navh,48px) + 6px);z-index:45;background:var(--bg);
+ padding:8px 0 10px;margin:0 -2px}
+.pcmpbar input{width:100%;height:44px;border:1px solid var(--line2);border-radius:999px;
+ background:#fff;padding:0 16px;font-size:16px;color:var(--ink);outline:none;box-sizing:border-box}
+.pcmpbar input:focus{border-color:#4176e6}
+.pchips{display:flex;gap:7px;overflow-x:auto;padding:9px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pchips::-webkit-scrollbar{display:none}
+.pchips button{flex:0 0 auto;min-height:36px;border:1px solid var(--line2);background:#fff;color:var(--ink2);
+ border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+.pchips button.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:650}
+.pcmpmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 0;
+ font-size:12px;color:var(--muted)}
+.pcmpmeta .seg button{min-height:34px;padding:5px 13px;font-size:12.5px}
+.pgroup{margin-top:18px}
+.pgroup h3{display:flex;align-items:baseline;gap:8px;font-size:16.5px;margin:0 2px 10px;color:var(--ink)}
+.pgroup h3 .gn{font-size:12px;color:var(--muted);font-weight:400}
+.plist{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.prow{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+ padding:13px 15px;align-items:center;box-sizing:border-box;font:inherit;color:inherit}
+.prow+.prow{border-top:1px solid #eef0f4}
+.prow:active{background:rgba(65,118,230,.06)}
+.prow .pm{flex:1 1 auto;min-width:0}
+.prow .pmodel{font-size:14.5px;font-weight:650;color:var(--ink);line-height:1.35;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.prow .pco{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .pnote{font-size:11.5px;color:#8a94a6;line-height:1.45;margin-top:4px;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow .pp{flex:0 0 auto;text-align:right}
+.prow .pp .pv{font-size:17px;font-weight:750;color:var(--blue-d);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.prow .pp .pk{font-size:10.5px;color:var(--muted);margin-right:5px;font-weight:500}
+.prow .pp .pu{font-size:10.5px;color:#8a94a6;margin-top:2px;white-space:nowrap}
+.prow.promo{background:rgba(245,158,11,.05)}
+.pempty{text-align:center;color:var(--muted);padding:36px 0;font-size:13.5px}
+
 html.appshell section{scroll-margin-top:calc(var(--navh,48px) + 10px)}
 html.appshell .modal{overscroll-behavior:contain}
 /* iOS 26/27 Liquid Glass 风悬浮胶囊标签栏：半透明+模糊饱和+高光描边模拟玻璃，
@@ -929,7 +966,7 @@ html.appshell-ready .tabbar button.active{color:#2f63d6}
   <a href="#companies"><i>04</i>公司与模型</a>
   <a href="#archive"><i>05</i>历史存档</a>
  </div>
- <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v23">v23</span></span>
+ <span class="updated"><i></i>核实日期 <b id="updated"></b><span class="clientver" aria-label="客户端版本 v24">v24</span></span>
 </div></nav>
 <div class="wrap" id="top">
 <header class="hero">
@@ -1399,6 +1436,7 @@ document.getElementById("history").innerHTML=(DATA.history||[]).map(function(day
   +day.items.map(function(h){return hlHtml(h,"",null)}).join("")+'</div></div>';
 }).join("")||'<div class="note">暂无存档</div>';
 var region="all",cat="all",view="cards",sortKey="input";
+var cmpKind="all",cmpCur="all",cmpQ="";
 function filtered(){
  var q=document.getElementById("qh").value.trim().toLowerCase();
  var list=DATA.companies.filter(function(c){
@@ -1516,10 +1554,84 @@ var GROUPS=[
  {id:"cmp-other",kind:"other",title:"其他口径",sub:"单位见各行标注",unit:"",base:[]}
 ];
 function money(cur,v){if(v==null)return"—";return (cur==="CNY"?"¥":"$")+v}
+
+var KINDNAME={text:"文本",video:"视频",image:"图像",voice:"语音/音乐",subscription:"订阅",other:"其他"};
+function renderCompareApp(list,rows,noPrice){
+ var kinds=["text","video","image","voice","subscription","other"].filter(function(k){
+  return rows.some(function(x){return x.r.kind===k})});
+ var html='<div class="pcmpbar"><input id="pcmpq" type="search" placeholder="搜模型或公司" value="'+esc(cmpQ)+'" aria-label="搜索价格">'
+  +'<div class="pchips" role="tablist" aria-label="价格类型">'
+  +'<button data-pkind="all"'+(cmpKind==="all"?' class="active"':"")+'>全部</button>'
+  +kinds.map(function(k){return '<button data-pkind="'+k+'"'+(cmpKind===k?' class="active"':"")+'>'+KINDNAME[k]+'</button>'}).join("")
+  +'<button data-pcur="USD"'+(cmpCur==="USD"?' class="active"':"")+'>$ 美元</button>'
+  +'<button data-pcur="CNY"'+(cmpCur==="CNY"?' class="active"':"")+'>¥ 人民币</button></div>'
+  +'<div class="pcmpmeta"><span id="pcmpcount"></span><div class="seg" style="margin-left:0">'
+  +'<button data-psort="input"'+(sortKey==="input"?' class="active"':"")+'>输入价 ↑</button>'
+  +'<button data-psort="output"'+(sortKey==="output"?' class="active"':"")+'>输出价 ↑</button></div></div>'
+  +'<div class="pcmpmeta"><span>同口径内从低到高 · $ 与 ¥ 分开排，不换算 · 点行看公司详情</span></div></div>';
+ var order=["text","video","image","voice","subscription","other"],shown=0;
+ order.forEach(function(kind){
+  if(cmpKind!=="all"&&cmpKind!==kind)return;
+  ["USD","CNY"].forEach(function(cur){
+   if(cmpCur!=="all"&&cmpCur!==cur)return;
+   var gr=rows.filter(function(x){return x.r.kind===kind&&x.r.currency===cur});
+   if(!gr.length)return;
+   gr.sort(function(a,b){var av=a.r[sortKey],bv=b.r[sortKey];
+    if(av==null&&bv==null)return 0;if(av==null)return 1;if(bv==null)return -1;return av-bv});
+   shown+=gr.length;
+   html+='<div class="pgroup" data-pgroup><h3>'+KINDNAME[kind]+' · '+(cur==="CNY"?"人民币 ¥":"美元 $")
+    +'<span class="gn">'+gr.length+' 项</span></h3><div class="plist">'
+    +gr.map(function(x){var r=x.r;
+      var promo=/活动价|限时|闲时|促销|特惠|75折/.test((r.label||"")+" "+(r.note||""));
+      var price=r.output!=null
+       ?'<div class="pv"><span class="pk">输入</span>'+money(r.currency,r.input)+'</div>'
+        +'<div class="pv"><span class="pk">输出</span>'+money(r.currency,r.output)+'</div>'
+       :'<div class="pv">'+money(r.currency,r.input)+'</div>';
+      return '<button type="button" class="prow'+(promo?" promo":"")+'" data-pcompany="'+esc(x.company)
+       +'" data-psearch="'+esc((x.company+" "+r.label).toLowerCase())+'">'
+       +'<span class="pm"><span class="pmodel">'+esc(r.label)
+       +(promo?'<span class="promobadge">活动价</span>':"")+'</span>'
+       +'<span class="pco" style="display:block">'+esc(x.company)+'</span>'
+       +(r.note?'<span class="pnote" style="display:block">'+esc(r.note)+'</span>':"")
+       +'</span><span class="pp">'+price+'<div class="pu">'+esc(r.unit)+'</div></span></button>'}).join("")
+    +'</div></div>';
+  });
+ });
+ if(!shown)html+='<div class="pempty">没有符合的价格，换个筛选试试</div>';
+ if(noPrice.length)html+='<div class="note noprice">暂无可比价格（企业定价或待核实）：'
+  +noPrice.map(function(c){return esc(c.name)}).join("、")+'</div>';
+ var box=document.getElementById("compare");box.innerHTML=html;
+ var countEl=document.getElementById("pcmpcount");
+ function applyQ(){
+  var q=cmpQ.trim().toLowerCase(),n=0;
+  box.querySelectorAll(".prow").forEach(function(row){
+   var ok=!q||row.getAttribute("data-psearch").indexOf(q)>=0;
+   row.style.display=ok?"":"none";if(ok)n++;
+  });
+  box.querySelectorAll("[data-pgroup]").forEach(function(g){
+   var any=[].some.call(g.querySelectorAll(".prow"),function(r){return r.style.display!=="none"});
+   g.style.display=any?"":"none";
+  });
+  if(countEl)countEl.textContent="共 "+n+" 项";
+ }
+ applyQ();
+ var inp=document.getElementById("pcmpq");
+ inp.addEventListener("input",function(){cmpQ=inp.value;applyQ()});
+ box.querySelectorAll("button[data-pkind]").forEach(function(b){
+  b.addEventListener("click",function(){cmpKind=b.getAttribute("data-pkind");render(false)})});
+ box.querySelectorAll("button[data-pcur]").forEach(function(b){
+  b.addEventListener("click",function(){var v=b.getAttribute("data-pcur");
+   cmpCur=cmpCur===v?"all":v;render(false)})});
+ box.querySelectorAll("button[data-psort]").forEach(function(b){
+  b.addEventListener("click",function(){sortKey=b.getAttribute("data-psort");render(false)})});
+ box.querySelectorAll(".prow").forEach(function(row){
+  row.addEventListener("click",function(){openDetail(row.getAttribute("data-pcompany"))})});
+}
 function renderCompare(list){
  var rows=[];
  list.forEach(function(c){(c.compareRows||[]).forEach(function(r){rows.push({company:c.name,r:r})})});
  var noPrice=list.filter(function(c){return !(c.compareRows||[]).length});
+ if(document.documentElement.classList.contains("appshell")){renderCompareApp(list,rows,noPrice);return}
  var present=GROUPS.filter(function(g){
   return rows.some(function(x){return x.r.kind===g.kind&&(!g.currency||x.r.currency===g.currency)});
  });
@@ -1566,6 +1678,7 @@ function render(animate){
   +(region==="all"&&cat==="all"&&!document.getElementById("qh").value.trim()?" · 重点公司已置顶大卡":"");
  document.getElementById("grid").style.display=view==="cards"?"":"none";
  document.getElementById("compare").style.display=view==="compare"?"":"none";
+ document.body.classList.toggle("cmpview",view==="compare");
  if(view==="cards")renderCards(list,animate);else{renderCompare(list);if(animate&&!reduceMotion){var cp=document.getElementById("compare");cp.classList.remove("fadein");void cp.offsetWidth;cp.classList.add("fadein")}}
 }
 function setActive(attr,val){
