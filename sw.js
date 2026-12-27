@@ -2,14 +2,14 @@
    策略：network-first。页面与数据永远优先走网络拿最新版，
    只有断网/请求失败时才回退到缓存，绝不让用户看到过期数据。
    更新缓存策略时改 VERSION 即可，旧缓存会在 activate 时清掉。 */
-var VERSION = "ai-info-v1-20261227";
+var VERSION = "ai-info-v2-20261227";
 var CACHE = VERSION;
 var PRECACHE = [
   "/",
-  "/manifest.webmanifest",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/apple-touch-icon.png"
+  "/manifest.webmanifest?v=2",
+  "/icon-192.png?v=2",
+  "/icon-512.png?v=2",
+  "/apple-touch-icon.png?v=2"
 ];
 
 self.addEventListener("install", function (event) {

@@ -8,8 +8,8 @@
 <meta name="keywords" content="AI模型,大模型价格,GPT价格,Claude价格,Gemini,DeepSeek,千问,豆包,Seedance,可灵,AI视频模型,模型对比,API价格">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f7f8fa">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1077,7 +1077,7 @@ render();
 </script>
 <div class="installbar" id="installBar" role="region" aria-label="添加到主屏幕">
  <div class="in">
-  <img class="appicon" src="/icon-192.png" alt="" width="46" height="46">
+  <img class="appicon" src="/icon-192.png?v=2" alt="" width="46" height="46">
   <div class="tt"><b>放桌面，随时看</b><span>免费额度截止、模型价格每天更新，不用再搜网址</span></div>
   <button class="go" id="installGo" type="button">添加到主屏幕</button>
   <button class="x" id="installClose" type="button" aria-label="关闭">✕</button>
@@ -1104,7 +1104,7 @@ render();
  /* Service Worker：仅 https 或本地开发时注册 */
  if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("/sw.js").catch(function(){});
+   navigator.serviceWorker.register("/sw.js?v=2").catch(function(){});
   });
  }
 
@@ -1146,7 +1146,7 @@ render();
  var SHARE_IC='<span class="shareic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>';
  function guideHtml(kind){
   var head='<button type="button" class="close" id="guideClose" aria-label="关闭">✕</button>'
-   +'<img class="appicon" src="/icon-192.png" alt="" width="56" height="56">';
+   +'<img class="appicon" src="/icon-192.png?v=2" alt="" width="56" height="56">';
   if(kind==="wechat"){
    return head+'<h3>微信里不能直接装</h3>'
     +'<p class="lead">先在浏览器打开本站，再添加到主屏幕，三步就好：</p>'
