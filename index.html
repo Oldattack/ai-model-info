@@ -600,7 +600,15 @@ body{overflow-x:hidden}
 .installbar .qr svg{display:block;width:100%;height:100%}
 .installbar.desktop{width:min(440px,calc(100vw - 24px))}
 .installbar.desktop .qr{display:block}
-.installbar.desktop .appicon,.installbar.desktop .go{display:none}
+.installbar.desktop .appicon,.installbar.desktop .actions{display:none}
+.installbar .actions{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.installbar .alt{display:none;border:0;background:transparent;color:var(--muted);
+ font-size:12px;font-weight:600;cursor:pointer;padding:5px 6px 2px;white-space:nowrap;
+ text-decoration:underline;text-underline-offset:3px}
+.installbar .alt:hover{color:#4176e6}
+.installbar.android .alt{display:block}
+.installbar .tt .meta{display:none;margin-top:4px;color:var(--ink2);font-weight:600}
+.installbar.android .tt .meta,.installbar.wechat-android .tt .meta{display:block}
 /* 微信：指向右上角 ··· 的箭头 */
 .cornerarrow{position:fixed;z-index:76;top:calc(8px + env(safe-area-inset-top));right:16px;
  display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
@@ -648,6 +656,9 @@ body{overflow-x:hidden}
 .footinstall button{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;
  border:0;border-radius:22px;padding:10px 20px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:42px}
 .footinstall button:hover{background:#4176e6}
+.footinstall button.secondary{display:none;background:transparent;color:var(--ink);
+ border:1px solid var(--line)}
+.footinstall button.secondary:hover{border-color:#4176e6;color:#4176e6;background:transparent}
 .footinstall button svg{width:16px;height:16px}
 .footinstall span{font-size:12.5px;color:var(--muted)}
 @media(max-width:680px){
@@ -773,7 +784,7 @@ body{overflow-x:hidden}
  <div class="timeline" id="history"></div>
 </section>
 <footer><div class="fbrand">全球 AI 模型信息</div>
-<div class="footinstall" id="footInstall"><button type="button" id="footInstallBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>放桌面，随时看</button><span>免费额度截止、模型价格每天更新，不用再搜网址</span></div>
+<div class="footinstall" id="footInstall"><button type="button" id="footInstallBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span id="footInstallLabel">放桌面，随时看</span></button><button type="button" class="secondary" id="footAltBtn">添加到桌面</button><span id="footInstallHint">免费额度截止、模型价格每天更新，不用再搜网址</span></div>
 价格为核实日期的公开刊例价或价格追踪价，活动价、峰谷价、长上下文跳价已在口径中标注；实际下单前请核对官方页面。文本价格除注明外为输入 / 输出、每百万 token。价格对比中美元与人民币分开排序，不做汇率换算；订阅、视频、图像、语音口径不同，不可直接互比。<br>本站字体：思源黑体 Noto Sans SC、Inter、Space Grotesk（SIL Open Font License 1.1，子集化内嵌）。</footer>
 </div>
 <div class="modalwrap" id="modalwrap" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal" id="modal"></div></div>
@@ -1104,8 +1115,8 @@ render();
  <div class="in">
   <div class="qr"><svg viewBox="0 0 37 37" role="img" aria-label="手机扫码打开本站" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M4 4h7v1h-7zM13 4h2v1h-2zM16 4h2v1h-2zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM18 5h3v1h-3zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM18 6h1v1h-1zM21 6h1v1h-1zM23 6h2v1h-2zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h5v1h-5zM19 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM17 9h3v1h-3zM21 9h4v1h-4zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM13 11h3v1h-3zM18 11h2v1h-2zM21 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM19 12h2v1h-2zM25 12h1v1h-1zM27 12h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h5v1h-5zM13 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2zM23 14h3v1h-3zM27 14h5v1h-5zM6 15h4v1h-4zM14 15h1v1h-1zM17 15h3v1h-3zM22 15h4v1h-4zM30 15h2v1h-2zM5 16h2v1h-2zM8 16h4v1h-4zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM20 16h2v1h-2zM25 16h2v1h-2zM29 16h1v1h-1zM31 16h2v1h-2zM5 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h3v1h-3zM21 17h4v1h-4zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h3v1h-3zM17 18h2v1h-2zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h8v1h-8zM5 19h2v1h-2zM8 19h2v1h-2zM12 19h1v1h-1zM19 19h3v1h-3zM23 19h3v1h-3zM29 19h1v1h-1zM31 19h1v1h-1zM4 20h2v1h-2zM7 20h1v1h-1zM10 20h1v1h-1zM14 20h2v1h-2zM17 20h1v1h-1zM20 20h2v1h-2zM23 20h3v1h-3zM31 20h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h3v1h-3zM15 21h4v1h-4zM20 21h1v1h-1zM25 21h3v1h-3zM29 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h2v1h-2zM7 23h3v1h-3zM18 23h1v1h-1zM20 23h5v1h-5zM26 23h1v1h-1zM28 23h1v1h-1zM31 23h2v1h-2zM4 24h1v1h-1zM8 24h5v1h-5zM14 24h3v1h-3zM22 24h7v1h-7zM30 24h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h3v1h-3zM4 26h7v1h-7zM13 26h1v1h-1zM15 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h3v1h-3zM28 27h5v1h-5zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h2v1h-2zM19 28h4v1h-4zM24 28h5v1h-5zM31 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h5v1h-5zM22 29h3v1h-3zM26 29h6v1h-6zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM14 30h1v1h-1zM16 30h3v1h-3zM24 30h1v1h-1zM28 30h3v1h-3zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h2v1h-2zM21 31h5v1h-5zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h4v1h-4zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM24 32h4v1h-4zM29 32h1v1h-1zM31 32h1v1h-1z" fill="#0f121a"/></svg></div>
   <img class="appicon" src="/icon-192.png?v=2" alt="" width="46" height="46">
-  <div class="tt"><b id="installTitle">放桌面，随时看</b><span>免费额度截止、模型价格每天更新，不用再搜网址</span><span class="wxhint">或点右上角 <b>···</b> →「在浏览器打开」</span></div>
-  <button class="go" id="installGo" type="button">添加到主屏幕</button>
+  <div class="tt"><b id="installTitle">放桌面，随时看</b><span id="installSub">免费额度截止、模型价格每天更新，不用再搜网址</span><span class="meta" id="installMeta">安卓版约 85K · 安卓 7+</span><span class="wxhint" id="installWxHint">或点右上角 <b>···</b> →「在浏览器打开」</span></div>
+  <div class="actions"><button class="go" id="installGo" type="button">添加到主屏幕</button><button class="alt" id="installAlt" type="button">或添加到桌面</button></div>
   <button class="x" id="installClose" type="button" aria-label="关闭">✕</button>
  </div>
 </div>
@@ -1128,6 +1139,7 @@ render();
  var isDesktop=!isWeChat&&!isIOS&&!isAndroid&&!/Mobile/i.test(ua);
  var iosSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|EdgiOS|FxiOS|OPiOS|DuckDuckGo|YaBrowser|Baiduspider/i.test(ua);
  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ var inApp=/AIModelInfoApp/.test(ua); /* 安卓 App 内打开：隐藏全部安装入口 */
  var KEY="ai-info-install-dismissed-at";
  var deferred=null,shown=false,timer=null,toastTimer=null;
  var bar=document.getElementById("installBar");
@@ -1136,6 +1148,8 @@ render();
  var toast=document.getElementById("installToast");
  var corner=document.getElementById("cornerArrow");
  var goBtn=document.getElementById("installGo");
+ var altBtn=document.getElementById("installAlt");
+ var APK_URL="https://oldattack.dpdns.org/ai-model-info.apk";
  var preview=null;
  try{preview=new URLSearchParams(location.search).get("install")}catch(e){}
 
@@ -1155,31 +1169,77 @@ render();
   if(toastTimer)clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){toast.classList.remove("show")},3200);
  }
+ /* 分平台模式：预览参数优先，其次按真实 UA */
+ function installMode(){
+  if(preview==="android")return "android";
+  if(preview==="wechat-android")return "wechat-android";
+  if(preview==="wechat-ios")return "wechat-ios";
+  if(preview==="desktop")return "desktop";
+  if(preview==="ios"||preview==="ios27"||preview==="ios26"||preview==="ios18")return "ios";
+  if(preview==="wechat")return isAndroid?"wechat-android":"wechat-ios";
+  if(isWeChat&&isAndroid)return "wechat-android";
+  if(isWeChat)return "wechat-ios";
+  if(isAndroid)return "android";
+  if(isIOS)return "ios";
+  return "desktop";
+ }
+ var mode=installMode();
  function configureBar(){
-  if(isWeChat||preview==="wechat"){
+  var title=document.getElementById("installTitle");
+  var sub=document.getElementById("installSub");
+  var wx=document.getElementById("installWxHint");
+  if(mode==="android"){
+   bar.classList.add("android");goBtn.textContent="下载安卓版";
+  }else if(mode==="wechat-android"){
+   bar.classList.add("wechat","wechat-android");goBtn.textContent="复制下载链接";
+   wx.innerHTML="微信里不能直接下载，或点右上角 <b>···</b> →「在浏览器打开」再下载";
+  }else if(mode==="wechat-ios"){
    bar.classList.add("wechat");goBtn.textContent="复制链接";
-  }else if(isDesktop||preview==="desktop"){
+  }else if(mode==="desktop"){
    bar.classList.add("desktop");
-   document.getElementById("installTitle").textContent="手机扫码，放桌面随时看";
+   title.textContent="手机扫码，放桌面随时看";
+   sub.textContent="安卓扫码下载安装包 · iOS 扫码添加到主屏幕";
+  }else{
+   goBtn.textContent="添加到主屏幕";
+  }
+  configureFooter();
+ }
+ function configureFooter(){
+  var label=document.getElementById("footInstallLabel");
+  var hint=document.getElementById("footInstallHint");
+  var footAlt=document.getElementById("footAltBtn");
+  if(inApp)return;
+  if(mode==="android"){
+   label.textContent="下载安卓版";
+   hint.textContent="约 85K · 安卓 7+ · 免费额度截止、模型价格每天更新";
+   footAlt.style.display="inline-flex";
+  }else if(mode==="wechat-android"){
+   label.textContent="复制下载链接";
+   hint.textContent="微信里不能直接下载，复制链接到浏览器打开下载";
+  }else if(mode==="wechat-ios"){
+   label.textContent="复制链接";
+  }else if(mode==="ios"){
+   label.textContent="添加到主屏幕";
+  }else{
+   label.textContent="放桌面，随时看";
+   hint.textContent="安卓扫码下载安装包 · iOS 扫码添加到主屏幕";
   }
  }
  configureBar();
  function showBar(){
-  if(standalone)return;shown=true;bar.classList.add("show");
+  if(standalone||inApp)return;shown=true;bar.classList.add("show");
   if(bar.classList.contains("wechat"))corner.classList.add("show");
  }
  function hideBar(){bar.classList.remove("show");corner.classList.remove("show")}
- function maybeShow(){if(standalone||dismissedRecently())return;showBar()}
+ function maybeShow(){if(standalone||inApp||dismissedRecently())return;showBar()}
 
  /* 触发时机保持克制：滚动超过约 40% 或停留约 25 秒；?install= 参数为验收预览 */
- if(preview==="1"||preview==="wechat"||preview==="desktop"){
+ if(preview==="1"||preview==="wechat"||preview==="wechat-android"||preview==="wechat-ios"||preview==="desktop"||preview==="android"||preview==="ios"){
   setTimeout(showBar,350);
- }else if(preview==="ios"||preview==="ios27"||preview==="ios26"||preview==="ios18"){
-  var forceVer=preview==="ios27"?27:preview==="ios26"?26:preview==="ios18"?18:null;
+ }else if(preview==="ios27"||preview==="ios26"||preview==="ios18"){
+  var forceVer=preview==="ios27"?27:preview==="ios26"?26:18;
   setTimeout(function(){showStrip(iosGuide(forceVer))},350);
- }else if(preview==="android"){
-  setTimeout(function(){showStrip(androidGuide("MiuiBrowser"))},350);
- }else if(!standalone&&!dismissedRecently()){
+ }else if(!standalone&&!inApp&&!dismissedRecently()){
   timer=setTimeout(maybeShow,25000);
   var onScroll=function(){
    var max=document.documentElement.scrollHeight-window.innerHeight;
@@ -1197,7 +1257,7 @@ render();
   deferred=null;hideBar();hideStrip();remember();
   showToast("装好了，下次从桌面一键打开");
  });
- if(standalone){
+ if(standalone||inApp){
   var foot=document.getElementById("footInstall");
   if(foot)foot.style.display="none";
  }
@@ -1260,44 +1320,63 @@ render();
   requestAnimationFrame(function(){strip.classList.add("show")});
  }
  function hideStrip(){strip.classList.remove("show")}
- function copyLink(){
-  var url="https://oldattack.dpdns.org/?install=1";
+ function copyLink(url,btn,toastMsg){
+  url=url||"https://oldattack.dpdns.org/?install=1";
+  btn=btn||goBtn;
+  var orig=btn.textContent;
   function done(){
-   goBtn.textContent="已复制 ✓";
-   showToast("已复制，粘贴到 Safari / Chrome 打开");
-   setTimeout(function(){goBtn.textContent="复制链接"},2600);
+   btn.textContent="已复制 ✓";
+   showToast(toastMsg||"已复制，粘贴到 Safari / Chrome 打开");
+   setTimeout(function(){btn.textContent=orig},2600);
   }
   function fallback(){
    var ta=document.createElement("textarea");
    ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
    document.body.appendChild(ta);ta.select();
    try{document.execCommand("copy");done()}
-   catch(e){showToast("复制失败，长按网址手动复制：oldattack.dpdns.org")}
+   catch(e){showToast("复制失败，长按手动复制："+url.replace("https://",""))}
    document.body.removeChild(ta);
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
    navigator.clipboard.writeText(url).then(done,fallback);
   }else fallback();
  }
- function startInstall(){
-  if(deferred){ /* 安卓 Chrome 等：一键系统弹窗，已经最简 */
-   var p=deferred;deferred=null;
-   p.prompt();
-   if(p.userChoice)p.userChoice.then(function(choice){
-    hideBar();remember();
-    if(choice&&choice.outcome==="accepted")showToast("装好了，下次从桌面一键打开");
-   }).catch(function(){});
-  }else if(isWeChat){
-   copyLink();
-  }else if(isDesktop){
+ function promptPwa(){
+  var p=deferred;deferred=null;
+  p.prompt();
+  if(p.userChoice)p.userChoice.then(function(choice){
+   hideBar();remember();
+   if(choice&&choice.outcome==="accepted")showToast("装好了，下次从桌面一键打开");
+  }).catch(function(){});
+ }
+ function downloadApk(){
+  showToast("开始下载安卓版，下载完点开安装");
+  hideBar();remember();
+  var a=document.createElement("a");
+  a.href="/ai-model-info.apk";a.download="ai-model-info.apk";
+  document.body.appendChild(a);a.click();a.remove();
+ }
+ function startInstall(btn){
+  if(inApp)return;
+  if(mode==="android"){
+   downloadApk(); /* 安卓以可分享安装包为主入口 */
+  }else if(mode==="wechat-android"){
+   copyLink(APK_URL,btn,"已复制下载链接，粘贴到浏览器打开下载");
+  }else if(mode==="wechat-ios"){
+   copyLink(null,btn);
+  }else if(mode==="desktop"){
    showBar(); /* 桌面端亮出二维码卡 */
-  }else if(isIOS){
-   showStrip(iosGuide());
   }else{
-   showStrip(androidGuide());
+   showStrip(iosGuide());
   }
  }
- goBtn.addEventListener("click",startInstall);
+ function altInstall(){
+  /* 安卓次选「或添加到桌面」：有系统弹窗走弹窗，否则品牌菜单引导 */
+  if(deferred)promptPwa();
+  else showStrip(androidGuide(preview==="android"?"MiuiBrowser":null));
+ }
+ goBtn.addEventListener("click",function(){startInstall(goBtn)});
+ if(altBtn)altBtn.addEventListener("click",altInstall);
  document.getElementById("installClose").addEventListener("click",function(){
   hideBar();remember();if(timer)clearTimeout(timer);
  });
@@ -1305,7 +1384,9 @@ render();
   hideStrip();remember();
  });
  var footBtn=document.getElementById("footInstallBtn");
- if(footBtn)footBtn.addEventListener("click",startInstall);
+ if(footBtn)footBtn.addEventListener("click",function(){startInstall(footBtn)});
+ var footAltBtn=document.getElementById("footAltBtn");
+ if(footAltBtn)footAltBtn.addEventListener("click",altInstall);
  document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){hideStrip();hideBar()}
  });
