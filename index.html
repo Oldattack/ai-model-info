@@ -14,6 +14,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AI模型信息">
+<!-- iOS 启动画面：添加到主屏幕后全屏打开时显示，底色与 theme-color 一致不闪白 -->
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="/splash-750x1334.png">
+<script>/* 全屏模式尽早打标记，CSS 据此避开刘海/灵动岛（赶在量导航高度之前） */
+if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true)document.documentElement.className+=" standalone";</script>
 <meta name="application-name" content="全球 AI 模型信息">
 <link rel="canonical" href="https://oldattack.dpdns.org/">
 <meta property="og:type" content="website">
@@ -670,6 +683,29 @@ body{overflow-x:hidden}
  .installbar .go{padding:10px 14px;min-height:42px;font-size:13.5px}
  .guidestrip .steps{font-size:14px}
 }
+/* —— iOS 单独优化（Safari + 添加到主屏幕全屏） —— */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} /* 横屏不膨胀字号 */
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain;
+ min-height:100vh;min-height:-webkit-fill-available;min-height:100dvh}
+a,button,input{touch-action:manipulation} /* 去双击缩放延迟 */
+.avatar img,.appicon,.mark svg{-webkit-touch-callout:none} /* 长按图标不弹系统菜单，正文复制不受影响 */
+.modalwrap{height:100vh;height:100dvh} /* 地址栏伸缩时弹层不跳 */
+.modal{max-height:88vh;max-height:88dvh}
+.installbar,.guidestrip{width:min(520px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+.cornerarrow{right:calc(16px + env(safe-area-inset-right))}
+/* 全屏模式：导航避开刘海/灵动岛，顶部与状态栏同色衔接 */
+html.standalone nav{padding-top:env(safe-area-inset-top)}
+@media(display-mode:standalone){nav{padding-top:env(safe-area-inset-top)}}
+/* 页脚分享按钮；全屏/App 内只藏安装入口，分享保留 */
+.footinstall button.share{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.footinstall button.share:hover{border-color:#4176e6;color:#4176e6;background:transparent}
+.footinstall.noinstall #footInstallBtn,.footinstall.noinstall #footAltBtn,
+.footinstall.noinstall #footInstallHint{display:none}
+@media(max-width:680px){
+ input,textarea,select{font-size:16px} /* 防 iOS 聚焦搜索框自动放大页面 */
+ .toolbar{transform:translateZ(0)} /* Safari 吸顶筛选滚动不抖 */
+ .card{box-shadow:0 1px 2px rgba(20,22,28,.04),0 4px 12px -10px rgba(20,22,28,.14)} /* iOS 降阴影保流畅 */
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
@@ -784,7 +820,7 @@ body{overflow-x:hidden}
  <div class="timeline" id="history"></div>
 </section>
 <footer><div class="fbrand">全球 AI 模型信息</div>
-<div class="footinstall" id="footInstall"><button type="button" id="footInstallBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span id="footInstallLabel">放桌面，随时看</span></button><button type="button" class="secondary" id="footAltBtn">添加到桌面</button><span id="footInstallHint">免费额度截止、模型价格每天更新，不用再搜网址</span></div>
+<div class="footinstall" id="footInstall"><button type="button" id="footInstallBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span id="footInstallLabel">放桌面，随时看</span></button><button type="button" class="secondary" id="footAltBtn">添加到桌面</button><button type="button" class="share" id="footShareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg><span>分享给朋友</span></button><span id="footInstallHint">免费额度截止、模型价格每天更新，不用再搜网址</span></div>
 价格为核实日期的公开刊例价或价格追踪价，活动价、峰谷价、长上下文跳价已在口径中标注；实际下单前请核对官方页面。文本价格除注明外为输入 / 输出、每百万 token。价格对比中美元与人民币分开排序，不做汇率换算；订阅、视频、图像、语音口径不同，不可直接互比。<br>本站字体：思源黑体 Noto Sans SC、Inter、Space Grotesk（SIL Open Font License 1.1，子集化内嵌）。</footer>
 </div>
 <div class="modalwrap" id="modalwrap" role="dialog" aria-modal="true" aria-hidden="true"><div class="modal" id="modal"></div></div>
@@ -1259,7 +1295,7 @@ render();
  });
  if(standalone||inApp){
   var foot=document.getElementById("footInstall");
-  if(foot)foot.style.display="none";
+  if(foot)foot.classList.add("noinstall"); /* 只藏安装入口，分享按钮保留 */
  }
 
  var SHARE_IC='<span class="shareic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span>';
@@ -1323,11 +1359,11 @@ render();
  function copyLink(url,btn,toastMsg){
   url=url||"https://oldattack.dpdns.org/?install=1";
   btn=btn||goBtn;
-  var orig=btn.textContent;
+  var orig=btn.innerHTML;
   function done(){
    btn.textContent="已复制 ✓";
    showToast(toastMsg||"已复制，粘贴到 Safari / Chrome 打开");
-   setTimeout(function(){btn.textContent=orig},2600);
+   setTimeout(function(){btn.innerHTML=orig},2600);
   }
   function fallback(){
    var ta=document.createElement("textarea");
@@ -1387,6 +1423,35 @@ render();
  if(footBtn)footBtn.addEventListener("click",function(){startInstall(footBtn)});
  var footAltBtn=document.getElementById("footAltBtn");
  if(footAltBtn)footAltBtn.addEventListener("click",altInstall);
+ /* 分享：iOS/安卓调系统分享面板，不支持就复制链接 */
+ var shareBtn=document.getElementById("footShareBtn");
+ if(shareBtn)shareBtn.addEventListener("click",function(){
+  var data={title:"全球 AI 模型信息",
+   text:"39家AI公司最新模型、价格和免费额度，每天更新，一页看清",
+   url:"https://oldattack.dpdns.org/"};
+  if(navigator.share){
+   navigator.share(data).catch(function(e){
+    if(e&&e.name!=="AbortError")copyLink(data.url,shareBtn,"已复制链接，发给朋友就能看");
+   });
+  }else copyLink(data.url,shareBtn,"已复制链接，发给朋友就能看");
+ });
+ /* 回到前台刷新：切走超过30分钟或跨天才刷，避免看到昨天数据，也不打断阅读 */
+ var loadedDay=new Date().toDateString(),hiddenAt=0;
+ function maybeRefresh(since){
+  if(preview)return;
+  var stale=new Date().toDateString()!==loadedDay||(since&&Date.now()-since>30*60*1000);
+  if(!stale)return;
+  var mw=document.getElementById("modalwrap");
+  if(mw&&mw.classList.contains("open")){hiddenAt=Date.now();return} /* 正在看详情不打断 */
+  location.reload();
+ }
+ document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")hiddenAt=Date.now();
+  else maybeRefresh(hiddenAt);
+ });
+ window.addEventListener("pageshow",function(e){
+  if(e.persisted)maybeRefresh(hiddenAt||0);
+ });
  document.addEventListener("keydown",function(e){
   if(e.key==="Escape"){hideStrip();hideBar()}
  });
