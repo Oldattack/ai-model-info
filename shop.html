@@ -173,7 +173,7 @@ async function getJuuid(){
  return juuid;}
 async function submitOrder(){
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
- const err=m=>{$('sErr').textContent=m;$('sErr').style.display='block'};
+ const err=m=>{$('sErr').innerHTML=m+' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>';$('sErr').style.display='block'};
  if(!contact)return err('请填写联系方式，查订单和收货要用');
  /* 查询密码可选：部分商品源头不要求 */
  const key=(curItem[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
@@ -189,7 +189,7 @@ async function submitOrder(){
    location.href=r.data.payurl||r.data.pay_url;
   }else{err(r.msg||'创建订单失败，请稍后再试或联系客服');
    $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';}
- }catch(e){err('网络异常，请检查网络后重试');
+ }catch(e){err('下单没成功，请重试一次；还不行就');
   $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';}
 }
 
