@@ -57,7 +57,7 @@ a{text-decoration:none;color:inherit}
 .x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:#8a90a0}
 .foot{max-width:1180px;margin:auto;padding:26px 20px 44px;color:#8a90a0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){.hero{padding:28px 22px}.hero h1{font-size:26px}.nav a:not(.cta){display:none}.grid{grid-template-columns:1fr 1fr}.card h3{font-size:13px}}
-</style></head><body>
+.stag{color:#4176e6;font-weight:700;font-size:13px}.dprice{font-size:26px;font-weight:800;margin:8px 0}.ddesc{color:#444;line-height:1.75;font-size:15px;white-space:pre-wrap}</style></head><body>
 <header class="top"><div class="topin">
 <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 34"><defs><clipPath id="c1"><rect x="0" y="2" width="58" height="15"/><circle cx="18" cy="17" r="15"/></clipPath><clipPath id="c2"><rect x="0" y="2" width="58" height="30"/></clipPath></defs><circle cx="18" cy="17" r="13.2" fill="none" stroke="#0f121a" stroke-width="3.6"/><path d="M18 35 33 4.2" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c1)"/><path d="M33 4.2 48 35" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c2)"/><path d="M54 10.5v19.7" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round"/><circle cx="54" cy="4.1" r="2.1" fill="#4176e6"/></svg></div>
 <div class="brand">大V代充<small>AI SUBSCRIPTION STORE</small></div>
@@ -78,6 +78,13 @@ a{text-decoration:none;color:inherit}
 </main>
 <footer class="foot"><span>大V代充 · 各种转接都有，便宜实惠，量大可谈</span><span>下单后自动发货 · 有问题联系客服</span></footer>
 
+<div class="mask" id="dmask"><div class="sheet">
+<button class="x" onclick="closeDetail()">×</button>
+<div class="stag" id="dTag"></div><h2 id="dTitle"></h2>
+<div class="dprice" id="dPrice"></div>
+<p class="ddesc" id="dDesc"></p>
+<button class="go" id="dBuy">立即购买</button>
+</div></div>
 <div class="mask" id="mask"><div class="sheet">
 <button class="x" onclick="closeSheet()">×</button>
 <h2 id="sTitle"></h2><div class="amt" id="sAmt"></div>
@@ -96,6 +103,7 @@ a{text-decoration:none;color:inherit}
 
 <script>
 const SHOP="https://wzyp.cn/shop/Vincent";
+const DETAIL={"9gt73k": "Gemini Pro 会员已开通，期限 3 个月，保证可使用反重力（Antigravity）。高品质谷歌老邮箱，质保首登，登录后密码自行修改。", "zylr03": "Gemini Plus 12 个月订阅：高级版访问权限、400GB Google 云存储、家庭共享最多 5 个账号、每月 250 个 Google Flow 积分。24 小时质保，激活后不再质保。激活需绑定有效付款方式；兑换链接只能尝试一次，请用真正要激活的账号打开，不要拿随机账号测试，链接失效不免费更换。", "7i6vfv": "菲区正价充值，CDK 直冲到自己账号，官方正规流水，可开票。质保 30 天订阅（跟随官方政策）。黑充记录隐瞒、购买账号充值、反代/破限/共享转售/频繁换 IP 等违规导致风控封号不在质保范围。不包 Codex 号码验证，不要点套餐升级和额度充值。建议稳定干净 IP 使用。", "p6m79e": "Plus 会员一个月，无法覆盖现有订阅。正价订阅消费不予退款（平台或服务本身原因除外）；违规、账号封禁/KYC/绑手机号等问题自行处理不退款。掉订阅需联系 OpenAI 客服处理。建议使用 Gmail 邮箱。充值后 3 分钟未到账，打开官网点 Plus 升级并点「我已知晓」即可到账。", "xn8z2j": "Gemini AI Pro 官方充值到本人 Google 账号，1–10 分钟处理，下单后联系客服确认。30 天订阅质保，符合条件掉订阅按剩余天数比例赔付。账号当前不能有 Gemini 会员订阅（不可覆盖），地区须在 Google AI 支持范围；必须电脑端 Chrome 操作。不要在订单备注填账号密码。", "79m35x": "用自己 Google 账号开通 Google AI Ultra 20X：Gemini 高阶模型、Antigravity 编程额度为 Pro 的 20 倍、Google Flow 每月 25,000 创作积分、30TB 云存储。建议无现有 Google AI 订阅的账号，下单后联系客服登记。30 天订阅质保，非用户原因提前失效按剩余期限退差额（扣 15% 手续费）；封号、主动取消、用量上限、政策地区限制不在质保范围。", "d1um0g": "用自己 Google 账号开通 Google AI Ultra 5X：Gemini 高阶模型、Antigravity 编程额度为 Pro 的 5 倍、Google Flow 每月 10,000 创作积分、20TB 云存储。建议无现有 Google AI 订阅的账号，下单后联系客服登记。30 天订阅质保，非用户原因提前失效按剩余期限退差额（扣 15% 手续费）；封号、主动取消、用量上限、政策地区限制不在质保范围。", "mbyvo5": "Plus 1 个月，iOS 渠道可覆盖充值，秒到账，无需账号密码。购买后自动发放一次性兑换卡密，到兑换地址验证后按提示操作。正规渠道充值，有黑充记录建议换号。30 天订阅状态质保；账号使用、登录环境、官方限制不在质保范围。卡密售出不退不换。", "z9lvq9": "Codex 官方 $10 额外额度，菲律宾区官方代充，正规 VISA 卡代付，账单可在官网设置→账单查看。要求账号订阅为菲区，且为已有活跃 Plus/Pro 订阅账号（Free 账号无法使用）。下单自动发货 CDK，兑换站自动处理约 5 分钟。黑充隐瞒、购买账号、反代共享等违规封号不在质保范围，充值成功不退不换。", "9oe8fe": "Plus 官网 $20 订阅，菲区官方代充，正规资金、VISA 卡代付、一卡一付，质保 30 天不掉订阅。解锁 Plus 全部功能与最新旗舰模型。支付后自动发货 CDK，到兑换入口填写卡密和账号信息，约 2 分钟完成。黑充隐瞒、购买账号、反代共享等违规封号不在质保范围；官方同意退款可协助（20% 手续费）。", "yaot94": "Muse AI 20 亿 Token 成品号，质保首登后 1 小时。发货格式：邮箱|密码 / 邮箱|邮件接收地址，取码登录。登录成功建议换绑自己邮箱。必须固定海外 IP、无痕或指纹浏览器登录，严禁多人共用、自动化插件、频繁登出登入，否则封号不在售后范围。批量可联系客服。", "4u1b6z": "Muse AI 10 亿 Token 成品号，质保首登后 1 小时，质保只含封号。发货格式：邮箱|密码|2FA 或邮箱|邮箱收取地址。用邮箱密码登录再输 2FA 验证码。须全局代理（建议美国）+无痕模式，固定 IP，严禁共用、自动化插件、频繁登出登入。人机验证不在质保范围。", "j1iaoe": "Pro 5X 官方套餐 1 个月（官方 100 美元档），官方卡充 CDK 直冲，约 1 分钟到账。下单前确认账号为 Free 且状态地区符合要求，已有订阅先联系客服。付款后在订单详情查看卡密和兑换信息，充值成功有官方邮件，设置→账单可查。30 天掉订阅质保；封号、账号风控、使用环境、违规使用不在质保范围。", "sp4shn": "Pro 20X 官方套餐 1 个月（官方 200 美元档），充值到自己账号，不是成品号。官方卡充 CDK 直冲，约 1 分钟到账。下单前确认账号为 Free，已有订阅先联系客服。付款后在订单详情查看卡密和兑换信息。30 天掉订阅质保；封号、账号风控、使用环境、违规使用不在质保范围。", "o9c8bt": "Plus 成品号 30 天质保，实卡独享，可开发票。当前封号率＜5%，网页版与 Codex 需接手机号。一周内封禁无条件换新，一周后按使用时长退款，质保覆盖封号与会员消失。卡密格式：邮箱-密码-2FA 密钥-长效邮箱取件地址，未绑手机号，可换自己邮箱。Codex 需自行解决手机号验证。固定纯净住宅 IP，严禁反代中转。"};
 const P=[
 // ===== 上架清单：在这里挑选要上架的商品，一行一件 =====
 // [分类, 标题, 价格(兜底,打开页面自动同步源头最新价), 库存, 商品链接]
@@ -125,7 +133,7 @@ function render(){
  const kw=q.value.trim().toLowerCase();
  const list=P.filter(x=>(cur=="全部"||x[0]==cur)&&(!kw||x[1].toLowerCase().includes(kw)));
  grid.innerHTML=list.map(x=>{const i=P.indexOf(x);const key=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1]||'';
- return `<article class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><div class="meta">${x[3]} · 自动发货</div><div class="row"><span class="price">¥${x[2]}</span>${/缺货|下架/.test(x[3])?`<button class="buy" disabled style="opacity:.45">暂时缺货</button>`:key?`<button class="buy" onclick="openSheet(${i})">立即购买</button>`:`<button class="buy" onclick="alert('这个商品还没上架到壳子，联系客服购买')">联系客服</button>`}</div></article>`}).join('')||'<p style="color:#8a90a0">没找到这个商品，换个词试试</p>';
+ return `<article class="card"><span class="tag">${x[0]}</span><h3 onclick="openDetail(${i})" style="cursor:pointer">${x[1]}</h3><div class="meta">${x[3]} · 自动发货 · <a href="javascript:void(0)" onclick="openDetail(${i})" style="color:#4176e6;text-decoration:none;font-weight:600">查看详情</a></div><div class="row"><span class="price">¥${x[2]}</span>${/缺货|下架/.test(x[3])?`<button class="buy" disabled style="opacity:.45">暂时缺货</button>`:key?`<button class="buy" onclick="openSheet(${i})">立即购买</button>`:`<button class="buy" onclick="alert('这个商品还没上架到壳子，联系客服购买')">联系客服</button>`}</div></article>`}).join('')||'<p style="color:#8a90a0">没找到这个商品，换个词试试</p>';
 }
 render();
 
@@ -171,6 +179,18 @@ async function getJuuid(){
   const m=t.match(/juuid\s*=\s*['"]([A-Za-z0-9_-]{1,32})['"]/);
   if(m)juuid=m[1];}catch(e){}
  return juuid;}
+function openDetail(i){const x=P[i];curItem=x;
+ $('dTag').textContent=x[0];$('dTitle').textContent=x[1];
+ $('dPrice').textContent='¥'+x[2]+' · '+x[3];
+ const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
+ $('dDesc').textContent=DETAIL[k]||'暂无详情，有问题联系客服。';
+ const b=$('dBuy');
+ if(/缺货|下架/.test(x[3])){b.disabled=true;b.textContent='暂时缺货';b.style.opacity=.45}
+ else{b.disabled=false;b.textContent='立即购买';b.style.opacity=1;
+  b.onclick=()=>{closeDetail();openSheet(i)}}
+ $('dmask').classList.add('show');}
+function closeDetail(){$('dmask').classList.remove('show')}
+$('dmask').onclick=e=>{if(e.target.id=='dmask')closeDetail()};
 async function submitOrder(){
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
  const err=m=>{$('sErr').innerHTML=m+' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>';$('sErr').style.display='block'};
