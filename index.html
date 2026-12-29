@@ -1845,7 +1845,7 @@ if(IS_APP&&location.hash!=="#companies"){
   /* v25：SW 改 stale-while-revalidate 秒开，后台更新、下次打开生效；
      不再 controllerchange 自动刷新（刷新闪一下也是卡顿感来源） */
   window.addEventListener("load",function(){
-   navigator.serviceWorker.register("/sw.js?v=4",{updateViaCache:"none"})
+   navigator.serviceWorker.register("/sw.js?v=5",{updateViaCache:"none"})
     .then(function(reg){return reg.update()}).catch(function(){});
   });
  }
