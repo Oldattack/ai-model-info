@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="大V代充">
+<meta name="theme-color" content="#ffffff">
 <title>大V代充 · AI 多平台代充</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -72,6 +76,27 @@ a{text-decoration:none;color:inherit}
 .card{color:#14161c}.card h3{color:#14161c}.ctitle .tag{display:inline-block}
 .ddesc{word-break:break-word}
 .ddesc img,.ddesc video{max-width:100%;border-radius:12px;margin:10px 0;display:block}
+
+.sell{color:#8a90a0;font-size:12.5px;margin-left:64px}
+.meta{display:flex;align-items:center}
+.price{color:#e5484d!important}
+.buy{background:#4176e6!important;padding:10px 22px}
+.sheet input,.search input{font-size:16px}
+.top{padding-top:env(safe-area-inset-top)}
+.sheet{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media(max-width:640px){
+ .hero{display:none}
+ .wrap{padding:14px 14px 40px}
+ .grid{grid-template-columns:1fr!important}
+ .card{border-radius:16px;padding:14px}
+ .card h3{font-size:15.5px}
+ .nav a:not(.cta){display:none}
+ .brand small{display:none}
+ .topin{padding:10px 14px}
+ .search{margin:4px 0 12px}
+ .sheet{border-radius:24px 24px 0 0;max-height:88dvh}
+ .go{background:#4176e6;border-radius:99px;padding:15px}
+}
 </style></head><body>
 <header class="top"><div class="topin">
 <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 34"><defs><clipPath id="c1"><rect x="0" y="2" width="58" height="15"/><circle cx="18" cy="17" r="15"/></clipPath><clipPath id="c2"><rect x="0" y="2" width="58" height="30"/></clipPath></defs><circle cx="18" cy="17" r="13.2" fill="none" stroke="#0f121a" stroke-width="3.6"/><path d="M18 35 33 4.2" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c1)"/><path d="M33 4.2 48 35" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c2)"/><path d="M54 10.5v19.7" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round"/><circle cx="54" cy="4.1" r="2.1" fill="#4176e6"/></svg></div>
@@ -155,8 +180,8 @@ function render(){
  const kw=q.value.trim().toLowerCase();
  const list=P.filter(x=>(cur=="全部"||x[0]==cur)&&(!kw||x[1].toLowerCase().includes(kw)));
  grid.innerHTML=list.map(x=>{const i=P.indexOf(x);const key=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1]||'';
- return `<article class="card"><div class="chead">${ICON[key]?`<img class="picon" src="${ICON[key]}" alt="">`:''}<div class="ctitle"><h3 onclick="openDetail(${i})">${x[1]}</h3></div></div>${(()=>{const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];return RISK[k]?`<div class="risk">⚠ ${RISK[k]}</div>`:''})()}
-<div class="meta">${x[3]} · 自动发货 · <a href="javascript:void(0)" onclick="openDetail(${i})" style="color:#4176e6;text-decoration:none;font-weight:600">查看详情</a></div><div class="row"><span class="price">¥${x[2]}</span>${/缺货|下架/.test(x[3])?`<button class="buy" disabled style="opacity:.45">暂时缺货</button>`:key?`<button class="buy" onclick="openSheet(${i})">立即购买</button>`:`<button class="buy" onclick="alert('这个商品还没上架到壳子，联系客服购买')">联系客服</button>`}</div></article>`}).join('')||'<p style="color:#8a90a0">没找到这个商品，换个词试试</p>';
+ return `<article class="card"><div class="chead">${ICON[key]?`<img class="picon" src="${ICON[key]}" alt="">`:''}<div class="ctitle"><h3 onclick="openDetail(${i})">${x[1]}</h3></div></div>${(()=>{const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];return POINTS[k]?`<div class="sell">${POINTS[k].slice(0,3).join(" · ")}</div>`:''})()}
+<div class="meta">${x[3]} <a href="javascript:void(0)" onclick="openDetail(${i})" style="margin-left:auto;color:#4176e6;text-decoration:none;font-weight:700;font-size:14px">查看商品详情 ›</a></div><div class="row"><span class="price">¥${x[2]}</span>${/缺货|下架/.test(x[3])?`<button class="buy" disabled style="opacity:.45">暂时缺货</button>`:key?`<button class="buy" onclick="openSheet(${i})">立即购买</button>`:`<button class="buy" onclick="alert('这个商品还没上架到壳子，联系客服购买')">联系客服</button>`}</div></article>`}).join('')||'<p style="color:#8a90a0">没找到这个商品，换个词试试</p>';
 }
 render();
 
