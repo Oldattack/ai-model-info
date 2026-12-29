@@ -5,7 +5,7 @@
    取舍：新数据/新版本晚一次打开才看到，顶栏 v 号显示当前实际版本。
    字体 /fonts/*.woff2 静态不变：cache-first 长期缓存。
    更新策略时改 VERSION，旧缓存 activate 时清掉。 */
-var VERSION = "ai-info-v4-20261229-v30";
+var VERSION = "ai-info-v4-20261229-v31";
 var CACHE = VERSION;
 var PRECACHE = [
   "/manifest.webmanifest?v=2",
@@ -58,6 +58,12 @@ self.addEventListener("fetch", function (event) {
     return;
   }
   var isHome = isNav && (url.pathname === "/" || url.pathname === "/index.html");
+  if (isNav && url.pathname === "/shop.html") {
+    event.respondWith(fetch(new Request(req, { cache: "no-store" })).catch(function () {
+      return caches.match(req, { ignoreSearch: true });
+    }));
+    return;
+  }
   var netFetch = fetch(isNav ? new Request(req, { cache: "no-store" }) : req)
     .then(function (res) {
       if (res && res.ok) {
