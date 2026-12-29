@@ -149,7 +149,7 @@ function render(){
  const kw=q.value.trim().toLowerCase();
  const list=P.filter(x=>(cur=="全部"||x[0]==cur)&&(!kw||x[1].toLowerCase().includes(kw)));
  grid.innerHTML=list.map(x=>{const i=P.indexOf(x);const key=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1]||'';
- return `<article class="card"><div class="chead">${ICON[key]?`<img class="picon" src="${ICON[key]}" alt="">`:''}<div class="ctitle"><span class="tag">${x[0]}</span><h3 onclick="openDetail(${i})">${x[1]}</h3></div></div>${(()=>{const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];return RISK[k]?`<div class="risk">⚠ ${RISK[k]}</div>`:''})()}
+ return `<article class="card"><div class="chead">${ICON[key]?`<img class="picon" src="${ICON[key]}" alt="">`:''}<div class="ctitle"><h3 onclick="openDetail(${i})">${x[1]}</h3></div></div>${(()=>{const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];return RISK[k]?`<div class="risk">⚠ ${RISK[k]}</div>`:''})()}
 <div class="meta">${x[3]} · 自动发货 · <a href="javascript:void(0)" onclick="openDetail(${i})" style="color:#4176e6;text-decoration:none;font-weight:600">查看详情</a></div><div class="row"><span class="price">¥${x[2]}</span>${/缺货|下架/.test(x[3])?`<button class="buy" disabled style="opacity:.45">暂时缺货</button>`:key?`<button class="buy" onclick="openSheet(${i})">立即购买</button>`:`<button class="buy" onclick="alert('这个商品还没上架到壳子，联系客服购买')">联系客服</button>`}</div></article>`}).join('')||'<p style="color:#8a90a0">没找到这个商品，换个词试试</p>';
 }
 render();
