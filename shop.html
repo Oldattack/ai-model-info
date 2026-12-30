@@ -111,7 +111,7 @@ a{text-decoration:none;color:inherit}
 <div><h1>GPT · Codex · Gemini · Claude<br><em>代充、成品号，一站买齐</em></h1>
 <p>官方正规渠道充值，质保订阅，自动发货。量大可谈，诚邀合作。</p>
 <div class="badges"><span>✓ 已认证商家</span><span>✓ 保证金商家</span><span>✓ 自动发货</span><span>✓ 质保订阅</span></div></div>
-<div class="side"><b>16</b><div>精选商品</div><b style="display:block;margin-top:14px">¥17 起</b><div>接码 / 成品号 / 代充</div></div>
+<div class="side"><b id="prodCount">20</b><div>精选商品</div><b style="display:block;margin-top:14px">¥17 起</b><div>接码 / 成品号 / 代充</div></div>
 </section>
 
 <div class="search"><input id="q" placeholder="搜商品：Plus、Pro、Gemini、接码…"></div>
@@ -180,6 +180,7 @@ const P=[
 ];
 const cats=["全部",...new Set(P.map(x=>x[0]))];
 let cur="全部";
+document.getElementById("prodCount").textContent=P.length;
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
 chips.innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==cur?'on':''}">${c}</button>`).join('');
 chips.onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;[...chips.children].forEach(b=>b.classList.toggle('on',b.dataset.c==cur));render()}};
