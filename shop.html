@@ -163,10 +163,10 @@ const P=[
 ["代充", "Plus iOS渠道 可覆盖充值【质保订阅30天】", 180, "库存一般", "https://wzyp.cn/item/mbyvo5"],
 ["代充", "Codex 额度充值 250额度（10$）", 120, "库存一般", "https://wzyp.cn/item/z9lvq9"],
 ["代充", "🔥Plus 菲律宾官方正规卡付【质保订阅30天】", 161, "库存充足", "https://wzyp.cn/item/9oe8fe"],
-["成品号", "Muse AI 20亿token 成品号", 17.5, "库存一般", "https://wzyp.cn/item/yaot94"],
+["成品号", "Muse AI 20亿token 成品号", 17.5, "暂时缺货", "https://wzyp.cn/item/yaot94"],
 ["成品号", "Muse AI 10亿token 成品号 ~", 17, "暂时缺货", "https://wzyp.cn/item/4u1b6z"],
 ["代充", "卡充 Pro 5X 官方直充 月卡 【质保订阅30天】 CDK 直冲", 670, "库存少量", "https://wzyp.cn/item/j1iaoe"],
-["代充", "菲区卡充 Pro 20X 官方直充 月卡 【质保订阅30天】 CDK 直冲", 1060, "库存少量", "https://wzyp.cn/item/sp4shn"],
+["代充", "菲区卡充 Pro 20X 官方直充 月卡 【质保订阅30天】 CDK 直冲", 1060, "暂时缺货", "https://wzyp.cn/item/sp4shn"],
 ["成品号", "质保30天plus实卡独享稳定成品号（可开发票）售后稳定!-质保订阅-封号双保", 118, "库存一般", "https://wzyp.cn/item/o9c8bt"],
 ["成品号", "Gr0k plus30天成品号【质保订阅7天】 g-rok ！", 60, "暂时缺货", "https://wzyp.cn/item/5dtb2l"],
 ];
@@ -247,6 +247,8 @@ function openDetail(i){const x=P[i];curItem=x;
 function closeDetail(){$('dmask').classList.remove('show')}
 $('dmask').onclick=e=>{if(e.target.id=='dmask')closeDetail()};
 async function submitOrder(){
+ await syncFromSource(true);
+ if(/缺货|下架/.test(curItem[3])){alert('这件刚缺货了，看看其他商品或联系客服');closeSheet();render();return}
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
  const err=m=>{$('sErr').innerHTML=m+' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>';$('sErr').style.display='block'};
  if(!contact)return err('请填写联系方式，查订单和收货要用');
@@ -268,37 +270,67 @@ async function submitOrder(){
   $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';}
 }
 
-/* ===== 价格/库存自动同步：打开页面时拉源头最新数据 =====
-   源头改价、改库存、下架，壳子自动跟上，不用手动改。
-   标题保留壳子里的自定义写法，不被源头覆盖。
-   接口拉不到时用清单里的兜底价格显示，下单金额始终以平台为准。 */
-async function syncFromSource(){
- try{
-  const r=await api('/shopApi/Shop/goodsList',{
-   token:SHOP_TOKEN,keywords:'',category_id:0,goods_type:'card',
-   current:1,pageSize:100});
-  if(r.code!=1||!r.data)return;
-  const rows=Array.isArray(r.data)?r.data:(r.data.list||r.data.data||[]);
-  const byKey={};
-  rows.forEach(g=>{
-   const k=g.goods_key||((g.link||'').match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
-   if(k)byKey[k]=g;});
-  let changed=false;
-  P.forEach(x=>{
-   const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
-   const g=k&&byKey[k];if(!g)return;
-   const gt=g.name||g.title;if(gt&&gt!==x[1]){x[1]=gt;changed=true;}
-   const price=parseFloat(g.real_price!=null?g.real_price:g.price);
-   if(price>0&&price!=x[2]){x[2]=price;changed=true}
-   const stock=g.extend&&g.extend.stock_count;
-   if(stock!=null){
-    x[3]=stock<=0?'暂时缺货':(stock<=5?'库存少量':'库存充足');
-    changed=true;}
-   if(g.status!=null&&g.status!=1){x[3]='已下架';changed=true}
-  });
-  if(changed)render();
- }catch(e){/* 拉不到就用兜底价，不影响下单 */}
+/* ===== 价格/库存自动同步（完善版）=====
+   打开页面、切回页面、下单前都同步；失败重试3次。
+   按短码匹配，标题/价格/库存/下架跟源头走；拉不到用兜底并在页脚标明。 */
+let syncing=false,lastSync=0;
+function stockText(n){return n<=0?'暂时缺货':(n<=20?'剩余'+n+'件':(n<=50?'库存一般':'库存充足'))}
+function pickStock(g){
+ const c=[g.stock_count,g.stock,g.inventory,g.quantity,g.num,g.count,
+  g.extend&&g.extend.stock_count,g.extend&&g.extend.stock,g.extend&&g.extend.inventory,
+  g.goods_extend&&g.goods_extend.stock_count];
+ for(const v of c){if(v!=null&&v!==''&&!isNaN(+v))return +v}
+ if(g.is_stock!=null)return g.is_stock?999:0;
+ if(g.stock_status!=null)return +g.stock_status?999:0;
+ return null;}
+function syncBadge(t){let el=document.getElementById('syncInfo');
+ if(!el){el=document.createElement('div');el.id='syncInfo';
+  el.style.cssText='text-align:center;color:#9aa3b2;font-size:12px;padding:6px 0 18px';
+  document.body.appendChild(el)}
+ el.textContent=t;}
+async function syncFromSource(force){
+ if(syncing)return false;
+ if(!force&&Date.now()-lastSync<30000)return true;
+ syncing=true;
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   let rows=[],page=1;
+   while(page<=5){
+    const r=await api('/shopApi/Shop/goodsList',{token:SHOP_TOKEN,current:page,pageSize:100});
+    if(r.code!=1||!r.data)throw new Error('bad');
+    const list=Array.isArray(r.data)?r.data:(r.data.list||r.data.data||[]);
+    rows=rows.concat(list);
+    if(list.length<100)break;page++;}
+   if(!rows.length)throw new Error('empty');
+   const byKey={};
+   rows.forEach(g=>{const k=g.goods_key||g.key||((g.link||g.url||'').match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
+    if(k)byKey[k]=g});
+   let changed=false,matched=0;
+   P.forEach(x=>{
+    const k=(x[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
+    const g=k&&byKey[k];
+    if(!g){if(rows.length>=50&&x[3]!=='已下架'){x[3]='已下架';changed=true}return}
+    matched++;
+    const gt=g.name||g.title||g.goods_name;
+    if(gt&&gt!==x[1]){x[1]=gt;changed=true}
+    const price=parseFloat(g.real_price!=null?g.real_price:(g.price!=null?g.price:g.sale_price));
+    if(price>0&&price!=x[2]){x[2]=price;changed=true}
+    const st=pickStock(g);
+    if(st!=null){const t=stockText(st);if(t!==x[3]){x[3]=t;changed=true}}
+    if(g.status!=null&&+g.status!==1&&x[3]!=='已下架'){x[3]='已下架';changed=true}
+   });
+   lastSync=Date.now();syncing=false;
+   if(changed)render();
+   const d=new Date();
+   syncBadge('价格库存已同步 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' · '+matched+'/'+P.length+'件');
+   return true;
+  }catch(e){await new Promise(res=>setTimeout(res,1200*(attempt+1)))}
+ }
+ syncing=false;
+ syncBadge('价格库存同步中…下单金额以付款页为准');
+ return false;
 }
-syncFromSource();
+syncFromSource(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncFromSource()});
 </script><div class="mask" id="svcMask" onclick="if(event.target===this)this.classList.remove('show')"><div class="sheet"><h3 style="margin:0 0 6px">联系客服</h3><p style="color:#5b6270;margin:0 0 14px">加微信咨询，下单、售后、量大优惠都找客服。</p><div style="display:flex;gap:10px;align-items:center"><span style="font-size:22px;font-weight:700;flex:1">微信：Alg0567</span><button class="buy" onclick="copyWx(this)">复制微信号</button></div><button class="buy" style="width:100%;margin-top:16px;background:#eef0f4;color:#14161c" onclick="document.getElementById('svcMask').classList.remove('show')">关闭</button></div></div>
 </body></html>
