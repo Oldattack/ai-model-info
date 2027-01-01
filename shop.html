@@ -201,31 +201,38 @@ render();
 
 /* ===== 直接下单付款（调平台接口，跳平台支付页） ===== */
 const API="https://wzyp.cn", SHOP_TOKEN="Vincent";
-let curItem=null, qty=1, channel=1, juuid="";
+let curItem=null, qty=1, channel=1, juuid="", submitting=false;
 const $=id=>document.getElementById(id);
-function openSheet(i){curItem=P[i];qty=1;$('sQty').textContent=1;
+function openSheet(i){if(submitting)return;curItem=P[i];qty=1;$('sQty').textContent=1;
  $('sTitle').textContent=curItem[1];updAmt();$('sErr').style.display='none';
+ $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';
  $('mask').classList.add('show');loadChannels();loadJuuid();}
 function closeSheet(){$('mask').classList.remove('show')}
 $('mask').onclick=e=>{if(e.target.id=='mask')closeSheet()};
-function chgQty(d){var m=curItem&&String(curItem[3]).match(/剩余(\d+)件/);var cap=m?+m[1]:99;qty=Math.max(1,Math.min(cap,qty+d));$('sQty').textContent=qty;updAmt()}
+function chgQty(d){if(submitting)return;var m=curItem&&String(curItem[3]).match(/剩余(\d+)件/);var cap=m?+m[1]:99;qty=Math.max(1,Math.min(cap,qty+d));$('sQty').textContent=qty;updAmt()}
 function updAmt(){$('sAmt').textContent=curItem[2]>0?'¥'+(curItem[2]*qty).toFixed(2).replace(/\.00$/,''):'以付款页为准'}
-$('sPay').onclick=e=>{if(e.target.dataset.ch){channel=+e.target.dataset.ch;
+$('sPay').onclick=e=>{if(submitting)return;if(e.target.dataset.ch){channel=+e.target.dataset.ch;
  [...$('sPay').children].forEach(b=>b.classList.toggle('on',+b.dataset.ch==channel))}};
 const _vid=Math.random().toString(36).slice(2,18);
 function visitorId(){return _vid}
-async function api(path,body){
- const r=await fetch(API+path,{method:'POST',credentials:'include',
-  headers:{'Content-Type':'application/json','Visitorid':visitorId()},
-  body:JSON.stringify(body)});
- const t=await r.text();
- try{return JSON.parse(t)}catch(e){throw new Error('non-json:'+r.status)}}
+async function api(path,body,timeoutMs){
+ const ctl=window.AbortController?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),timeoutMs||8000):null;
+ try{
+  const r=await fetch(API+path,{method:'POST',credentials:'include',
+   headers:{'Content-Type':'application/json','Visitorid':visitorId()},
+   body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});
+  const t=await r.text();
+  try{return JSON.parse(t)}catch(e){throw new Error('non-json:'+r.status)}
+ }finally{if(timer)clearTimeout(timer)}}
 async function loadChannels(){
- try{const r=await api('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN});
+ try{const r=await api('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},5000);
   if(r.code==1&&Array.isArray(r.data)&&r.data.length){
+   const prevChannel=channel;
    $('sPay').innerHTML=r.data.filter(c=>c.status==1||c.status==null)
-    .map((c,i)=>`<button data-ch="${c.id}" class="${i==0?'on':''}">${c.show_name||c.name||'支付'}</button>`).join('');
-   channel=+$('sPay').firstChild.dataset.ch;}
+    .map(c=>`<button data-ch="${c.id}" class="${+c.id===prevChannel?'on':''}">${c.show_name||c.name||'支付'}</button>`).join('');
+   const selected=$('sPay').querySelector('.on')||$('sPay').firstChild;
+   selected.classList.add('on');channel=+selected.dataset.ch;}
  }catch(e){/* 用默认支付宝/微信 */}}
 function loadJuuid(){
  if(juuid)return;
@@ -238,7 +245,10 @@ window.addEventListener('message',e=>{
  if(v)juuid=v;});
 async function getJuuid(){
  if(juuid)return juuid;
- try{const t=await (await fetch(API+'/shopApi/common/buyerBlackIframe')).text();
+ try{const ctl=window.AbortController?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),3000):null;
+  const t=await (await fetch(API+'/shopApi/common/buyerBlackIframe',{signal:ctl?ctl.signal:undefined})).text();
+  if(timer)clearTimeout(timer);
   const m=t.match(/juuid\s*=\s*['"]([A-Za-z0-9_-]{1,32})['"]/);
   if(m)juuid=m[1];}catch(e){}
  return juuid;}
@@ -259,28 +269,34 @@ function openDetail(i){const x=P[i];curItem=x;
 function closeDetail(){$('dmask').classList.remove('show')}
 $('dmask').onclick=e=>{if(e.target.id=='dmask')closeDetail()};
 async function submitOrder(){
+ if(submitting)return;
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
- const err=m=>{$('sErr').innerHTML=m+' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>';$('sErr').style.display='block'};
+ const err=(m,direct=true)=>{$('sErr').innerHTML=m+(direct?' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>':'');$('sErr').style.display='block'};
  if(!contact)return err('请填写联系方式，查订单和收货要用');
- await syncFromSource(true);
- if(curItem[2]<=0){alert('这件价格还没确认，联系客服购买');closeSheet();openService();return}
- if(/缺货|下架/.test(curItem[3])){alert('这件刚缺货了，看看其他商品或联系客服');closeSheet();render();return}
- /* 查询密码可选：部分商品源头不要求 */
- const key=(curItem[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
- $('sGo').disabled=true;$('sGo').textContent='正在创建订单…';
+ submitting=true;
+ const go=$('sGo');go.disabled=true;go.textContent='正在确认价格库存…';
+ const reset=()=>{submitting=false;go.disabled=false;go.textContent='确认下单，去付款'};
  try{
-  const j=await getJuuid();
+  await Promise.race([syncFromSource(true),new Promise(r=>setTimeout(r,3500))]);
+  if(curItem[2]<=0){reset();alert('这件价格还没确认，联系客服购买');closeSheet();openService();return}
+  if(/缺货|下架/.test(curItem[3])){reset();alert('这件刚缺货了，看看其他商品或联系客服');closeSheet();render();return}
+  const key=(curItem[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
+  go.textContent='正在创建订单…';
+  const j=await Promise.race([getJuuid(),new Promise(r=>setTimeout(()=>r(juuid||''),2500))]);
   const r=await api('/shopApi/Pay/order',{
    goods_key:key,quantity:qty,coupon_code:'',channel_id:channel,
    contact:contact,query_password:pwd,select_cards_ids:[],
-   extend:{juuid:j}});
+   extend:{juuid:j}},15000);
   if(r.code==1&&r.data&&(r.data.payurl||r.data.pay_url)){
-   $('sGo').textContent='订单已创建，正在跳转付款…';
-   location.href=r.data.payurl||r.data.pay_url;
-  }else{err(r.msg||'创建订单失败，请稍后再试或联系客服');
-   $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';}
- }catch(e){err('下单没成功，请重试一次；还不行就');
-  $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';}
+   go.textContent='订单已创建，正在跳转付款…';
+   location.href=r.data.payurl||r.data.pay_url;return;
+  }
+  err(r.msg||'创建订单失败，请稍后再试或联系客服');reset();
+ }catch(e){
+  if(e&&e.name==='AbortError')err('下单请求超时，订单可能已创建，请勿重复提交，联系客服确认',false);
+  else err('下单没成功，请重试一次；还不行就');
+  reset();
+ }
 }
 
 /* ===== 价格/库存自动同步（完善版）=====
@@ -309,7 +325,7 @@ async function syncFromSource(force){
   try{
    let rows=[],page=1;
    while(page<=15){
-    const r=await api('/shopApi/Shop/goodsList',{token:SHOP_TOKEN,keywords:'',category_id:0,goods_type:'card',current:page,pageSize:20});
+    const r=await api('/shopApi/Shop/goodsList',{token:SHOP_TOKEN,keywords:'',category_id:0,goods_type:'card',current:page,pageSize:20},4000);
     if(r.code!=1||!r.data)throw new Error('bad');
     const list=Array.isArray(r.data)?r.data:(r.data.list||r.data.data||[]);
     rows=rows.concat(list);
