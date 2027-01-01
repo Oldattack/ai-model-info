@@ -99,6 +99,11 @@ a{text-decoration:none;color:inherit}
 }
 #dBuy{position:sticky;bottom:0}
 .sheet .x{position:sticky;top:0;z-index:2;background:#f0f2f8;width:32px;height:32px;border-radius:50%}
+
+#verifyMask{z-index:30}.verifySheet{max-width:760px;height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+.verifySheet iframe{flex:1;width:100%;border:1px solid #e2e5ec;border-radius:14px;background:#fff;min-height:420px}
+.verifyActions{display:flex;gap:10px;margin-top:12px}.verifyActions a,.verifyActions button{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:700;text-decoration:none}
+.verifyActions a{background:#4176e6;color:#fff}.verifyActions button{border:1px solid #d8dce6;background:#fff;cursor:pointer}
 </style></head><body>
 <header class="top"><div class="topin">
 <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 34"><defs><clipPath id="c1"><rect x="0" y="2" width="58" height="15"/><circle cx="18" cy="17" r="15"/></clipPath><clipPath id="c2"><rect x="0" y="2" width="58" height="30"/></clipPath></defs><circle cx="18" cy="17" r="13.2" fill="none" stroke="#0f121a" stroke-width="3.6"/><path d="M18 35 33 4.2" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c1)"/><path d="M33 4.2 48 35" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round" clip-path="url(#c2)"/><path d="M54 10.5v19.7" fill="none" stroke="#4176e6" stroke-width="3.6" stroke-linecap="round"/><circle cx="54" cy="4.1" r="2.1" fill="#4176e6"/></svg></div>
@@ -142,6 +147,14 @@ a{text-decoration:none;color:inherit}
 <button class="go" id="sGo" onclick="submitOrder()">确认下单，去付款</button>
 <p class="tip">付款后自动发货。联系方式和查询密码是提取卡密的唯一凭证，填错将无法找回，请仔细核对。</p>
 </div></div>
+<div class="mask" id="verifyMask"><div class="sheet verifySheet">
+<button class="x" onclick="closeVerify()">×</button>
+<h2>完成验证后直接购买</h2>
+<p class="tip" style="margin:8px 0 12px">当前网络需要先过平台人机验证。完成下面验证后，填联系方式和查询密码即可付款，付款后自动发货。</p>
+<iframe id="verifyFrame" title="完成验证并购买" allow="payment *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="verifyActions"><a id="verifyOpen" href="#" target="_blank" rel="noopener">打开购买页</a><button onclick="closeVerify()">关闭</button></div>
+</div></div>
+
 
 <script>
 const SHOP="https://wzyp.cn/shop/Vincent";
@@ -208,6 +221,9 @@ function openSheet(i){if(submitting)return;curItem=P[i];qty=1;$('sQty').textCont
  $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';
  $('mask').classList.add('show');loadChannels();loadJuuid();}
 function closeSheet(){$('mask').classList.remove('show')}
+function openVerify(){const f=$('verifyFrame');$('verifyOpen').href=curItem[4];f.src=curItem[4];$('verifyMask').classList.add('show')}
+function closeVerify(){$('verifyMask').classList.remove('show');$('verifyFrame').src='about:blank'}
+
 $('mask').onclick=e=>{if(e.target.id=='mask')closeSheet()};
 function chgQty(d){if(submitting)return;var m=curItem&&String(curItem[3]).match(/剩余(\d+)件/);var cap=m?+m[1]:99;qty=Math.max(1,Math.min(cap,qty+d));$('sQty').textContent=qty;updAmt()}
 function updAmt(){$('sAmt').textContent=curItem[2]>0?'¥'+(curItem[2]*qty).toFixed(2).replace(/\.00$/,''):'以付款页为准'}
@@ -223,7 +239,7 @@ async function api(path,body,timeoutMs){
    headers:{'Content-Type':'application/json','Visitorid':visitorId()},
    body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});
   const t=await r.text();
-  try{return JSON.parse(t)}catch(e){throw new Error('non-json:'+r.status)}
+  try{return JSON.parse(t)}catch(e){const err=new Error('non-json:'+r.status);err.nonJson=true;err.status=r.status;throw err}
  }finally{if(timer)clearTimeout(timer)}}
 async function loadChannels(){
  try{const r=await api('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},5000);
@@ -271,8 +287,8 @@ $('dmask').onclick=e=>{if(e.target.id=='dmask')closeDetail()};
 async function submitOrder(){
  if(submitting)return;
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
- const err=(m,direct=true)=>{$('sErr').innerHTML=m+(direct?' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>':'');$('sErr').style.display='block'};
- if(!contact)return err('请填写联系方式，查订单和收货要用');
+ const err=(m,direct=true,directText='点这里直接购买 ›')=>{$('sErr').innerHTML=m+(direct?'<a href="'+curItem[4]+'" target="_blank" rel="noopener" style="display:block;text-align:center;background:#4176e6;color:#fff;padding:11px;border-radius:9px;margin-top:9px;text-decoration:none;font-weight:700">'+directText+'</a>':'');$('sErr').style.display='block'};
+ if(!contact)return err('请填写联系方式，查订单和收货要用',false);
  submitting=true;
  const go=$('sGo');go.disabled=true;go.textContent='正在确认价格库存…';
  const reset=()=>{submitting=false;go.disabled=false;go.textContent='确认下单，去付款'};
@@ -294,6 +310,7 @@ async function submitOrder(){
   err(r.msg||'创建订单失败，请稍后再试或联系客服');reset();
  }catch(e){
   if(e&&e.name==='AbortError')err('下单请求超时，订单可能已创建，请勿重复提交，联系客服确认',false);
+  else if(e&&e.nonJson){err('当前网络需要先过平台人机验证，已打开验证购买窗口。',true,'完成验证并直接购买 ›');openVerify()}
   else err('下单没成功，请重试一次；还不行就');
   reset();
  }
