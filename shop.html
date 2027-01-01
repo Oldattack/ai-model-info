@@ -362,5 +362,38 @@ async function syncFromSource(force){
 (function(){try{const f=document.createElement('iframe');f.style.display='none';f.src=SHOP;document.body.appendChild(f);
  setTimeout(()=>{syncFromSource(true);setTimeout(()=>f.remove(),8000)},2500);}catch(e){syncFromSource(true)}})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncFromSource()});
+/* ===== 下单接口诊断（?diag=1，不显示 token） ===== */
+(function(){
+ if(!new URLSearchParams(location.search).has('diag'))return;
+ const box=document.createElement('pre');box.id='diagBox';
+ box.style.cssText='white-space:pre-wrap;word-break:break-all;background:#111;color:#0f0;padding:14px;margin:14px;border-radius:10px;font-size:13px;line-height:1.6';
+ document.body.appendChild(box);
+ const log=m=>{box.textContent+=m+'\n'};
+ const run=async(name,fn)=>{try{log(name+': '+await fn())}catch(e){log(name+': ERROR '+(e&&e.name)+' '+(e&&e.message))}};
+ async function raw(path,body,cred,ct){
+  const ctl=window.AbortController?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),6000):null;
+  try{
+   const r=await fetch(API+path,{method:'POST',credentials:cred,headers:{'Content-Type':ct,'Visitorid':visitorId()},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});
+   const t=await r.text();let j;
+   try{j=JSON.parse(t)}catch(e){throw new Error('non-json:'+r.status+' ct='+(r.headers.get('content-type')||'')+' len='+t.length)}
+   return 'status='+r.status+' code='+j.code+' msg='+(j.msg||'')+' data='+(Array.isArray(j.data)?j.data.length:typeof j.data);
+  }finally{if(timer)clearTimeout(timer)}
+ }
+ (async()=>{
+  log('diag start');
+  await run('channel api include json',async()=>{const r=await api('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},6000);return 'code='+r.code+' data='+(Array.isArray(r.data)?r.data.map(c=>c.id+':'+(c.show_name||c.name)+':'+c.status).join(','):typeof r.data)});
+  await run('channel raw omit json',()=>raw('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},'omit','application/json'));
+  await run('channel raw omit text',()=>raw('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},'omit','text/plain;charset=UTF-8'));
+  await run('channel raw include text',()=>raw('/shopApi/Shop/getUserChannel',{token:SHOP_TOKEN},'include','text/plain;charset=UTF-8'));
+  await run('goods raw omit text',()=>raw('/shopApi/Shop/goodsList',{token:SHOP_TOKEN,keywords:'',category_id:0,goods_type:'card',current:1,pageSize:20},'omit','text/plain;charset=UTF-8'));
+  await run('buyer iframe',async()=>{const r=await fetch(API+'/shopApi/common/buyerBlackIframe',{credentials:'include'});const t=await r.text();return 'status='+r.status+' ct='+(r.headers.get('content-type')||'')+' len='+t.length+' juuid='+(!!t.match(/juuid\s*=\s*['"][A-Za-z0-9_-]{1,32}['"]/))});
+  const bad={goods_key:'__diagnostic_invalid__',quantity:1,coupon_code:'',channel_id:1,contact:'test-diagnostic',query_password:'test1234',select_cards_ids:[],extend:{juuid:''}};
+  await run('order invalid api include json',async()=>{const r=await api('/shopApi/Pay/order',bad,6000);return 'code='+r.code+' msg='+(r.msg||'')});
+  await run('order invalid raw omit text',()=>raw('/shopApi/Pay/order',bad,'omit','text/plain;charset=UTF-8'));
+  log('diag done');
+ })();
+})();
+
 </script><div class="mask" id="svcMask" onclick="if(event.target===this)this.classList.remove('show')"><div class="sheet"><h3 style="margin:0 0 6px">联系客服</h3><p style="color:#5b6270;margin:0 0 14px">加微信咨询，下单、售后、量大优惠都找客服。</p><div style="display:flex;gap:10px;align-items:center"><span style="font-size:22px;font-weight:700;flex:1">微信：Alg0567</span><button class="buy" onclick="copyWx(this)">复制微信号</button></div><button class="buy" style="width:100%;margin-top:16px;background:#eef0f4;color:#14161c" onclick="document.getElementById('svcMask').classList.remove('show')">关闭</button></div></div>
 </body></html>
