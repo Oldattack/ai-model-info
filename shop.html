@@ -100,7 +100,7 @@ a{text-decoration:none;color:inherit}
 #dBuy{position:sticky;bottom:0}
 .sheet .x{position:sticky;top:0;z-index:2;background:#f0f2f8;width:32px;height:32px;border-radius:50%}
 
-#verifyMask{z-index:30}.verifySheet{max-width:760px;height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+#verifyMask{z-index:30}.verifySheet{max-width:560px}
 .verifySheet iframe{flex:1;width:100%;border:1px solid #e2e5ec;border-radius:14px;background:#fff;min-height:420px}
 .verifyActions{display:flex;gap:10px;margin-top:12px}.verifyActions a,.verifyActions button{flex:1;text-align:center;padding:12px;border-radius:10px;font-weight:700;text-decoration:none}
 .verifyActions a{background:#4176e6;color:#fff}.verifyActions button{border:1px solid #d8dce6;background:#fff;cursor:pointer}
@@ -150,9 +150,8 @@ a{text-decoration:none;color:inherit}
 <div class="mask" id="verifyMask"><div class="sheet verifySheet">
 <button class="x" onclick="closeVerify()">×</button>
 <h2>完成验证后直接购买</h2>
-<p class="tip" style="margin:8px 0 12px">当前网络需要先过平台人机验证。完成下面验证后，填联系方式和查询密码即可付款，付款后自动发货。</p>
-<iframe id="verifyFrame" title="完成验证并购买" allow="payment *; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<div class="verifyActions"><a id="verifyOpen" href="#" target="_blank" rel="noopener">打开购买页</a><button onclick="closeVerify()">关闭</button></div>
+<p class="tip" style="margin:8px 0 12px">当前网络需要先过平台人机验证。点下面按钮打开购买页，完成验证后填联系方式和查询密码即可付款，付款后自动发货。</p>
+<div class="verifyActions"><a id="verifyOpen" href="#" target="_blank" rel="noopener">打开购买页，完成验证</a><button onclick="closeVerify()">关闭</button></div>
 </div></div>
 
 
@@ -221,8 +220,8 @@ function openSheet(i){if(submitting)return;curItem=P[i];qty=1;$('sQty').textCont
  $('sGo').disabled=false;$('sGo').textContent='确认下单，去付款';
  $('mask').classList.add('show');loadChannels();loadJuuid();}
 function closeSheet(){$('mask').classList.remove('show')}
-function openVerify(){const f=$('verifyFrame');$('verifyOpen').href=curItem[4];f.src=curItem[4];$('verifyMask').classList.add('show')}
-function closeVerify(){$('verifyMask').classList.remove('show');$('verifyFrame').src='about:blank'}
+function openVerify(){$('verifyOpen').href=curItem[4];$('verifyMask').classList.add('show')}
+function closeVerify(){$('verifyMask').classList.remove('show')}
 
 $('mask').onclick=e=>{if(e.target.id=='mask')closeSheet()};
 function chgQty(d){if(submitting)return;var m=curItem&&String(curItem[3]).match(/剩余(\d+)件/);var cap=m?+m[1]:99;qty=Math.max(1,Math.min(cap,qty+d));$('sQty').textContent=qty;updAmt()}
