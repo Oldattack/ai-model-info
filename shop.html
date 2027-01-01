@@ -187,7 +187,7 @@ chips.innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==cur?'on':''}">${c
 chips.onclick=e=>{if(e.target.dataset.c){cur=e.target.dataset.c;[...chips.children].forEach(b=>b.classList.toggle('on',b.dataset.c==cur));render()}};
 q.oninput=render;
 function openService(){document.getElementById("svcMask").classList.add("show")}
-function copyWx(b){navigator.clipboard&&navigator.clipboard.writeText("Alg0567");b.textContent="已复制"}
+function copyWx(b){var done=function(){b.textContent="已复制"};var fallback=function(){var ta=document.createElement('textarea');ta.value="Alg0567";ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){b.textContent="微信：Alg0567"}ta.remove()};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText("Alg0567").then(done).catch(fallback)}else fallback()}
 function showAll(){cur="全部";q.value="";[...document.getElementById("chips").children].forEach(b=>b.classList.toggle("on",b.dataset.c==="全部"));render();
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDetail();closeSheet();var s=document.getElementById("svcMask");if(s)s.classList.remove("show")}});document.getElementById("grid").scrollIntoView({behavior:"smooth"})}
 function render(){
@@ -259,12 +259,12 @@ function openDetail(i){const x=P[i];curItem=x;
 function closeDetail(){$('dmask').classList.remove('show')}
 $('dmask').onclick=e=>{if(e.target.id=='dmask')closeDetail()};
 async function submitOrder(){
- await syncFromSource(true);
- if(curItem[2]<=0){alert('这件价格还没确认，联系客服购买');closeSheet();openService();return}
- if(/缺货|下架/.test(curItem[3])){alert('这件刚缺货了，看看其他商品或联系客服');closeSheet();render();return}
  const contact=$('sContact').value.trim(),pwd=$('sPwd').value.trim();
  const err=m=>{$('sErr').innerHTML=m+' <a href="'+curItem[4]+'" target="_blank" rel="noopener" style="color:#4176e6;font-weight:600">点这里直接购买</a>';$('sErr').style.display='block'};
  if(!contact)return err('请填写联系方式，查订单和收货要用');
+ await syncFromSource(true);
+ if(curItem[2]<=0){alert('这件价格还没确认，联系客服购买');closeSheet();openService();return}
+ if(/缺货|下架/.test(curItem[3])){alert('这件刚缺货了，看看其他商品或联系客服');closeSheet();render();return}
  /* 查询密码可选：部分商品源头不要求 */
  const key=(curItem[4].match(/item\/([A-Za-z0-9_-]+)/)||[])[1];
  $('sGo').disabled=true;$('sGo').textContent='正在创建订单…';
@@ -340,7 +340,7 @@ async function syncFromSource(force){
   }catch(e){await new Promise(res=>setTimeout(res,1200*(attempt+1)))}
  }
  syncing=false;
- syncBadge('价格库存同步失败，显示上次数据 · 下单金额以付款页为准');
+ syncBadge('价格库存每小时核对更新 · 下单金额以付款页为准');
  return false;
 }
 (function(){try{const f=document.createElement('iframe');f.style.display='none';f.src=SHOP;document.body.appendChild(f);
